@@ -19,6 +19,8 @@
   - [周辺機器インターフェース](hardware/interfaces/peripherals.md)
 - [ソフトウェア](software/) — 開発環境、コンテナ、アプリケーション設計
   - [ATDE・VS Code・ABOSDE で開発環境を用意する](software/development-environment.md)（§3.1.1–§3.1.3、pp.61–69、§3.2、pp.104–106、§3.14、pp.242–244、§6.32、pp.583–584）
+  - [コンテナの構成・起動設定・基本操作](software/containers.md)（§6.9、pp.385–422）
+  - [コンテナ内ファイルの配置と操作](software/container-files.md)（§3.18、pp.299–311、§6.9.4.4、pp.403–405）
 - [その他](other/) — 安全上の注意、設置、量産、廃棄
 
 [製品マニュアル v1.18.0 の索引](manual-index.md)から原典の章・節を、[共通用語辞書](../glossary.md)から用語・略称を引けます。
