@@ -22,6 +22,14 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | overlayfs | 複数のファイルシステム層を重ねて見せる Linux の仕組み。ABOS ではルートファイルシステムの構成に使う。 | [ホスト OS とコンテナの役割](a9e/os/abos.md#ホスト-os-とコンテナの役割) | §3.3.1、p.107 |
 | セキュアエレメント | 対応する認証鍵や証明書を安全に保存・利用するためのハードウェア。 | [ホスト OS とコンテナの役割](a9e/os/abos.md#ホスト-os-とコンテナの役割) | §2.1.3、pp.42–44、§3.3.1、p.107 |
 | ロールバック | アップデートに失敗した機器を、二面化して保持した更新前の状態に戻すこと。 | [ABOS の構成](a9e/os/abos.md#abos-の構成) | §2.1.3、p.43 |
+| SSH（Secure Shell） / OpenSSH | SSH はネットワーク経由で暗号化された接続を確立し、リモートログインなどを行うプロトコル。OpenSSH はその実装。 | [SSH で A9E に接続する](a9e/os/ssh.md) | §6.14、p.521 |
+| `sshd` | A9E の OpenSSH サーバー。既定では停止しており、`default` ランレベルに登録すると起動時に実行される。 | [SSH サーバーを自動起動する](a9e/os/ssh.md#ssh-サーバーを自動起動する) | §6.14、p.521 |
+| `persist_file` | ABOS のファイル単位の変更を保存し、再起動後も反映させるコマンド。 | [SSH サーバーを自動起動する](a9e/os/ssh.md#ssh-サーバーを自動起動する) ｜ [起動ログとログイン](a9e/os/serial-console.md#起動ログとログイン) | §3.1.7.4、p.100、§6.14、p.521 |
+| シリアルコンソール | A9E の USB コンソールを介して、作業用 PC で起動ログを読み、ABOS にログインできる端末。 | [シリアルコンソールで A9E に接続する](a9e/os/serial-console.md) | §3.1.7、pp.96–102 |
+| COM ポート | Windows がシリアルポートに割り当てる名前。Tera Term では A9E の USB コンソールに対応する COM 番号を選ぶ。 | [Windows で Tera Term を使う](a9e/os/serial-console.md#windows-で-tera-term-を使う) | §3.1.7.2、pp.97–98 |
+| 8N1 | データ長 8 ビット、パリティなし、ストップビット 1 ビットを表すシリアル通信の表記。 | [配線と共通設定](a9e/os/serial-console.md#配線と共通設定) | §6.34.1、pp.588–590 |
+| Tera Term / minicom | A9E のシリアルコンソールに接続する端末ソフトウェア。Windows では Tera Term、Linux・ATDE では minicom を使える。 | [Tera Term](a9e/os/serial-console.md#windows-で-tera-term-を使う) ｜ [minicom](a9e/os/serial-console.md#linuxatde-で-minicom-を使う) | §3.1.7.2、pp.97–98、§6.34、pp.587–591 |
+| U-Boot | ABOS の起動前に動くブートローダー。シリアルコンソールから起動ログやプロンプトを確認できる。 | [起動ログとログイン](a9e/os/serial-console.md#起動ログとログイン) | §3.1.7.3、pp.98–99 |
 | NetworkManager / `nmcli` | ネットワーク設定を接続プロファイルとして管理するサービスと、その CLI。 | [接続詳細設定と nmcli](a9e/os/network.md#接続詳細設定と-nmcli) | §6.16.2–§6.16.3、pp.523–527 |
 | WWAN（Wireless Wide Area Network） | LTE などのモバイル回線による広域無線ネットワーク。 | [WWAN（LTE）](a9e/os/network.md#wwanlte) | §3.8.7、pp.209–213 |
 | APN（Access Point Name） | LTE データ通信で接続先のネットワークを指定する事業者提供の設定値。 | [WWAN（LTE）](a9e/os/network.md#wwanlte) | §6.16.5.1・§6.16.5.3、pp.528–530 |
