@@ -54,6 +54,7 @@
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
 | §3.14–§3.14.2 | ABOSDE によるアプリケーションの開発 | 242–244 | [ABOSDE で開発手順を選ぶ](software/development-environment.md#abosde-で開発手順を選ぶ) |
+| §3.18–§3.18.8 | コンテナ内ファイルの表示と操作 | 299–311 | [コンテナ内ファイルの配置と操作](software/container-files.md) |
 | §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
 | §6.1 | 省電力・間欠動作機能を使う | 352–360 | [省電力・間欠動作と起床条件](hardware/power-management.md) |
 | §6.2 | persist_file について | 360–365 | [開発時の変更を保存する](os/persistence.md#persist_file-で開発時の変更を保存する) |
@@ -62,6 +63,12 @@
 | §6.5 | swupdate_preserve_files について | 382–383 | [OS 更新をまたいで保持する](os/persistence.md#swupdate_preserve_files-で-os-更新をまたいで保持する)、[ABOS の一括更新](os/swupdate.md#abos-の一括更新) |
 | §6.6 | SWU イメージの内容の確認 | 383 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
 | §6.7–§6.8 | SWUpdate の暗号化、署名鍵と証明書の更新 | 383–385 | [署名と暗号化](os/swupdate.md#署名と暗号化)、[署名鍵と証明書を切り替える](os/swupdate.md#署名鍵と証明書を切り替える) |
+| §6.9–§6.9.2 | コンテナの概要、Podman と基本操作 | 385–400 | [イメージとコンテナ](software/containers.md#イメージとコンテナ)、[基本操作](software/containers.md#基本操作) |
+| §6.9.3 | コンテナとコンテナに関連するデータを削除する | 400–402 | [関連データを一括削除する](software/containers.md#関連データを一括削除する) |
+| §6.9.4 | コンテナ起動設定ファイルを作成する | 402–412 | [起動設定](software/containers.md#起動設定)、[起動設定と実行時データの保存先](software/container-files.md#起動設定と実行時データの保存先) |
+| §6.9.5–§6.9.6 | アットマークテクノ提供イメージと Alpine イメージの導入 | 412–415 | [イメージを導入・更新する](software/containers.md#イメージを導入更新する) |
+| §6.9.7–§6.9.8 | コンテナのネットワークとサーバー | 415–420 | [ネットワークとサーバー](software/containers.md#ネットワークとサーバー) |
+| §6.9.9–§6.9.10 | コンテナからの電源操作と異常検知 | 420–422 | [ホストとコンテナの境界](software/containers.md#ホストとコンテナの境界) |
 | §6.12.1–§6.12.2、§6.12.10–§6.12.12 | ABOS Web の機能・アクセス制限・サービス管理 | 484、513–515 | [ABOS Web にアクセスする](os/network.md#abos-web-にアクセスする) |
 | §6.12.5 | 時刻設定 | 488–490 | [ABOS Web で時刻同期を設定](os/time-sync.md#abos-web-で設定する) |
 | §6.12.6.1–§6.12.6.4、§6.12.6.7–§6.12.6.12 | REST API の認証とネットワーク設定 | 490–494、497–508 | [ネットワークを REST API で設定](os/network.md#rest-api-で設定する) |
