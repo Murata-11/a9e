@@ -17,6 +17,15 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | OVA（仮想アプライアンス） | ATDE の配布や仮想マシン全体の移行に使用する `.ova` 形式。 | [ATDE のセットアップ](a9e/software/development-environment.md#atde-をセットアップする) ｜ [バックアップと移行](a9e/software/development-environment.md#atde-をバックアップ移行する) | §3.1.2.2–§3.1.2.3、pp.62–63、§6.32、p.583 |
 | CUI（Character-based User Interface） | 文字ベースのユーザーインターフェース。ABOSDE の CUI アプリケーション開発ではシェルスクリプトまたは Python を使う。 | [方式の比較](a9e/software/application-design.md#アプリケーション方式を選ぶ) ｜ [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) | §3.14、pp.242–244、§3.16、pp.266–282 |
 | GW コンテナ（ゲートウェイコンテナ） | A9E のインターフェースを操作し、計測データをクラウドへ送信できる配布コンテナ。ABOSDE で Python を使って拡張できる。 | [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) ｜ [設定と運用](a9e/software/application-design.md#ゲートウェイコンテナの設定と運用) | §3.14.1–§3.14.2、pp.242–244、§3.15、pp.244–266、§6.10、pp.422–483 |
+| `syslogd` / `logger` | `syslogd` はホストのログを受信・保存するサービス。`logger` は syslog にメッセージを送るコマンド。 | [コンテナのログを保存する](a9e/software/logging.md#コンテナのログを保存する) | §3.7.4.2、pp.197–199 |
+| ログローテート | ログが規定サイズに達したときに過去分へ切り替える処理。A9E の標準ログは現行と直前の最大 2 ファイルを保持する。 | [ログの参照先](a9e/software/logging.md#ログの参照先) | §6.31.2、pp.581–582、§6.31.5、pp.582–583 |
+| `atlog` / GPP（General Purpose Partition） | `atlog` はバージョン変更やロールバックなどの動作ログ。eMMC の汎用パーティションをマウントした `/var/at-log` に保存される。 | [動作ログを取り出す](a9e/software/logging.md#動作ログを取り出す) | §6.31.1–§6.31.4、pp.581–582 |
+| WDOG / WDT（Watchdog Timer） | 定期的にキックされなくなるとシステムをリセットする監視タイマー。 | [ウォッチドッグの設定](a9e/software/logging.md#ログ設計とあわせて確認する設定) | §3.7.4.4、p.199、§6.31.3、p.582 |
+| SBOM（Software Bill of Materials） | ソフトウェアを構成するパッケージやライセンスなどを記録する部品表。 | [SWU と同時に SBOM を生成する](a9e/software/sbom-and-licenses.md#swu-と同時に-sbom-を生成する) | §3.19–§3.19.1、pp.311–312 |
+| SPDX（Software Package Data Exchange） | ソフトウェア構成やライセンスの情報を交換する規格。ABOSDE は SPDX 2.3 の JSON 形式で SBOM を出力する。 | [SBOM の出力形式](a9e/software/sbom-and-licenses.md#swu-と同時に-sbom-を生成する) | §3.19–§3.19.1、pp.311–312 |
+| OSV-Scanner | SBOM に記載されたソフトウェアを既知の脆弱性データと照合するツール。 | [OSV-Scanner で既知の脆弱性を確認する](a9e/software/sbom-and-licenses.md#osv-scanner-で既知の脆弱性を確認する) | §3.20–§3.20.2、pp.312–314 |
+| GPLv3 / AGPLv3 / LGPLv3 | GNU 系のソフトウェアライセンス。原典の検出コマンドは GPLv3 と AGPLv3 を対象とし、LGPLv3 は対象外。 | [SBOM 内の GPLv3 と AGPLv3 を確認する](a9e/software/sbom-and-licenses.md#sbom-内の-gplv3-と-agplv3-を確認する) | §3.20.3、pp.314–316 |
+| Armadillo Twin | Armadillo の運用管理サービス。登録済み SBOM の定期スキャンで新たに検出した脆弱性を管理画面に表示する。 | [Armadillo Twin で運用中も確認する](a9e/software/sbom-and-licenses.md#armadillo-twin-で運用中も確認する) | §5.6、p.350 |
 | 初期化インストールディスク | A9E 用イメージを書き込んだ microSD カード。A9E を起動して eMMC のソフトウェアを初期化し、ABOS を更新する。 | [初期化と ABOS の更新](a9e/os/abos.md#初期化と-abos-の更新) | §3.1.4、pp.70–76 |
 | eMMC | A9E が通常起動に使う内蔵ストレージ。ブートローダー、ABOS、アプリケーション領域などを収める。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) ｜ [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.1.3、p.42、§2.6–§2.7、pp.59–60、§3.1.4.2、pp.73–76 |
 | rootfs（ルートファイルシステム） | OS のディレクトリ階層のルートとなるファイルシステム。A9E は eMMC に A 面と B 面を持つ。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §2.7、p.59 |
