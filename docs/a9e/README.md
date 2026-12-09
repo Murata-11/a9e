@@ -1,7 +1,9 @@
 # Armadillo A9E の製品ナレッジ
 
-- [OS関連](os/) — Armadillo Base OS、ネットワーク設定、設定の永続化、SWUpdate
+- [OS関連](os/) — Armadillo Base OS、本体へのアクセス、ネットワーク設定、設定の永続化、SWUpdate
   - [Armadillo Base OS の基本と初期設定](os/abos.md)
+  - [SSH で A9E に接続する](os/ssh.md)
+  - [シリアルコンソールで A9E に接続する](os/serial-console.md)
   - [ネットワーク設定](os/network.md)
   - [時刻同期](os/time-sync.md)
 - [ハードウェア](hardware/) — 製品仕様、電源、インターフェース
