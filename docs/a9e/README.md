@@ -26,6 +26,9 @@
   - [A9E のログを保存・確認する](software/logging.md)（§3.7.4、pp.196–201、§6.31、pp.581–583）
   - [A9E の SBOM を生成し、脆弱性とライセンスを確認する](software/sbom-and-licenses.md)（§2.8、p.60、§3.19–§3.20、pp.311–316、§5.6、p.350）
 - [その他](other/) — 安全上の注意、設置、量産、廃棄
+  - [A9E の安全上の注意と保証](other/safety-and-warranty.md)（§1.2、pp.31–38）
+  - [A9E を現地に設置・保守する](other/installation.md)（§5.2、pp.341–345、§5.7–§5.8、pp.350–351、§6.30、p.581）
   - [量産時のイメージ書き込み](other/mass-production.md)（第4章、pp.321–340、§6.33、pp.584–587）
+  - [A9E のユーザーデータを削除し、廃棄する](other/disposal.md)（§1.2.5、pp.35–36、§3.22、pp.317–320、§5.9、p.351）
 
 [製品マニュアル v1.18.0 の索引](manual-index.md)から原典の章・節を、[共通用語辞書](../glossary.md)から用語・略称を引けます。
