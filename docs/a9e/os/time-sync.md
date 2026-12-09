@@ -22,6 +22,8 @@ flowchart TD
 
 出典は [§6.12.5 図 6.118・図 6.119、p.489](../../../armadillo-iotg-a9e_product_manual_ja-1.18.0.pdf#page=489) の状態表示と本文です。
 
+「NTP 設定」の入力例は、稼働中が `pool pool.ntp.org iburst` の1行、起動時が `10 pool.ntp.org` です。稼働中の入力欄は chrony の指示（`server` または `pool`）から記入し、起動時の欄は `initstepslew` の後に続く値を入力します。
+
 「NTP 設定」では、稼働中の「NTP サーバー」と「起動時に時間を同期するサーバー」を別に指定します。稼働中の設定は「サーバー追加」で複数行を登録でき、空にした行は削除されます。起動時の設定を空欄にすると起動時同期が無効になります。「設定」で反映し、ABOS 標準の値は「デフォルトに戻す」で復元します。「PC と同期する」は作業用 PC の時刻を使う操作です。継続的な同期には NTP サーバーを設定します。
 
 「タイムゾーンの設定」は ABOS ホストに適用されます。コンテナのタイムゾーンはコンテナ側で管理します。
@@ -51,6 +53,18 @@ flowchart TD
 
 出典は [§3.12 図 3.205、pp.241–242（図番号は p.242）](../../../armadillo-iotg-a9e_product_manual_ja-1.18.0.pdf#page=241) の変更例と注記です。
 
+固定の NTP サーバーに起動時と稼働中の両方で同期させる例を示します。`192.0.2.1` は説明用の値なので、到達可能な NTP サーバーのアドレスまたはホスト名に置き換えます。
+
+1. `/etc/chrony/conf.d/initstepslew.conf` に `initstepslew 10 192.0.2.1` を記載します。起動時同期を無効にする場合は、同名の空ファイルで標準設定を上書きします。
+2. `/etc/chrony/conf.d/servers.conf` に `server 192.0.2.1 iburst` を記載します。複数の個別サーバーを使う場合は `server` 行を並べます。
+3. 以下の順に実行し、設定の永続化、サービスへの反映、稼働中の同期先を確認します。
+
+```sh
+persist_file -rv /etc/chrony/conf.d
+rc-service chronyd restart
+chronyc -n sources
+```
+
 設定後に `chronyc -n sources` を実行し、選択されたサーバー（原典の例では印が `^*`）を確認します。同期先が選ばれない場合は、サーバーへの経路と、ホスト名で指定している場合は DNS の名前解決を確認します。
 
 原典は [§3.12、pp.241–242](../../../armadillo-iotg-a9e_product_manual_ja-1.18.0.pdf#page=241) です。
@@ -66,6 +80,12 @@ flowchart TD
 | NTP の設定を変更 | `POST /api/time/ntp_config` | `TimeAdmin` | `servers` と `initstepslew`。省略時は変更なし、`off` で削除、`default` で ABOS 標準値に復元 |
 | ホストのタイムゾーンを確認・設定 | `GET /api/time/timezone`、`POST /api/time/timezone` | 参照は `TimeView`、変更は `TimeAdmin` | `timezone`（例 `Asia/Tokyo`） |
 | 現在時刻を強制設定 | `POST /api/time/set` | `TimeAdmin` | `timestamp`（Unix 時刻） |
+
+たとえば、稼働中は2台のサーバーを使用し、起動時の同期を無効にして動作を確認する場合は次の順に操作します。`TimeAdmin` の設定用トークンと `TimeView` の参照用トークンを用途に応じて使います。
+
+1. `POST /api/time/ntp_config` に `servers=server 203.0.113.10 iburst`、`servers=server 203.0.113.11 iburst`、`initstepslew=off` を送ります。`servers` を複数指定する場合は同名のフォーム項目を繰り返します。IP アドレスは例示用です。
+2. `GET /api/time/ntp_config` で2つの設定行と `initstepslew: null` を確認します。`GET /api/time/ntp_info` の `ntp_server_ip` で現在選ばれている同期先を確認します。
+3. ABOS 標準の設定へ戻す場合は `POST /api/time/ntp_config` に `servers=default` と `initstepslew=default` を指定します。
 
 原典は [§6.12.6.13、pp.508–509](../../../armadillo-iotg-a9e_product_manual_ja-1.18.0.pdf#page=508) です。
 
