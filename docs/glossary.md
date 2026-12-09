@@ -10,8 +10,13 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | --- | --- | --- | --- |
 | ABOS（Armadillo Base OS） | コンテナ管理、ネットワーク管理、ソフトウェア更新を備えるアットマークテクノの Linux ディストリビューション。 | [ABOS の構成](a9e/os/abos.md#abos-の構成) | §2.1.3、pp.42–44 |
 | ABOS Web | A9E のネットワーク設定や SWU イメージのインストールをブラウザから行う Web UI。 | [ABOS Web から導入する](a9e/os/abos.md#abos-web-から導入する) | §3.1.5.2–§3.1.5.4、pp.79–86、§3.3.2、p.108 |
-| ABOSDE（Armadillo Base OS Development Environment） | コンテナや起動設定を作成し、アプリケーションを開発するための VS Code 拡張機能。 | [作業用 PC での開発](a9e/os/abos.md#作業用-pc-での開発) | §3.3.2、p.108 |
-| ATDE（Atmark Techno Development Environment） | アットマークテクノが提供する開発用の仮想マシンイメージ。 | [作業用 PC での開発](a9e/os/abos.md#作業用-pc-での開発) | §3.3.2、p.108 |
+| ABOSDE（Armadillo Base OS Development Environment） | コンテナや自動起動設定の作成、パッケージ導入、アプリケーション開発を行う VS Code 拡張機能。 | [ABOSDE の導入](a9e/software/development-environment.md#vs-code-に-abosde-を追加する) ｜ [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) | §3.1.3.2、p.69、§3.14–§3.14.2、pp.242–244 |
+| ATDE（Atmark Techno Development Environment） | アットマークテクノが提供する、クロス開発ツールを収録した仮想マシンイメージ。 | [ATDE のセットアップ](a9e/software/development-environment.md#atde-をセットアップする) ｜ [バックアップと移行](a9e/software/development-environment.md#atde-をバックアップ移行する) | §3.1.2、pp.62–68、§6.32、pp.583–584 |
+| VS Code（Visual Studio Code） | ATDE 内で A9E 向けのアプリケーション開発に用いるエディター。 | [VS Code のセットアップ](a9e/software/development-environment.md#vs-code-に-abosde-を追加する) | §3.1.3、pp.68–69 |
+| VirtualBox / Guest Additions | VirtualBox は作業用 PC で ATDE を動かす仮想化ソフトウェア。Guest Additions は共有フォルダーなどをサポートするゲスト側のソフトウェア。 | [ATDE のセットアップ](a9e/software/development-environment.md#atde-をセットアップする) | §3.1.2.1、p.62、§3.1.2.8–§3.1.2.9、pp.65–68 |
+| OVA（仮想アプライアンス） | ATDE の配布や仮想マシン全体の移行に使用する `.ova` 形式。 | [ATDE のセットアップ](a9e/software/development-environment.md#atde-をセットアップする) ｜ [バックアップと移行](a9e/software/development-environment.md#atde-をバックアップ移行する) | §3.1.2.2–§3.1.2.3、pp.62–63、§6.32、p.583 |
+| CUI（Character-based User Interface） | 文字ベースのユーザーインターフェース。ABOSDE の CUI アプリケーション開発ではシェルスクリプトまたは Python を使う。 | [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) | §3.1.2.5、pp.63–64、§3.14.1–§3.14.2、pp.242–244 |
+| GW コンテナ（ゲートウェイコンテナ） | ABOSDE で Python を使って拡張できる既存のゲートウェイ用コンテナ。 | [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) | §3.14.1–§3.14.2、pp.242–244 |
 | 初期化インストールディスク | A9E 用イメージを書き込んだ microSD カード。A9E を起動して eMMC のソフトウェアを初期化し、ABOS を更新する。 | [初期化と ABOS の更新](a9e/os/abos.md#初期化と-abos-の更新) | §3.1.4、pp.70–76 |
 | eMMC | A9E が通常起動に使う内蔵ストレージ。ブートローダー、ABOS、アプリケーション領域などを収める。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) ｜ [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.1.3、p.42、§2.6–§2.7、pp.59–60、§3.1.4.2、pp.73–76 |
 | rootfs（ルートファイルシステム） | OS のディレクトリ階層のルートとなるファイルシステム。A9E は eMMC に A 面と B 面を持つ。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §2.7、p.59 |
