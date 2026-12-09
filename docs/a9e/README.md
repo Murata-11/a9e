@@ -23,6 +23,8 @@
   - [コンテナ内ファイルの配置と操作](software/container-files.md)（§3.18、pp.299–311、§6.9.4.4、pp.403–405）
   - [A9E のアプリケーション方式と設計](software/application-design.md)（§3.7、§3.15–§3.17、§6.10–§6.11）
   - [A9E 向けソフトウェアのビルドと組み込み](software/build-and-install.md)（§3.15–§3.17、§5.3、§6.29）
+  - [A9E のログを保存・確認する](software/logging.md)（§3.7.4、pp.196–201、§6.31、pp.581–583）
+  - [A9E の SBOM を生成し、脆弱性とライセンスを確認する](software/sbom-and-licenses.md)（§2.8、p.60、§3.19–§3.20、pp.311–316、§5.6、p.350）
 - [その他](other/) — 安全上の注意、設置、量産、廃棄
 
 [製品マニュアル v1.18.0 の索引](manual-index.md)から原典の章・節を、[共通用語辞書](../glossary.md)から用語・略称を引けます。
