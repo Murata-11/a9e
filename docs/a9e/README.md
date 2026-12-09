@@ -2,6 +2,8 @@
 
 - [OS関連](os/) — Armadillo Base OS、ネットワーク設定、設定の永続化、SWUpdate
   - [Armadillo Base OS の基本と初期設定](os/abos.md)
+  - [ネットワーク設定](os/network.md)
+  - [時刻同期](os/time-sync.md)
 - [ハードウェア](hardware/) — 製品仕様、電源、インターフェース
 - [ソフトウェア](software/) — 開発環境、コンテナ、アプリケーション設計
 - [その他](other/) — 安全上の注意、設置、量産、廃棄
