@@ -13,6 +13,8 @@
 - [ハードウェア](hardware/) — 製品仕様、電源、インターフェース
   - [製品ラインアップと主要仕様](hardware/specifications.md)
   - [外部ポートとケース](hardware/ports.md)
+  - [電源入力・電圧と温度の監視・安全な電源切断](hardware/power.md)
+  - [省電力・間欠動作と起床条件](hardware/power-management.md)
   - [通信インターフェース](hardware/interfaces/communication.md)
   - [周辺機器インターフェース](hardware/interfaces/peripherals.md)
 - [ソフトウェア](software/) — 開発環境、コンテナ、アプリケーション設計

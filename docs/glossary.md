@@ -65,7 +65,7 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | Wi-SUN | A9E の対応モデルが B ルート、HAN、Enhanced HAN に使う無線通信方式。モデルにより内蔵または外付けアンテナを使う。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) ｜ [Wi-SUN モデルのブロック図](a9e/hardware/specifications.md#wi-sun-モデル) ｜ [Wi-SUN の接続と設定](a9e/hardware/interfaces/communication.md#wi-sun-と-enocean) | §2.3、pp.51–52、§2.5、p.58、§3.6.19、pp.185–188 |
 | SMA / RP-SMA（Reverse Polarity SMA） | 外付けアンテナ用のコネクタ。A9E の ANT2 は LTE 用の SMA、ANT1 はモデルに応じて Wi-SUN 用の SMA または WLAN/BT/TH 用の RP-SMA。 | [コネクタの位置と用途](a9e/hardware/ports.md#コネクタの位置と用途) | §2.4、pp.53–56 |
 | RS-485 | A9E の端子台で使える 2 線式のシリアル通信規格。内蔵の 120 Ω 終端抵抗は SW3 で切り替える。 | [端子台と信号](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [SW3](a9e/hardware/ports.md#スイッチと-led) ｜ [UART と RS-485](a9e/hardware/interfaces/peripherals.md#uart-と-rs-485) | §2.3–§2.4、pp.49–56、§3.6.10、pp.168–171 |
-| RTC（Real-Time Clock） | 日時を保持する基板上の時計。A9E では CON9 の電池からバックアップ給電できる。 | [RTC バックアップ電池の位置](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [RTC の接続と設定](a9e/hardware/interfaces/peripherals.md#rtc-とユーザー入出力) | §2.3–§2.4、pp.49–56、§3.6.14、pp.176–179 |
+| RTC（Real-Time Clock） | 日時を保持する基板上の時計。A9E では CON9 の電池からバックアップ給電できる。 | [RTC バックアップ電池の位置](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [RTC の接続と設定](a9e/hardware/interfaces/peripherals.md#rtc-とユーザー入出力) ｜ [RTC アラームで起床](a9e/hardware/power-management.md#deep-sleep-に移行する) | §2.3–§2.4、pp.49–56、§3.6.14、pp.176–179、§6.1.2.2、pp.354–355 |
 | pSLC（pseudo Single-Level Cell） | フラッシュメモリーを 1 セルあたり 1 ビットで使う方式。A9E の eMMC は出荷時に pSLC に設定される。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) | §2.3、pp.49–52 |
 | microSD / microSDHC / microSDXC | A9E の CON4 で使える着脱式ストレージカード。microSD は復旧や初期化にも使用できる。 | [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.4、pp.53–56、§2.6、p.59 |
 | スナップフィット | ツメをはめ込んで部品を固定する方式。A9E のケーストップとボトムは 4 か所のツメで固定する。 | [ケースの組み立て](a9e/hardware/ports.md#ケースの組み立て) ｜ [ケースの分解](a9e/hardware/ports.md#ケースの分解) | §3.5–§3.5.2、pp.139–144 |
@@ -82,4 +82,14 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | PWM（Pulse Width Modulation） | パルスの幅を変えて出力を制御する方式。A9E の同一 TPM 内では周期を共有する。 | [PWM](a9e/hardware/interfaces/peripherals.md#pwm) | §3.6.13、pp.174–176 |
 | ピンマルチプレクス | 同じ端子に複数の機能候補を持たせ、用途に応じて GPIO や UART などを割り当てる仕組み。 | [拡張基板と CON10](a9e/hardware/interfaces/peripherals.md#拡張基板と-con10) | §3.4.4、pp.118–119、§3.6.18、pp.184–185 |
 | ONOFF / PMIC（Power Management IC） | ONOFF は外部から電源状態を切り替える信号。PMIC は SoC の要求に従って電源を制御する IC。 | [外部からの電源制御](a9e/hardware/interfaces/peripherals.md#外部からの電源制御) | §3.4.5.5–§3.4.5.8、pp.130–132 |
-| IIO（Industrial I/O） | Linux で A/D コンバーターなどを扱う仕組み。A9E はラベルが vin の IIO デバイスを使って入力電圧を監視する。 | [入力電圧を監視する](a9e/hardware/interfaces/peripherals.md#入力電圧を監視する) | §3.6.22、pp.190–192 |
+| IIO（Industrial I/O） | Linux で A/D コンバーターなどを扱う仕組み。A9E はラベルが vin の IIO デバイスを使って入力電圧を監視する。 | [入力電圧を監視する](a9e/hardware/power.md#入力電圧を監視する) | §3.6.22、pp.190–192 |
+| VIN / GND | VIN は正側の電源入力、GND は電源の基準電位。A9E の端子台では CON3 の 11 番と 12 番を使う。 | [電源入力](a9e/hardware/power.md#電源入力) | §3.6.20、pp.188–189 |
+| `power-alertd` | 入力電圧を周期的に測り、設定したしきい値で通知などの処理を実行する ABOS サービス。 | [しきい値監視](a9e/hardware/power.md#power-alertd-でしきい値を監視する) | §6.15、pp.521–522 |
+| TEMPMON（Temperature Monitor） | A9E の i.MX 8ULP に内蔵された温度センサー。 | [CPU 温度を読む](a9e/hardware/power.md#cpu-温度を読む) | §6.18、p.545 |
+| サーマルシャットダウン | 温度が設定値に達したときにシステムを停止する保護機能。A9E の初期値は 95 ℃。 | [CPU 温度を読む](a9e/hardware/power.md#cpu-温度を読む) | §6.18、p.545 |
+| `atmark-thermal-profiler` | 温度や CPU 使用率などを CSV に記録する ABOS の開発用ツール。 | [運用時の負荷で温度を記録する](a9e/hardware/power.md#運用時の負荷で温度を記録する) | §6.21、pp.551–554 |
+| Active / Shutdown | Active は通常動作、Shutdown は Linux と CPU を停止する省電力モード。 | [動作モードと起床条件](a9e/hardware/power-management.md#動作モードと起床条件) | §3.7.3、pp.194–196、§6.1.1、pp.352–353 |
+| Deep Sleep / Suspend-to-RAM | CPU を待機させ、メモリー上の実行状態を保持して起床後に再開するモード。 | [Deep Sleep に移行する](a9e/hardware/power-management.md#deep-sleep-に移行する) | §3.7.3.5、p.196、§6.1.2、pp.353–355 |
+| Deep Sleep(SMS) / SMS（Short Message Service） | 携帯電話網の短いメッセージを受信して起床できる Deep Sleep モード。 | [SMS で起床する](a9e/hardware/power-management.md#sms-で起床する) | §3.7.3.6、p.196、§6.1.3、pp.355–356 |
+| `power-utils` | A9E の省電力遷移を制御するコマンド。コンテナ終了時の間欠動作は `power-utils.conf` で設定する。 | [コンテナ終了をトリガにする](a9e/hardware/power-management.md#コンテナ終了をトリガにする) ｜ [遷移を一時停止または無効化する](a9e/hardware/power-management.md#遷移を一時停止または無効化する) | §6.1.4–§6.1.6、pp.356–360 |
+| `signal_indicator` / DTS overlay | `signal_indicator` は安全な電源切断のタイミングを GPIO で通知する。起動時に Device Tree に適用する DTS overlay で通知出力を選ぶ。 | [安全に電源を切断する](a9e/hardware/power.md#安全に電源を切断する) | §6.22、pp.554–555 |

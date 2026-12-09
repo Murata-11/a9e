@@ -45,10 +45,12 @@
 | §3.6.14、§3.6.16–§3.6.17 | RTC、ユーザースイッチ、LED | 176–184 | [RTC とユーザー入出力](hardware/interfaces/peripherals.md#rtc-とユーザー入出力) |
 | §3.6.18 | 拡張インターフェース | 184–185 | [拡張基板と CON10](hardware/interfaces/peripherals.md#拡張基板と-con10) |
 | §3.6.19、§3.6.21 | Wi-SUN、EnOcean | 185–188、189–190 | [Wi-SUN と EnOcean](hardware/interfaces/communication.md#wi-sun-と-enocean) |
-| §3.6.20、§3.6.22 | 電源入力、入力電圧監視 | 188–189、190–192 | [電源入力と監視](hardware/interfaces/peripherals.md#電源入力と監視) |
+| §3.6.20、§3.6.22 | 電源入力、入力電圧監視 | 188–189、190–192 | [電源入力](hardware/power.md#電源入力)、[入力電圧を監視する](hardware/power.md#入力電圧を監視する) |
+| §3.7.3 | 省電力・間欠動作の設計 | 194–196 | [動作モードと起床条件](hardware/power-management.md#動作モードと起床条件) |
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
 | §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
+| §6.1 | 省電力・間欠動作機能を使う | 352–360 | [省電力・間欠動作と起床条件](hardware/power-management.md) |
 | §6.2 | persist_file について | 360–365 | [開発時の変更を保存する](os/persistence.md#persist_file-で開発時の変更を保存する) |
 | §6.3 | swupdate を使用してアップデートする | 365–373 | [更新対象から方式を選ぶ](os/swupdate.md#更新対象から方式を選ぶ)、[差分更新](os/swupdate.md#差分更新)、[ABOS の一括更新](os/swupdate.md#abos-の一括更新) |
 | §6.4 | mkswu の .desc ファイルを編集する | 373–382 | [desc の設定とコマンド](os/swupdate.md#desc-の設定とコマンド)、[更新完了後の挙動](os/swupdate.md#更新完了後の挙動) |
@@ -60,6 +62,7 @@
 | §6.12.6.1–§6.12.6.4、§6.12.6.7–§6.12.6.12 | REST API の認証とネットワーク設定 | 490–494、497–508 | [ネットワークを REST API で設定](os/network.md#rest-api-で設定する) |
 | §6.12.6.13 | Rest API : 時刻の設定 | 508–509 | [時刻同期を REST API で設定](os/time-sync.md#rest-api-で設定する) |
 | §6.14 | ssh 経由で Armadillo Base OS にアクセスする | 521 | [SSH](os/ssh.md) |
+| §6.15 | 入力電圧監視サービス (power-alertd) を使用する | 521–522 | [power-alertd でしきい値を監視する](hardware/power.md#power-alertd-でしきい値を監視する) |
 | §6.16 | コマンドラインからネットワーク設定を行う | 522–543 | [ネットワーク設定の CLI 参照先](os/network.md#用途から設定箇所を選ぶ) |
 | §6.16.1–§6.16.4 | 接続可能なネットワーク・nmcli・有線 LAN | 523–527 | [接続詳細設定と nmcli](os/network.md#接続詳細設定と-nmcli) |
 | §6.16.5.3–§6.16.5.7 | SIM 契約に応じた LTE コネクション設定 | 530–531 | [SIM 契約に応じた LTE 設定](os/network.md#sim-契約に応じた-lte-設定) |
@@ -67,6 +70,9 @@
 | §6.16.6–§6.16.7 | 無線 LAN クライアントとアクセスポイント | 537–541 | [WLAN](os/network.md#wlan) |
 | §6.16.8 | ファイアウォールの設定方法 | 541–543 | [IP フィルタリング](os/network.md#ip-フィルタリング) |
 | §6.17 | コマンドラインからストレージを使用する | 543–545 | [microSD のマウントと取り外し](os/storage.md#microsd-のマウントと取り外し)、[パーティション変更とフォーマット](os/storage.md#microsd-のパーティション変更とフォーマット) |
+| §6.18 | コマンドラインから CPU の測定温度を取得する | 545 | [CPU 温度を読む](hardware/power.md#cpu-温度を読む) |
+| §6.21 | 動作中の Armadillo の温度を測定する | 551–554 | [運用時の負荷で温度を記録する](hardware/power.md#運用時の負荷で温度を記録する) |
+| §6.22 | 電源を安全に切るタイミングを通知する | 554–555 | [安全に電源を切断する](hardware/power.md#安全に電源を切断する) |
 | §6.23 | Armadillo Base OS をアップデートする | 555 | [ABOS の一括更新](os/swupdate.md#abos-の一括更新)、[更新前のファイルを取り出す](os/rollback.md#更新前のファイルを取り出す) |
 | §6.24 | ロールバック状態を確認する | 555–556 | [ロールバック状態を確認する](os/rollback.md#ロールバック状態を確認する) |
 | §6.34 | シリアル通信ソフトウェア(minicom) | 587–591 | [Linux・ATDE で minicom を使う](os/serial-console.md#linuxatde-で-minicom-を使う) |
