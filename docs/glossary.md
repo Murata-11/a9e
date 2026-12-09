@@ -27,6 +27,9 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | GPLv3 / AGPLv3 / LGPLv3 | GNU 系のソフトウェアライセンス。原典の検出コマンドは GPLv3 と AGPLv3 を対象とし、LGPLv3 は対象外。 | [SBOM 内の GPLv3 と AGPLv3 を確認する](a9e/software/sbom-and-licenses.md#sbom-内の-gplv3-と-agplv3-を確認する) | §3.20.3、pp.314–316 |
 | Armadillo Twin | Armadillo の運用管理サービス。登録済み SBOM の定期スキャンで新たに検出した脆弱性を管理画面に表示する。 | [Armadillo Twin で運用中も確認する](a9e/software/sbom-and-licenses.md#armadillo-twin-で運用中も確認する) | §5.6、p.350 |
 | 初期化インストールディスク | A9E 用イメージを書き込んだ microSD カード。A9E を起動して eMMC のソフトウェアを初期化し、ABOS を更新する。 | [初期化と ABOS の更新](a9e/os/abos.md#初期化と-abos-の更新) | §3.1.4、pp.70–76 |
+| 量産用インストールディスク（クローン用） | 開発済み A9E のシステムを複製し、別の個体の eMMC へ書き込む起動用 microSD。 | [インストールディスクで書き込む](a9e/other/mass-production.md#インストールディスクで書き込む) | §4.4–§4.4.10、pp.324–339 |
+| `installer_overrides.sh` / `INST_DATA` | インストール処理の前後に個体別設定やログ保存を行うスクリプトと、その配置先にできる任意の exFAT パーティション。 | [起動制限と個体別設定](a9e/other/mass-production.md#起動制限と個体別設定) | §4.4.9.3–§4.4.9.6、pp.334–339 |
+| JTAG / SD ブート | JTAG はハードウェアのデバッグ用インターフェース。SD ブートは microSD を起動元にする機能。量産用インストールディスクの設定で無効化できる。 | [起動制限と個体別設定](a9e/other/mass-production.md#起動制限と個体別設定) | §4.4.9.1、pp.332–333 |
 | eMMC | A9E が通常起動に使う内蔵ストレージ。ブートローダー、ABOS、アプリケーション領域などを収める。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) ｜ [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.1.3、p.42、§2.6–§2.7、pp.59–60、§3.1.4.2、pp.73–76 |
 | rootfs（ルートファイルシステム） | OS のディレクトリ階層のルートとなるファイルシステム。A9E は eMMC に A 面と B 面を持つ。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §2.7、p.59 |
 | A/B アップデート | 稼働面と更新先の二面を交互に使い、書き込み中も稼働面を保持する方式。 | [ABOS の更新とロールバック](a9e/os/rollback.md) ｜ [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §3.3.4.3、p.110、§2.7、pp.59–60 |
@@ -54,7 +57,7 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | SSH（Secure Shell） / OpenSSH | SSH はネットワーク経由で暗号化された接続を確立し、リモートログインなどを行うプロトコル。OpenSSH はその実装。 | [SSH で A9E に接続する](a9e/os/ssh.md) | §6.14、p.521 |
 | `sshd` | A9E の OpenSSH サーバー。既定では停止しており、`default` ランレベルに登録すると起動時に実行される。 | [SSH サーバーを自動起動する](a9e/os/ssh.md#ssh-サーバーを自動起動する) | §6.14、p.521 |
 | `persist_file` | ホスト rootfs の RAM 上の変更を eMMC に反映するコマンド。OS 更新用の保持ルールも登録できる。 | [開発時の変更を保存する](a9e/os/persistence.md#persist_file-で開発時の変更を保存する) ｜ [SSH の自動起動例](a9e/os/ssh.md#ssh-サーバーを自動起動する) ｜ [シリアルコンソールでの例](a9e/os/serial-console.md#起動ログとログイン) | §6.2、pp.360–365、§3.1.7.4、p.100、§6.14、p.521 |
-| SWUpdate | A9E でソフトウェアの更新を適用する仕組み。端末の `swupdate` が SWU イメージを検証し、更新先へインストールする。 | [SWUpdate でソフトウェアを更新する](a9e/os/swupdate.md) | §3.3.3–§3.3.4、pp.108–114、§6.3、pp.365–373 |
+| SWUpdate | A9E でソフトウェアの更新を適用する仕組み。端末の `swupdate` が SWU イメージを検証し、更新先へインストールする。 | [SWUpdate でソフトウェアを更新する](a9e/os/swupdate.md) ｜ [量産用 SWU](a9e/other/mass-production.md#swupdate-で書き込む) | §4.5、pp.339–340、§3.3.3–§3.3.4、pp.108–114、§6.3、pp.365–373 |
 | `swupdate_preserve_files` | OS 更新で旧 rootfs からコピーするファイルとタイミングを指定する設定。 | [OS 更新をまたいで保持する](a9e/os/persistence.md#swupdate_preserve_files-で-os-更新をまたいで保持する) | §6.5、pp.382–383 |
 | ユーザーデータディレクトリ | 電源断・SWUpdate 後もデータを保持する領域。`/var/app/volumes` と `/var/app/rollback/volumes` はロールバック時の扱いが異なる。 | [ユーザーデータの保存先](a9e/os/persistence.md#ユーザーデータの保存先) | §3.3.5.1、pp.115–116 |
 | Btrfs / CoW（Copy-on-Write） | ユーザーデータ領域のファイルシステムと、変更内容を別の領域に書き出す仕組み。 | [ユーザーデータの保存先](a9e/os/persistence.md#ユーザーデータの保存先) | §3.3.5.1、pp.115–116 |
@@ -79,7 +82,7 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | DNS（Domain Name System） | ホスト名から IP アドレスなどを引く仕組み。A9E では DHCP から取得するか、接続プロファイルに DNS サーバーを指定する。 | [接続詳細設定と nmcli](a9e/os/network.md#接続詳細設定と-nmcli) | §6.16.3.7、p.526 |
 | `hostapd` / `dnsmasq` | CLI で WLAN AP を構成するとき、無線 AP を動かすサービスと、子機にアドレスを配布する DNS・DHCP サービス。 | [WLAN](a9e/os/network.md#wlan) ｜ [DHCP サーバー](a9e/os/network.md#dhcp-サーバー) | §6.16.7、pp.538–541 |
 | REST API | HTTP のメソッドとパスを使い、アプリケーションや CLI から ABOS Web の設定を参照・変更するインターフェース。 | [ネットワーク設定](a9e/os/network.md#rest-api-で設定する) ｜ [時刻同期](a9e/os/time-sync.md#rest-api-で設定する) | §6.12.6、pp.490–512 |
-| BTO（Build to Order） | モジュールやケースの有無、部品実装、ROM イメージ書き込みなどを指定して量産用の機器を注文するサービス。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) ｜ [アンテナ接続](a9e/hardware/interfaces/communication.md#bto-で外付けアンテナを使う) | §2.2、pp.46–48、§3.4.4.5、pp.123–125 |
+| BTO（Build to Order） | モジュールやケースの有無、部品実装、ROM イメージ書き込みなどを指定して量産用の機器を注文するサービス。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) ｜ [アンテナ接続](a9e/hardware/interfaces/communication.md#bto-で外付けアンテナを使う) ｜ [量産工程と調達方法](a9e/other/mass-production.md#量産工程と調達方法) | §4.2、p.323、§2.2、pp.46–48、§3.4.4.5、pp.123–125 |
 | LTE Cat.1 bis | A9E のモバイル通信対応モデルが搭載する LTE の端末カテゴリ。A9E では nanoSIM と LTE 用外付けアンテナを使用する。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) ｜ [LTE インターフェース](a9e/hardware/interfaces/communication.md#lte) | §2.3、pp.49–52、§3.6.6、pp.156–158 |
 | WLAN/BT/TH | 無線 LAN、Bluetooth、IEEE 802.15.4（TH）に対応する A9E のコンボモジュール。搭載モデルでは ANT1 に外付けアンテナを接続する。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) ｜ [ANT1 の位置](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [Bluetooth と TH](a9e/hardware/interfaces/communication.md#bluetooth-と-th) | §2.3–§2.4、pp.49–56、§3.6.3–§3.6.5、pp.150–156 |
 | Wi-SUN | A9E の対応モデルが B ルート、HAN、Enhanced HAN に使う無線通信方式。モデルにより内蔵または外付けアンテナを使う。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) ｜ [Wi-SUN モデルのブロック図](a9e/hardware/specifications.md#wi-sun-モデル) ｜ [Wi-SUN の接続と設定](a9e/hardware/interfaces/communication.md#wi-sun-と-enocean) | §2.3、pp.51–52、§2.5、p.58、§3.6.19、pp.185–188 |
