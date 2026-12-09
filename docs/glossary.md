@@ -15,8 +15,8 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | VS Code（Visual Studio Code） | ATDE 内で A9E 向けのアプリケーション開発に用いるエディター。 | [VS Code のセットアップ](a9e/software/development-environment.md#vs-code-に-abosde-を追加する) | §3.1.3、pp.68–69 |
 | VirtualBox / Guest Additions | VirtualBox は作業用 PC で ATDE を動かす仮想化ソフトウェア。Guest Additions は共有フォルダーなどをサポートするゲスト側のソフトウェア。 | [ATDE のセットアップ](a9e/software/development-environment.md#atde-をセットアップする) | §3.1.2.1、p.62、§3.1.2.8–§3.1.2.9、pp.65–68 |
 | OVA（仮想アプライアンス） | ATDE の配布や仮想マシン全体の移行に使用する `.ova` 形式。 | [ATDE のセットアップ](a9e/software/development-environment.md#atde-をセットアップする) ｜ [バックアップと移行](a9e/software/development-environment.md#atde-をバックアップ移行する) | §3.1.2.2–§3.1.2.3、pp.62–63、§6.32、p.583 |
-| CUI（Character-based User Interface） | 文字ベースのユーザーインターフェース。ABOSDE の CUI アプリケーション開発ではシェルスクリプトまたは Python を使う。 | [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) | §3.1.2.5、pp.63–64、§3.14.1–§3.14.2、pp.242–244 |
-| GW コンテナ（ゲートウェイコンテナ） | ABOSDE で Python を使って拡張できる既存のゲートウェイ用コンテナ。 | [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) | §3.14.1–§3.14.2、pp.242–244 |
+| CUI（Character-based User Interface） | 文字ベースのユーザーインターフェース。ABOSDE の CUI アプリケーション開発ではシェルスクリプトまたは Python を使う。 | [方式の比較](a9e/software/application-design.md#アプリケーション方式を選ぶ) ｜ [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) | §3.14、pp.242–244、§3.16、pp.266–282 |
+| GW コンテナ（ゲートウェイコンテナ） | A9E のインターフェースを操作し、計測データをクラウドへ送信できる配布コンテナ。ABOSDE で Python を使って拡張できる。 | [開発手順の選択](a9e/software/development-environment.md#abosde-で開発手順を選ぶ) ｜ [設定と運用](a9e/software/application-design.md#ゲートウェイコンテナの設定と運用) | §3.14.1–§3.14.2、pp.242–244、§3.15、pp.244–266、§6.10、pp.422–483 |
 | 初期化インストールディスク | A9E 用イメージを書き込んだ microSD カード。A9E を起動して eMMC のソフトウェアを初期化し、ABOS を更新する。 | [初期化と ABOS の更新](a9e/os/abos.md#初期化と-abos-の更新) | §3.1.4、pp.70–76 |
 | eMMC | A9E が通常起動に使う内蔵ストレージ。ブートローダー、ABOS、アプリケーション領域などを収める。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) ｜ [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.1.3、p.42、§2.6–§2.7、pp.59–60、§3.1.4.2、pp.73–76 |
 | rootfs（ルートファイルシステム） | OS のディレクトリ階層のルートとなるファイルシステム。A9E は eMMC に A 面と B 面を持つ。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §2.7、p.59 |
@@ -37,7 +37,7 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | pod | 同じネットワーク名前空間を共有するコンテナのグループ。 | [ネットワークとサーバー](a9e/software/containers.md#ネットワークとサーバー) | §6.9.2.12、p.395、§6.9.4.7、p.406 |
 | ボリュームマウント | ホストのファイルやディレクトリをコンテナ内のパスで使う設定。ABOS の起動設定では `add_volumes` を使う。 | [起動設定と実行時データの保存先](a9e/software/container-files.md#起動設定と実行時データの保存先) | §6.9.2.6、pp.389–390、§6.9.4.4、pp.403–405 |
 | `container/resources/` | SWU 作成時にコンテナ内へコピーするファイルを配置する、ATDE 上の ABOSDE プロジェクトのディレクトリ。 | [イメージに組み込むファイルを配置する](a9e/software/container-files.md#イメージに組み込むファイルを配置する) | §3.18.1、pp.299–300 |
-| SBOM（Software Bill of Materials） | コンテナイメージなどに含まれるソフトウェア部品やライセンス情報を記録する部品表。 | [イメージを導入・更新する](a9e/software/containers.md#イメージを導入更新する) | §6.9.5.1、pp.413–414、§6.9.6.1、p.415 |
+| SBOM（Software Bill of Materials） | コンテナイメージなどに含まれるソフトウェア部品やライセンス情報を記録する部品表。 | [イメージを導入・更新する](a9e/software/containers.md#イメージを導入更新する) ｜ [リリースと運用中の更新](a9e/software/build-and-install.md#リリースと運用中の更新) ｜ [Alpine Linux のビルド](a9e/software/build-and-install.md#alpine-linux-ルートファイルシステムをビルドする) | §6.9.5.1、pp.413–414、§6.9.6.1、p.415、§3.16.7、p.281、§3.17.7、p.298、§6.29.3、p.580 |
 | OverlayFS | ABOS で eMMC の下位層と RAM の上位層を重ね、統合した rootfs として見せる仕組み。 | [OverlayFS の読み書き](a9e/os/persistence.md#overlayfs-の読み書き) | §3.3.5、pp.114–115、§6.2、pp.360–362 |
 | セキュアエレメント | 対応する認証鍵や証明書を安全に保存・利用するためのハードウェア。 | [ホスト OS とコンテナの役割](a9e/os/abos.md#ホスト-os-とコンテナの役割) | §2.1.3、pp.42–44、§3.3.1、p.107 |
 | ロールバック | A/B 更新で保持した以前の面に戻すこと。起動失敗時の自動切り替えと手動切り替えがある。 | [ABOS の更新とロールバック](a9e/os/rollback.md) ｜ [ユーザーデータの保存先](a9e/os/persistence.md#ユーザーデータの保存先) | §3.3.4.4、p.111、§6.24、pp.555–556 |
@@ -104,3 +104,8 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | Deep Sleep(SMS) / SMS（Short Message Service） | 携帯電話網の短いメッセージを受信して起床できる Deep Sleep モード。 | [SMS で起床する](a9e/hardware/power-management.md#sms-で起床する) | §3.7.3.6、p.196、§6.1.3、pp.355–356 |
 | `power-utils` | A9E の省電力遷移を制御するコマンド。コンテナ終了時の間欠動作は `power-utils.conf` で設定する。 | [コンテナ終了をトリガにする](a9e/hardware/power-management.md#コンテナ終了をトリガにする) ｜ [遷移を一時停止または無効化する](a9e/hardware/power-management.md#遷移を一時停止または無効化する) | §6.1.4–§6.1.6、pp.356–360 |
 | `signal_indicator` / DTS overlay | `signal_indicator` は安全な電源切断のタイミングを GPIO で通知する。起動時に Device Tree に適用する DTS overlay で通知出力を選ぶ。 | [安全に電源を切断する](a9e/hardware/power.md#安全に電源を切断する) | §6.22、pp.554–555 |
+| `cloud_agent.conf` / `sensing_mgr.conf` | ゲートウェイコンテナのクラウド接続用設定と、インターフェース・送信動作用設定。 | [設定と運用](a9e/software/application-design.md#ゲートウェイコンテナの設定と運用) | §3.15.4、pp.248–259、§6.10.8、p.445 |
+| Modbus RTU | A9E のゲートウェイコンテナが RS-485 経由で外部機器のレジスタ読み書きに用いる通信方式。 | [設定と運用](a9e/software/application-design.md#ゲートウェイコンテナの設定と運用) | §3.15.4.3、pp.257–259、§6.10.1、p.422 |
+| Dockerfile | コンテナイメージの作成時に実行するパッケージ導入やリソースのコピーなどを記述するファイル。 | [コンテナと SWU の設定](a9e/software/build-and-install.md#コンテナと-swu-の設定) | §3.16.3.3、pp.269–271、§3.17.3.3、pp.285–287 |
+| `development.swu` / `release.swu` | ABOSDE が生成する開発確認用と製品配布・運用更新用の SWU イメージ。 | [開発から書き込みまで](a9e/software/build-and-install.md#開発から書き込みまで) ｜ [リリースと運用中の更新](a9e/software/build-and-install.md#リリースと運用中の更新) | §3.15–§3.17、pp.244–299、§5.3、pp.346–347 |
+| build-rootfs | ATDE 上で A9E 向け Alpine Linux ルートファイルシステムを構成し、アーカイブにするツール。 | [Alpine Linux のビルド](a9e/software/build-and-install.md#alpine-linux-ルートファイルシステムをビルドする) | §6.29.3、pp.577–581 |
