@@ -13,10 +13,10 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | ABOSDE（Armadillo Base OS Development Environment） | コンテナや起動設定を作成し、アプリケーションを開発するための VS Code 拡張機能。 | [作業用 PC での開発](a9e/os/abos.md#作業用-pc-での開発) | §3.3.2、p.108 |
 | ATDE（Atmark Techno Development Environment） | アットマークテクノが提供する開発用の仮想マシンイメージ。 | [作業用 PC での開発](a9e/os/abos.md#作業用-pc-での開発) | §3.3.2、p.108 |
 | 初期化インストールディスク | A9E 用イメージを書き込んだ microSD カード。A9E を起動して eMMC のソフトウェアを初期化し、ABOS を更新する。 | [初期化と ABOS の更新](a9e/os/abos.md#初期化と-abos-の更新) | §3.1.4、pp.70–76 |
-| eMMC | A9E が通常起動に使う内蔵ストレージ。ブートローダー、ABOS、アプリケーション領域などを収める。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §2.1.3、p.42、§3.1.4.2、pp.73–76、§2.7、pp.59–60 |
+| eMMC | A9E が通常起動に使う内蔵ストレージ。ブートローダー、ABOS、アプリケーション領域などを収める。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) ｜ [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.1.3、p.42、§2.6–§2.7、pp.59–60、§3.1.4.2、pp.73–76 |
 | rootfs（ルートファイルシステム） | OS のディレクトリ階層のルートとなるファイルシステム。A9E は eMMC に A 面と B 面を持つ。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §2.7、p.59 |
 | A/B アップデート | 稼働面と更新先の二面を交互に使い、書き込み中も稼働面を保持する方式。 | [ABOS の更新とロールバック](a9e/os/rollback.md) ｜ [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §3.3.4.3、p.110、§2.7、pp.59–60 |
-| GPP（General Purpose Partition） | eMMC の汎用パーティション。A9E では予約、動作ログ、ログ予備、ユーザーの各領域がある。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) | §2.7、p.60 |
+| GPP（General Purpose Partition） | eMMC の汎用パーティション。A9E では予約、動作ログ、ログ予備、ユーザーの各領域がある。 | [eMMC のパーティション](a9e/os/storage.md#emmc-のパーティション) ｜ [GPP の用途とデバイス名](a9e/hardware/specifications.md#使用可能なストレージ) | §2.6、p.59、§2.7、p.60 |
 | SWU イメージ | SWUpdate が 1 回の更新で適用する配布形式（`.swu`）。更新対象、署名付きの命令ファイル、チェックサムなどを含む。 | [SWU イメージを作る](a9e/os/swupdate.md#swu-イメージを作る) ｜ [初期設定のインストール](a9e/os/abos.md#初期設定のインストール) | §3.3.4.1、pp.109–110、§5.4、pp.347–349 |
 | `mkswu` / `.desc` | `.desc` に更新時の命令を記述し、作業用 PC の `mkswu` で署名付きの SWU イメージを生成する。 | [desc の設定とコマンド](a9e/os/swupdate.md#desc-の設定とコマンド) | §5.4.1–§5.4.3、pp.347–349、§6.4、pp.373–382 |
 | `sw-description` | SWU 内の命令ファイル。 `mkswu` が署名し、A9E は `/etc/swupdate.pem` の証明書で検証する。 | [署名と暗号化](a9e/os/swupdate.md#署名と暗号化) | §6.7–§6.8、pp.383–385 |
@@ -59,3 +59,13 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | DNS（Domain Name System） | ホスト名から IP アドレスなどを引く仕組み。A9E では DHCP から取得するか、接続プロファイルに DNS サーバーを指定する。 | [接続詳細設定と nmcli](a9e/os/network.md#接続詳細設定と-nmcli) | §6.16.3.7、p.526 |
 | `hostapd` / `dnsmasq` | CLI で WLAN AP を構成するとき、無線 AP を動かすサービスと、子機にアドレスを配布する DNS・DHCP サービス。 | [WLAN](a9e/os/network.md#wlan) ｜ [DHCP サーバー](a9e/os/network.md#dhcp-サーバー) | §6.16.7、pp.538–541 |
 | REST API | HTTP のメソッドとパスを使い、アプリケーションや CLI から ABOS Web の設定を参照・変更するインターフェース。 | [ネットワーク設定](a9e/os/network.md#rest-api-で設定する) ｜ [時刻同期](a9e/os/time-sync.md#rest-api-で設定する) | §6.12.6、pp.490–512 |
+| BTO（Build to Order） | モジュールやケースの有無、部品実装、ROM イメージ書き込みなどを指定して量産用の機器を注文するサービス。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) | §2.2、pp.46–48 |
+| LTE Cat.1 bis | A9E のモバイル通信対応モデルが搭載する LTE の端末カテゴリ。A9E では nanoSIM と LTE 用外付けアンテナを使用する。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) | §2.3、pp.49–52 |
+| WLAN/BT/TH | 無線 LAN、Bluetooth、IEEE 802.15.4（TH）に対応する A9E のコンボモジュール。搭載モデルでは ANT1 に外付けアンテナを接続する。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) ｜ [ANT1 の位置](a9e/hardware/ports.md#コネクタの位置と用途) | §2.3–§2.4、pp.49–56、§3.6.5、p.153 |
+| Wi-SUN | A9E の対応モデルが B ルート、HAN、Enhanced HAN に使う無線通信方式。モデルにより内蔵または外付けアンテナを使う。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) ｜ [Wi-SUN モデルのブロック図](a9e/hardware/specifications.md#wi-sun-モデル) | §2.3、pp.51–52、§2.5、p.58 |
+| SMA / RP-SMA（Reverse Polarity SMA） | 外付けアンテナ用のコネクタ。A9E の ANT2 は LTE 用の SMA、ANT1 はモデルに応じて Wi-SUN 用の SMA または WLAN/BT/TH 用の RP-SMA。 | [コネクタの位置と用途](a9e/hardware/ports.md#コネクタの位置と用途) | §2.4、pp.53–56 |
+| RS-485 | A9E の端子台で使える 2 線式のシリアル通信規格。内蔵の 120 Ω 終端抵抗は SW3 で切り替える。 | [端子台と信号](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [SW3](a9e/hardware/ports.md#スイッチと-led) | §2.3–§2.4、pp.49–56 |
+| RTC（Real-Time Clock） | 日時を保持する基板上の時計。A9E では CON9 の電池からバックアップ給電できる。 | [RTC バックアップ電池の位置](a9e/hardware/ports.md#コネクタの位置と用途) | §2.3–§2.4、pp.49–56 |
+| pSLC（pseudo Single-Level Cell） | フラッシュメモリーを 1 セルあたり 1 ビットで使う方式。A9E の eMMC は出荷時に pSLC に設定される。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) | §2.3、pp.49–52 |
+| microSD / microSDHC / microSDXC | A9E の CON4 で使える着脱式ストレージカード。microSD は復旧や初期化にも使用できる。 | [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.4、pp.53–56、§2.6、p.59 |
+| スナップフィット | ツメをはめ込んで部品を固定する方式。A9E のケーストップとボトムは 4 か所のツメで固定する。 | [ケースの組み立て](a9e/hardware/ports.md#ケースの組み立て) ｜ [ケースの分解](a9e/hardware/ports.md#ケースの分解) | §3.5–§3.5.2、pp.139–144 |
