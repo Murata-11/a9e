@@ -17,13 +17,17 @@
 | --- | --- | ---: | --- |
 | §2.1.3 | Armadillo Base OS とは | 42–44 | [ABOS の構成](os/abos.md#abos-の構成) |
 | §2.1.4 | Armadillo Base OS のメンテナンスポリシーとアップデートの推奨 | 44 | [メンテナンスと後方互換性](os/abos.md#メンテナンスと後方互換性) |
+| §2.7 | ストレージデバイスのパーティション構成 | 59–60 | [eMMC のパーティション](os/storage.md#emmc-のパーティション) |
 | §3.1.4 | Armadillo の初期化と ABOS のアップデート | 70–76 | [初期化と ABOS の更新](os/abos.md#初期化と-abos-の更新) |
 | §3.1.5 | Armadillo に初期設定をインストールする | 76–86 | [初期設定のインストール](os/abos.md#初期設定のインストール) |
 | §3.1.7 | シリアルコンソールを使用する | 96–102 | [シリアルコンソール](os/serial-console.md) |
 | §3.3.1 | 一般的な Linux OS 搭載組み込み機器との違い | 107 | [ホスト OS とコンテナの役割](os/abos.md#ホスト-os-とコンテナの役割) |
 | §3.3.2 | Armadillo Base OS 搭載機器のソフトウェア開発手法 | 108 | [作業用 PC での開発](os/abos.md#作業用-pc-での開発) |
+| §3.3.5 | ファイルの取り扱いについて | 114–116 | [設定とデータの永続化](os/persistence.md) |
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
+| §6.2 | persist_file について | 360–365 | [開発時の変更を保存する](os/persistence.md#persist_file-で開発時の変更を保存する) |
+| §6.5 | swupdate_preserve_files について | 382–383 | [OS 更新をまたいで保持する](os/persistence.md#swupdate_preserve_files-で-os-更新をまたいで保持する) |
 | §6.12.1–§6.12.2、§6.12.10–§6.12.12 | ABOS Web の機能・アクセス制限・サービス管理 | 484、513–515 | [ABOS Web にアクセスする](os/network.md#abos-web-にアクセスする) |
 | §6.12.5 | 時刻設定 | 488–490 | [ABOS Web で時刻同期を設定](os/time-sync.md#abos-web-で設定する) |
 | §6.12.6.1–§6.12.6.4、§6.12.6.7–§6.12.6.12 | REST API の認証とネットワーク設定 | 490–494、497–508 | [ネットワークを REST API で設定](os/network.md#rest-api-で設定する) |
@@ -35,4 +39,5 @@
 | §6.16.5.11 | LTE 再接続サービス | 532–535 | [LTE 再接続サービス](os/network.md#lte-再接続サービス) |
 | §6.16.6–§6.16.7 | 無線 LAN クライアントとアクセスポイント | 537–541 | [WLAN](os/network.md#wlan) |
 | §6.16.8 | ファイアウォールの設定方法 | 541–543 | [IP フィルタリング](os/network.md#ip-フィルタリング) |
+| §6.17 | コマンドラインからストレージを使用する | 543–545 | [microSD のマウントと取り外し](os/storage.md#microsd-のマウントと取り外し)、[パーティション変更とフォーマット](os/storage.md#microsd-のパーティション変更とフォーマット) |
 | §6.34 | シリアル通信ソフトウェア(minicom) | 587–591 | [Linux・ATDE で minicom を使う](os/serial-console.md#linuxatde-で-minicom-を使う) |
