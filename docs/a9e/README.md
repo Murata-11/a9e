@@ -8,6 +8,8 @@
   - [時刻同期](os/time-sync.md)
   - [ストレージ構成と microSD の操作](os/storage.md)
   - [設定とデータの永続化](os/persistence.md)
+  - [SWUpdate でソフトウェアを更新する](os/swupdate.md)
+  - [ABOS の更新とロールバックを確認する](os/rollback.md)
 - [ハードウェア](hardware/) — 製品仕様、電源、インターフェース
 - [ソフトウェア](software/) — 開発環境、コンテナ、アプリケーション設計
 - [その他](other/) — 安全上の注意、設置、量産、廃棄

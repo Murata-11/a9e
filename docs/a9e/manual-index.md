@@ -23,11 +23,18 @@
 | §3.1.7 | シリアルコンソールを使用する | 96–102 | [シリアルコンソール](os/serial-console.md) |
 | §3.3.1 | 一般的な Linux OS 搭載組み込み機器との違い | 107 | [ホスト OS とコンテナの役割](os/abos.md#ホスト-os-とコンテナの役割) |
 | §3.3.2 | Armadillo Base OS 搭載機器のソフトウェア開発手法 | 108 | [作業用 PC での開発](os/abos.md#作業用-pc-での開発) |
+| §3.3.3–§3.3.4.2、§3.3.4.5 | アップデート機能、SWU、署名、インストール | 108–110、111–114 | [SWUpdate](os/swupdate.md)、[インストール方法を選ぶ](os/swupdate.md#インストール方法を選ぶ) |
+| §3.3.4.3–§3.3.4.4 | A/B アップデートとロールバック | 110–111 | [ABOS の更新とロールバック](os/rollback.md) |
 | §3.3.5 | ファイルの取り扱いについて | 114–116 | [設定とデータの永続化](os/persistence.md) |
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
+| §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
 | §6.2 | persist_file について | 360–365 | [開発時の変更を保存する](os/persistence.md#persist_file-で開発時の変更を保存する) |
-| §6.5 | swupdate_preserve_files について | 382–383 | [OS 更新をまたいで保持する](os/persistence.md#swupdate_preserve_files-で-os-更新をまたいで保持する) |
+| §6.3 | swupdate を使用してアップデートする | 365–373 | [更新対象から方式を選ぶ](os/swupdate.md#更新対象から方式を選ぶ)、[差分更新](os/swupdate.md#差分更新)、[ABOS の一括更新](os/swupdate.md#abos-の一括更新) |
+| §6.4 | mkswu の .desc ファイルを編集する | 373–382 | [desc の設定とコマンド](os/swupdate.md#desc-の設定とコマンド)、[更新完了後の挙動](os/swupdate.md#更新完了後の挙動) |
+| §6.5 | swupdate_preserve_files について | 382–383 | [OS 更新をまたいで保持する](os/persistence.md#swupdate_preserve_files-で-os-更新をまたいで保持する)、[ABOS の一括更新](os/swupdate.md#abos-の一括更新) |
+| §6.6 | SWU イメージの内容の確認 | 383 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
+| §6.7–§6.8 | SWUpdate の暗号化、署名鍵と証明書の更新 | 383–385 | [署名と暗号化](os/swupdate.md#署名と暗号化)、[署名鍵と証明書を切り替える](os/swupdate.md#署名鍵と証明書を切り替える) |
 | §6.12.1–§6.12.2、§6.12.10–§6.12.12 | ABOS Web の機能・アクセス制限・サービス管理 | 484、513–515 | [ABOS Web にアクセスする](os/network.md#abos-web-にアクセスする) |
 | §6.12.5 | 時刻設定 | 488–490 | [ABOS Web で時刻同期を設定](os/time-sync.md#abos-web-で設定する) |
 | §6.12.6.1–§6.12.6.4、§6.12.6.7–§6.12.6.12 | REST API の認証とネットワーク設定 | 490–494、497–508 | [ネットワークを REST API で設定](os/network.md#rest-api-で設定する) |
@@ -40,4 +47,6 @@
 | §6.16.6–§6.16.7 | 無線 LAN クライアントとアクセスポイント | 537–541 | [WLAN](os/network.md#wlan) |
 | §6.16.8 | ファイアウォールの設定方法 | 541–543 | [IP フィルタリング](os/network.md#ip-フィルタリング) |
 | §6.17 | コマンドラインからストレージを使用する | 543–545 | [microSD のマウントと取り外し](os/storage.md#microsd-のマウントと取り外し)、[パーティション変更とフォーマット](os/storage.md#microsd-のパーティション変更とフォーマット) |
+| §6.23 | Armadillo Base OS をアップデートする | 555 | [ABOS の一括更新](os/swupdate.md#abos-の一括更新)、[更新前のファイルを取り出す](os/rollback.md#更新前のファイルを取り出す) |
+| §6.24 | ロールバック状態を確認する | 555–556 | [ロールバック状態を確認する](os/rollback.md#ロールバック状態を確認する) |
 | §6.34 | シリアル通信ソフトウェア(minicom) | 587–591 | [Linux・ATDE で minicom を使う](os/serial-console.md#linuxatde-で-minicom-を使う) |
