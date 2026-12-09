@@ -63,6 +63,11 @@
 | §3.18–§3.18.8 | コンテナ内ファイルの表示と操作 | 299–311 | [コンテナ内ファイルの配置と操作](software/container-files.md) |
 | §3.19–§3.19.1 | SBOM 生成に関わる設定を行う | 311–312 | [SWU と同時に SBOM を生成する](software/sbom-and-licenses.md#swu-と同時に-sbom-を生成する) |
 | §3.20–§3.20.3.2 | 生成した SBOM をスキャンする | 312–316 | [OSV-Scanner で既知の脆弱性を確認する](software/sbom-and-licenses.md#osv-scanner-で既知の脆弱性を確認する)、[GPLv3 と AGPLv3 を確認する](software/sbom-and-licenses.md#sbom-内の-gplv3-と-agplv3-を確認する) |
+| §4.1–§4.2 | 量産工程と BTO サービス | 321–323 | [量産工程と調達方法](other/mass-production.md#量産工程と調達方法) |
+| §4.3 | 量産時のイメージ書き込み手法 | 323–324 | [書き込み方式を選ぶ](other/mass-production.md#書き込み方式を選ぶ) |
+| §4.4 | インストールディスクを用いてイメージ書き込みする | 324–339 | [インストールディスクで書き込む](other/mass-production.md#インストールディスクで書き込む) |
+| §4.5 | SWUpdate を用いてイメージ書き込みする | 339–340 | [SWUpdate で書き込む](other/mass-production.md#swupdate-で書き込む) |
+| §4.6 | イメージ書き込み後の動作確認 | 340 | [書き込み後の確認](other/mass-production.md#書き込み後の確認) |
 | §5.3 | ABOSDE で開発したアプリケーションの更新 | 346–347 | [リリースと運用中の更新](software/build-and-install.md#リリースと運用中の更新) |
 | §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
 | §5.6 | Armadillo Twin を利用してソフトウェアの脆弱性チェックを行う | 350 | [Armadillo Twin で運用中も確認する](software/sbom-and-licenses.md#armadillo-twin-で運用中も確認する) |
@@ -102,4 +107,5 @@
 | §6.29 | ブートローダー、Linux カーネル、Alpine Linux のビルド | 572–581 | [ABOS の構成要素をビルドする](software/build-and-install.md#abos-の構成要素をビルドする) |
 | §6.31–§6.31.6 | 動作ログ | 581–583 | [動作ログを取り出す](software/logging.md#動作ログを取り出す)、[ABOS Web でログを確認する](software/logging.md#abos-web-でログを確認する) |
 | §6.32 | ATDE のバックアップと移行 | 583–584 | [ATDE をバックアップ・移行する](software/development-environment.md#atde-をバックアップ移行する) |
+| §6.33–§6.33.2 | ATDE・Linux の CUI や Windows でインストールディスクを作成する | 584–587 | [イメージを microSD に書き込む](other/mass-production.md#イメージを-microsd-に書き込む) |
 | §6.34 | シリアル通信ソフトウェア(minicom) | 587–591 | [Linux・ATDE で minicom を使う](os/serial-console.md#linuxatde-で-minicom-を使う) |
