@@ -23,9 +23,13 @@
 | §2.5 | ブロック図 | 56–58 | [ブロック図](hardware/specifications.md#ブロック図) |
 | §2.6 | 使用可能なストレージデバイス | 59 | [使用可能なストレージ](hardware/specifications.md#使用可能なストレージ) |
 | §2.7 | ストレージデバイスのパーティション構成 | 59–60 | [eMMC のパーティション](os/storage.md#emmc-のパーティション) |
+| §3.1.1 | 準備するもの | 61 | [準備するもの](software/development-environment.md#準備するもの) |
+| §3.1.2 | 仮想環境のセットアップ | 62–68 | [ATDE をセットアップする](software/development-environment.md#atde-をセットアップする) |
+| §3.1.3 | VS Code のセットアップ | 68–69 | [VS Code に ABOSDE を追加する](software/development-environment.md#vs-code-に-abosde-を追加する) |
 | §3.1.4 | Armadillo の初期化と ABOS のアップデート | 70–76 | [初期化と ABOS の更新](os/abos.md#初期化と-abos-の更新) |
 | §3.1.5 | Armadillo に初期設定をインストールする | 76–86 | [初期設定のインストール](os/abos.md#初期設定のインストール) |
 | §3.1.7 | シリアルコンソールを使用する | 96–102 | [シリアルコンソール](os/serial-console.md) |
+| §3.2 | アプリケーション開発の流れ | 104–106 | [開発から A9E への組み込みまで](software/development-environment.md#開発から-a9e-への組み込みまで) |
 | §3.3.1 | 一般的な Linux OS 搭載組み込み機器との違い | 107 | [ホスト OS とコンテナの役割](os/abos.md#ホスト-os-とコンテナの役割) |
 | §3.3.2 | Armadillo Base OS 搭載機器のソフトウェア開発手法 | 108 | [作業用 PC での開発](os/abos.md#作業用-pc-での開発) |
 | §3.3.3–§3.3.4.2、§3.3.4.5 | アップデート機能、SWU、署名、インストール | 108–110、111–114 | [SWUpdate](os/swupdate.md)、[インストール方法を選ぶ](os/swupdate.md#インストール方法を選ぶ) |
@@ -49,6 +53,7 @@
 | §3.7.3 | 省電力・間欠動作の設計 | 194–196 | [動作モードと起床条件](hardware/power-management.md#動作モードと起床条件) |
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
+| §3.14–§3.14.2 | ABOSDE によるアプリケーションの開発 | 242–244 | [ABOSDE で開発手順を選ぶ](software/development-environment.md#abosde-で開発手順を選ぶ) |
 | §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
 | §6.1 | 省電力・間欠動作機能を使う | 352–360 | [省電力・間欠動作と起床条件](hardware/power-management.md) |
 | §6.2 | persist_file について | 360–365 | [開発時の変更を保存する](os/persistence.md#persist_file-で開発時の変更を保存する) |
@@ -75,4 +80,5 @@
 | §6.22 | 電源を安全に切るタイミングを通知する | 554–555 | [安全に電源を切断する](hardware/power.md#安全に電源を切断する) |
 | §6.23 | Armadillo Base OS をアップデートする | 555 | [ABOS の一括更新](os/swupdate.md#abos-の一括更新)、[更新前のファイルを取り出す](os/rollback.md#更新前のファイルを取り出す) |
 | §6.24 | ロールバック状態を確認する | 555–556 | [ロールバック状態を確認する](os/rollback.md#ロールバック状態を確認する) |
+| §6.32 | ATDE のバックアップと移行 | 583–584 | [ATDE をバックアップ・移行する](software/development-environment.md#atde-をバックアップ移行する) |
 | §6.34 | シリアル通信ソフトウェア(minicom) | 587–591 | [Linux・ATDE で minicom を使う](os/serial-console.md#linuxatde-で-minicom-を使う) |
