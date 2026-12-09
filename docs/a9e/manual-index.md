@@ -50,7 +50,7 @@
 | §3.6.18 | 拡張インターフェース | 184–185 | [拡張基板と CON10](hardware/interfaces/peripherals.md#拡張基板と-con10) |
 | §3.6.19、§3.6.21 | Wi-SUN、EnOcean | 185–188、189–190 | [Wi-SUN と EnOcean](hardware/interfaces/communication.md#wi-sun-と-enocean) |
 | §3.6.20、§3.6.22 | 電源入力、入力電圧監視 | 188–189、190–192 | [電源入力](hardware/power.md#電源入力)、[入力電圧を監視する](hardware/power.md#入力電圧を監視する) |
-| §3.7 | ソフトウェアの設計 | 192–197 | [アプリケーション方式と設計](software/application-design.md) |
+| §3.7 | ソフトウェアの設計 | 192–201 | [アプリケーション方式と設計](software/application-design.md) |
 | §3.7.3 | 省電力・間欠動作の設計 | 194–196 | [動作モードと起床条件](hardware/power-management.md#動作モードと起床条件) |
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
