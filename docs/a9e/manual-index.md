@@ -23,6 +23,7 @@
 | §2.5 | ブロック図 | 56–58 | [ブロック図](hardware/specifications.md#ブロック図) |
 | §2.6 | 使用可能なストレージデバイス | 59 | [使用可能なストレージ](hardware/specifications.md#使用可能なストレージ) |
 | §2.7 | ストレージデバイスのパーティション構成 | 59–60 | [eMMC のパーティション](os/storage.md#emmc-のパーティション) |
+| §2.8 | ソフトウェアのライセンス | 60 | [ABOS のライセンスを確認する](software/sbom-and-licenses.md#abos-のライセンスを確認する) |
 | §3.1.1 | 準備するもの | 61 | [準備するもの](software/development-environment.md#準備するもの) |
 | §3.1.2 | 仮想環境のセットアップ | 62–68 | [ATDE をセットアップする](software/development-environment.md#atde-をセットアップする) |
 | §3.1.3 | VS Code のセットアップ | 68–69 | [VS Code に ABOSDE を追加する](software/development-environment.md#vs-code-に-abosde-を追加する) |
@@ -52,6 +53,7 @@
 | §3.6.20、§3.6.22 | 電源入力、入力電圧監視 | 188–189、190–192 | [電源入力](hardware/power.md#電源入力)、[入力電圧を監視する](hardware/power.md#入力電圧を監視する) |
 | §3.7 | ソフトウェアの設計 | 192–201 | [アプリケーション方式と設計](software/application-design.md) |
 | §3.7.3 | 省電力・間欠動作の設計 | 194–196 | [動作モードと起床条件](hardware/power-management.md#動作モードと起床条件) |
+| §3.7.4–§3.7.4.6 | ログの設計 | 196–201 | [ログの参照先](software/logging.md#ログの参照先)、[コンテナのログを保存する](software/logging.md#コンテナのログを保存する) |
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
 | §3.14–§3.14.2 | ABOSDE によるアプリケーションの開発 | 242–244 | [ABOSDE で開発手順を選ぶ](software/development-environment.md#abosde-で開発手順を選ぶ) |
@@ -59,8 +61,11 @@
 | §3.16 | CUI アプリケーションの開発 | 266–282 | [方式の比較](software/application-design.md#アプリケーション方式を選ぶ)、[CUI プロジェクトの構成](software/build-and-install.md#cui-プロジェクトの構成) |
 | §3.17 | C 言語によるアプリケーションの開発 | 282–299 | [方式の比較](software/application-design.md#アプリケーション方式を選ぶ)、[C 言語プロジェクトの構成](software/build-and-install.md#c-言語プロジェクトの構成) |
 | §3.18–§3.18.8 | コンテナ内ファイルの表示と操作 | 299–311 | [コンテナ内ファイルの配置と操作](software/container-files.md) |
+| §3.19–§3.19.1 | SBOM 生成に関わる設定を行う | 311–312 | [SWU と同時に SBOM を生成する](software/sbom-and-licenses.md#swu-と同時に-sbom-を生成する) |
+| §3.20–§3.20.3.2 | 生成した SBOM をスキャンする | 312–316 | [OSV-Scanner で既知の脆弱性を確認する](software/sbom-and-licenses.md#osv-scanner-で既知の脆弱性を確認する)、[GPLv3 と AGPLv3 を確認する](software/sbom-and-licenses.md#sbom-内の-gplv3-と-agplv3-を確認する) |
 | §5.3 | ABOSDE で開発したアプリケーションの更新 | 346–347 | [リリースと運用中の更新](software/build-and-install.md#リリースと運用中の更新) |
 | §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
+| §5.6 | Armadillo Twin を利用してソフトウェアの脆弱性チェックを行う | 350 | [Armadillo Twin で運用中も確認する](software/sbom-and-licenses.md#armadillo-twin-で運用中も確認する) |
 | §6.1 | 省電力・間欠動作機能を使う | 352–360 | [省電力・間欠動作と起床条件](hardware/power-management.md) |
 | §6.2 | persist_file について | 360–365 | [開発時の変更を保存する](os/persistence.md#persist_file-で開発時の変更を保存する) |
 | §6.3 | swupdate を使用してアップデートする | 365–373 | [更新対象から方式を選ぶ](os/swupdate.md#更新対象から方式を選ぶ)、[差分更新](os/swupdate.md#差分更新)、[ABOS の一括更新](os/swupdate.md#abos-の一括更新) |
@@ -95,5 +100,6 @@
 | §6.23 | Armadillo Base OS をアップデートする | 555 | [ABOS の一括更新](os/swupdate.md#abos-の一括更新)、[更新前のファイルを取り出す](os/rollback.md#更新前のファイルを取り出す) |
 | §6.24 | ロールバック状態を確認する | 555–556 | [ロールバック状態を確認する](os/rollback.md#ロールバック状態を確認する) |
 | §6.29 | ブートローダー、Linux カーネル、Alpine Linux のビルド | 572–581 | [ABOS の構成要素をビルドする](software/build-and-install.md#abos-の構成要素をビルドする) |
+| §6.31–§6.31.6 | 動作ログ | 581–583 | [動作ログを取り出す](software/logging.md#動作ログを取り出す)、[ABOS Web でログを確認する](software/logging.md#abos-web-でログを確認する) |
 | §6.32 | ATDE のバックアップと移行 | 583–584 | [ATDE をバックアップ・移行する](software/development-environment.md#atde-をバックアップ移行する) |
 | §6.34 | シリアル通信ソフトウェア(minicom) | 587–591 | [Linux・ATDE で minicom を使う](os/serial-console.md#linuxatde-で-minicom-を使う) |
