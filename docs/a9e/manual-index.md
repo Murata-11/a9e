@@ -31,7 +31,21 @@
 | §3.3.3–§3.3.4.2、§3.3.4.5 | アップデート機能、SWU、署名、インストール | 108–110、111–114 | [SWUpdate](os/swupdate.md)、[インストール方法を選ぶ](os/swupdate.md#インストール方法を選ぶ) |
 | §3.3.4.3–§3.3.4.4 | A/B アップデートとロールバック | 110–111 | [ABOS の更新とロールバック](os/rollback.md) |
 | §3.3.5 | ファイルの取り扱いについて | 114–116 | [設定とデータの永続化](os/persistence.md) |
+| §3.4–§3.4.3、§3.4.6–§3.4.7 | ハードウェア設計、信頼性、放射ノイズ、ESD、形状図、オプション品 | 117–118、133–139 | [拡張基板と CON10](hardware/interfaces/peripherals.md#拡張基板と-con10)、[アンテナ接続](hardware/interfaces/communication.md#bto-で外付けアンテナを使う) |
+| §3.4.4–§3.4.4.5 | 拡張基板の接続とアンテナの利用 | 118–125 | [拡張基板と CON10](hardware/interfaces/peripherals.md#拡張基板と-con10)、[アンテナ接続](hardware/interfaces/communication.md#bto-で外付けアンテナを使う) |
+| §3.4.5–§3.4.5.8 | 電気的仕様、電源回路・シーケンス・外部制御 | 126–132 | [電気的仕様](hardware/interfaces/peripherals.md#電気的仕様)、[電源入力と監視](hardware/interfaces/peripherals.md#電源入力と監視) |
 | §3.5–§3.5.2 | ケースの組み立てと分解方法 | 139–144 | [ケースの組み立て](hardware/ports.md#ケースの組み立て)、[ケースの分解](hardware/ports.md#ケースの分解) |
+| §3.6 | モデル別のインターフェース配置 | 144–147 | [通信インターフェース](hardware/interfaces/communication.md)、[周辺機器インターフェース](hardware/interfaces/peripherals.md) |
+| §3.6.1、§3.6.15 | SD カード、起動デバイス | 147–149、179 | [microSD と起動先](hardware/interfaces/peripherals.md#microsd-と起動先) |
+| §3.6.2–§3.6.6 | Ethernet、無線 LAN、Bluetooth、TH、LTE | 149–158 | [通信インターフェース](hardware/interfaces/communication.md) |
+| §3.6.7 | USB デバイス | 158–162 | [USB ホスト](hardware/interfaces/peripherals.md#usb-ホスト) |
+| §3.6.8–§3.6.9 | 接点入出力 | 163–168 | [接点入出力](hardware/interfaces/peripherals.md#接点入出力) |
+| §3.6.10 | UART、USB コンソール、RS-485 | 168–171 | [UART と RS-485](hardware/interfaces/peripherals.md#uart-と-rs-485) |
+| §3.6.11–§3.6.13 | GPIO、I²C、PWM | 171–176 | [GPIO](hardware/interfaces/peripherals.md#gpio)、[I²C](hardware/interfaces/peripherals.md#i2c)、[PWM](hardware/interfaces/peripherals.md#pwm) |
+| §3.6.14、§3.6.16–§3.6.17 | RTC、ユーザースイッチ、LED | 176–184 | [RTC とユーザー入出力](hardware/interfaces/peripherals.md#rtc-とユーザー入出力) |
+| §3.6.18 | 拡張インターフェース | 184–185 | [拡張基板と CON10](hardware/interfaces/peripherals.md#拡張基板と-con10) |
+| §3.6.19、§3.6.21 | Wi-SUN、EnOcean | 185–188、189–190 | [Wi-SUN と EnOcean](hardware/interfaces/communication.md#wi-sun-と-enocean) |
+| §3.6.20、§3.6.22 | 電源入力、入力電圧監視 | 188–189、190–192 | [電源入力と監視](hardware/interfaces/peripherals.md#電源入力と監視) |
 | §3.8 | ネットワーク設定 | 201–230 | [ネットワーク設定](os/network.md) |
 | §3.12 | Network Time Protocol (NTP, ネットワーク・タイム・プロトコル) の設定 | 241–242 | [CLI で時刻同期を設定](os/time-sync.md#cli-で設定する) |
 | §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |

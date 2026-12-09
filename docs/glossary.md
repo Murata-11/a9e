@@ -47,7 +47,7 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | WWAN（Wireless Wide Area Network） | LTE などのモバイル回線による広域無線ネットワーク。 | [WWAN（LTE）](a9e/os/network.md#wwanlte) | §3.8.7、pp.209–213 |
 | APN（Access Point Name） | LTE データ通信で接続先のネットワークを指定する事業者提供の設定値。 | [WWAN（LTE）](a9e/os/network.md#wwanlte) | §6.16.5.1・§6.16.5.3、pp.528–530 |
 | MCC/MNC（Mobile Country Code / Mobile Network Code） | モバイル網の国と事業者を識別するコード。 | [WWAN（LTE）](a9e/os/network.md#wwanlte) | §3.8.7、p.211、§6.16.5.5、p.531 |
-| WLAN（Wireless Local Area Network） | Wi-Fi などの無線 LAN。A9E は対応モデルで子機または AP として動作する。 | [WLAN](a9e/os/network.md#wlan) | §3.8.8、pp.213–217 |
+| WLAN（Wireless Local Area Network） | Wi-Fi などの無線 LAN。A9E は対応モデルで子機または AP として動作する。 | [WLAN](a9e/os/network.md#wlan) ｜ [無線 LAN のハードウェア](a9e/hardware/interfaces/communication.md#無線-lan) | §3.8.8、pp.213–217、§3.6.3、pp.150–151 |
 | AP（Access Point） / SSID（Service Set Identifier） | AP は無線 LAN の子機が接続する装置。SSID はその無線ネットワークの識別名。 | [WLAN](a9e/os/network.md#wlan) | §3.8.8、pp.213–217、§6.16.7、pp.538–541 |
 | DHCP（Dynamic Host Configuration Protocol） | IP アドレスなどを自動配布するプロトコル。A9E はアドレスを取得するクライアントにも、配布するサーバーにもなれる。 | [DHCP サーバー](a9e/os/network.md#dhcp-サーバー) ｜ [接続詳細設定](a9e/os/network.md#接続詳細設定と-nmcli) | §3.8.9–§3.8.10、pp.217–221、§6.16.3.6、pp.525–526 |
 | NAT（Network Address Translation） | ネットワーク間の中継でパケットの IP アドレスを変換する仕組み。 | [NAT とポートフォワーディング](a9e/os/network.md#nat-とポートフォワーディング) | §3.8.11、pp.221–223 |
@@ -59,13 +59,27 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | DNS（Domain Name System） | ホスト名から IP アドレスなどを引く仕組み。A9E では DHCP から取得するか、接続プロファイルに DNS サーバーを指定する。 | [接続詳細設定と nmcli](a9e/os/network.md#接続詳細設定と-nmcli) | §6.16.3.7、p.526 |
 | `hostapd` / `dnsmasq` | CLI で WLAN AP を構成するとき、無線 AP を動かすサービスと、子機にアドレスを配布する DNS・DHCP サービス。 | [WLAN](a9e/os/network.md#wlan) ｜ [DHCP サーバー](a9e/os/network.md#dhcp-サーバー) | §6.16.7、pp.538–541 |
 | REST API | HTTP のメソッドとパスを使い、アプリケーションや CLI から ABOS Web の設定を参照・変更するインターフェース。 | [ネットワーク設定](a9e/os/network.md#rest-api-で設定する) ｜ [時刻同期](a9e/os/time-sync.md#rest-api-で設定する) | §6.12.6、pp.490–512 |
-| BTO（Build to Order） | モジュールやケースの有無、部品実装、ROM イメージ書き込みなどを指定して量産用の機器を注文するサービス。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) | §2.2、pp.46–48 |
-| LTE Cat.1 bis | A9E のモバイル通信対応モデルが搭載する LTE の端末カテゴリ。A9E では nanoSIM と LTE 用外付けアンテナを使用する。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) | §2.3、pp.49–52 |
-| WLAN/BT/TH | 無線 LAN、Bluetooth、IEEE 802.15.4（TH）に対応する A9E のコンボモジュール。搭載モデルでは ANT1 に外付けアンテナを接続する。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) ｜ [ANT1 の位置](a9e/hardware/ports.md#コネクタの位置と用途) | §2.3–§2.4、pp.49–56、§3.6.5、p.153 |
-| Wi-SUN | A9E の対応モデルが B ルート、HAN、Enhanced HAN に使う無線通信方式。モデルにより内蔵または外付けアンテナを使う。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) ｜ [Wi-SUN モデルのブロック図](a9e/hardware/specifications.md#wi-sun-モデル) | §2.3、pp.51–52、§2.5、p.58 |
+| BTO（Build to Order） | モジュールやケースの有無、部品実装、ROM イメージ書き込みなどを指定して量産用の機器を注文するサービス。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) ｜ [アンテナ接続](a9e/hardware/interfaces/communication.md#bto-で外付けアンテナを使う) | §2.2、pp.46–48、§3.4.4.5、pp.123–125 |
+| LTE Cat.1 bis | A9E のモバイル通信対応モデルが搭載する LTE の端末カテゴリ。A9E では nanoSIM と LTE 用外付けアンテナを使用する。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) ｜ [LTE インターフェース](a9e/hardware/interfaces/communication.md#lte) | §2.3、pp.49–52、§3.6.6、pp.156–158 |
+| WLAN/BT/TH | 無線 LAN、Bluetooth、IEEE 802.15.4（TH）に対応する A9E のコンボモジュール。搭載モデルでは ANT1 に外付けアンテナを接続する。 | [製品ラインアップ](a9e/hardware/specifications.md#製品ラインアップ) ｜ [ANT1 の位置](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [Bluetooth と TH](a9e/hardware/interfaces/communication.md#bluetooth-と-th) | §2.3–§2.4、pp.49–56、§3.6.3–§3.6.5、pp.150–156 |
+| Wi-SUN | A9E の対応モデルが B ルート、HAN、Enhanced HAN に使う無線通信方式。モデルにより内蔵または外付けアンテナを使う。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) ｜ [Wi-SUN モデルのブロック図](a9e/hardware/specifications.md#wi-sun-モデル) ｜ [Wi-SUN の接続と設定](a9e/hardware/interfaces/communication.md#wi-sun-と-enocean) | §2.3、pp.51–52、§2.5、p.58、§3.6.19、pp.185–188 |
 | SMA / RP-SMA（Reverse Polarity SMA） | 外付けアンテナ用のコネクタ。A9E の ANT2 は LTE 用の SMA、ANT1 はモデルに応じて Wi-SUN 用の SMA または WLAN/BT/TH 用の RP-SMA。 | [コネクタの位置と用途](a9e/hardware/ports.md#コネクタの位置と用途) | §2.4、pp.53–56 |
-| RS-485 | A9E の端子台で使える 2 線式のシリアル通信規格。内蔵の 120 Ω 終端抵抗は SW3 で切り替える。 | [端子台と信号](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [SW3](a9e/hardware/ports.md#スイッチと-led) | §2.3–§2.4、pp.49–56 |
-| RTC（Real-Time Clock） | 日時を保持する基板上の時計。A9E では CON9 の電池からバックアップ給電できる。 | [RTC バックアップ電池の位置](a9e/hardware/ports.md#コネクタの位置と用途) | §2.3–§2.4、pp.49–56 |
+| RS-485 | A9E の端子台で使える 2 線式のシリアル通信規格。内蔵の 120 Ω 終端抵抗は SW3 で切り替える。 | [端子台と信号](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [SW3](a9e/hardware/ports.md#スイッチと-led) ｜ [UART と RS-485](a9e/hardware/interfaces/peripherals.md#uart-と-rs-485) | §2.3–§2.4、pp.49–56、§3.6.10、pp.168–171 |
+| RTC（Real-Time Clock） | 日時を保持する基板上の時計。A9E では CON9 の電池からバックアップ給電できる。 | [RTC バックアップ電池の位置](a9e/hardware/ports.md#コネクタの位置と用途) ｜ [RTC の接続と設定](a9e/hardware/interfaces/peripherals.md#rtc-とユーザー入出力) | §2.3–§2.4、pp.49–56、§3.6.14、pp.176–179 |
 | pSLC（pseudo Single-Level Cell） | フラッシュメモリーを 1 セルあたり 1 ビットで使う方式。A9E の eMMC は出荷時に pSLC に設定される。 | [主要仕様](a9e/hardware/specifications.md#主要仕様) | §2.3、pp.49–52 |
 | microSD / microSDHC / microSDXC | A9E の CON4 で使える着脱式ストレージカード。microSD は復旧や初期化にも使用できる。 | [使用可能なストレージ](a9e/hardware/specifications.md#使用可能なストレージ) | §2.4、pp.53–56、§2.6、p.59 |
 | スナップフィット | ツメをはめ込んで部品を固定する方式。A9E のケーストップとボトムは 4 か所のツメで固定する。 | [ケースの組み立て](a9e/hardware/ports.md#ケースの組み立て) ｜ [ケースの分解](a9e/hardware/ports.md#ケースの分解) | §3.5–§3.5.2、pp.139–144 |
+| Ethernet / AUTO-MDIX | Ethernet は有線 LAN の通信規格。A9E の AUTO-MDIX はケーブルに応じて送受信端子を自動で切り替える。 | [Ethernet](a9e/hardware/interfaces/communication.md#ethernet) | §3.6.2、pp.149–150 |
+| nanoSIM | LTE の加入者情報を保持する小型 SIM カード。A9E では CON7 に挿入する。 | [LTE](a9e/hardware/interfaces/communication.md#lte) | §3.6.6.1、pp.156–157 |
+| BLE（Bluetooth Low Energy） | Bluetooth の低消費電力通信方式。A9E ではコンボモジュール搭載モデルが対応する。 | [Bluetooth と TH](a9e/hardware/interfaces/communication.md#bluetooth-と-th) | §3.6.4、pp.151–153 |
+| TH（Thread） | IEEE 802.15.4 を利用するネットワーク方式。A9E のコンボモジュールでは Bluetooth と排他で使用する。 | [Bluetooth と TH](a9e/hardware/interfaces/communication.md#bluetooth-と-th) | §3.6.4–§3.6.5、pp.151–156 |
+| EnOcean | センサーなどの機器に使われる無線通信方式。原典では UART 接続した EnOcean デバイスを扱う。 | [Wi-SUN と EnOcean](a9e/hardware/interfaces/communication.md#wi-sun-と-enocean) | §3.6.21、pp.189–190 |
+| GPIO（General-Purpose Input/Output） / libgpiod | 汎用デジタル入出力と、Linux の GPIO キャラクターデバイスを操作するライブラリ・ツール。 | [GPIO](a9e/hardware/interfaces/peripherals.md#gpio) | §3.6.11、pp.171–173 |
+| UART（Universal Asynchronous Receiver/Transmitter） | 非同期シリアル通信用の送受信回路。A9E ではコンソールや RS-485、拡張用のシリアル接続に使う。 | [UART と RS-485](a9e/hardware/interfaces/peripherals.md#uart-と-rs-485) | §3.6.10、pp.168–171、§3.6.18、pp.184–185 |
+| I²C（I2C） | クロック（SCL）とデータ（SDA）の 2 線でデバイスと通信するバス。A9E では拡張用 I2C7 などがある。 | [I²C](a9e/hardware/interfaces/peripherals.md#i2c) | §3.6.12、pp.173–174、§3.6.18、pp.184–185 |
+| USB ホスト / VBUS | USB 周辺機器を接続する側のポートと、その給電線。A9E の CON6 は USB 2.0 ホストで、VBUS をオン・オフできる。 | [USB ホスト](a9e/hardware/interfaces/peripherals.md#usb-ホスト) | §3.6.7、pp.158–162 |
+| DI / DO（Digital Input / Digital Output） | A9E の CON3 にある絶縁型の接点入力と接点出力。 | [接点入出力](a9e/hardware/interfaces/peripherals.md#接点入出力) | §3.6.8–§3.6.9、pp.163–168 |
+| PWM（Pulse Width Modulation） | パルスの幅を変えて出力を制御する方式。A9E の同一 TPM 内では周期を共有する。 | [PWM](a9e/hardware/interfaces/peripherals.md#pwm) | §3.6.13、pp.174–176 |
+| ピンマルチプレクス | 同じ端子に複数の機能候補を持たせ、用途に応じて GPIO や UART などを割り当てる仕組み。 | [拡張基板と CON10](a9e/hardware/interfaces/peripherals.md#拡張基板と-con10) | §3.4.4、pp.118–119、§3.6.18、pp.184–185 |
+| ONOFF / PMIC（Power Management IC） | ONOFF は外部から電源状態を切り替える信号。PMIC は SoC の要求に従って電源を制御する IC。 | [外部からの電源制御](a9e/hardware/interfaces/peripherals.md#外部からの電源制御) | §3.4.5.5–§3.4.5.8、pp.130–132 |
+| IIO（Industrial I/O） | Linux で A/D コンバーターなどを扱う仕組み。A9E はラベルが vin の IIO デバイスを使って入力電圧を監視する。 | [入力電圧を監視する](a9e/hardware/interfaces/peripherals.md#入力電圧を監視する) | §3.6.22、pp.190–192 |
