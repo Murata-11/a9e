@@ -15,6 +15,8 @@
 
 | 原典の節 | 節題 | ページ | ナレッジページ |
 | --- | --- | ---: | --- |
+| §1.2 | 注意事項 | 31–38 | [安全上の注意と保証](other/safety-and-warranty.md) |
+| §1.2.5 | 本製品を廃棄する場合について | 35–36 | [運用終了時の回収と廃棄](other/disposal.md#運用終了時の回収と廃棄) |
 | §2.1.3 | Armadillo Base OS とは | 42–44 | [ABOS の構成](os/abos.md#abos-の構成) |
 | §2.1.4 | Armadillo Base OS のメンテナンスポリシーとアップデートの推奨 | 44 | [メンテナンスと後方互換性](os/abos.md#メンテナンスと後方互換性) |
 | §2.2–§2.2.2 | 製品ラインアップ、開発セット、量産用 | 46–48 | [製品ラインアップ](hardware/specifications.md#製品ラインアップ) |
@@ -63,14 +65,19 @@
 | §3.18–§3.18.8 | コンテナ内ファイルの表示と操作 | 299–311 | [コンテナ内ファイルの配置と操作](software/container-files.md) |
 | §3.19–§3.19.1 | SBOM 生成に関わる設定を行う | 311–312 | [SWU と同時に SBOM を生成する](software/sbom-and-licenses.md#swu-と同時に-sbom-を生成する) |
 | §3.20–§3.20.3.2 | 生成した SBOM をスキャンする | 312–316 | [OSV-Scanner で既知の脆弱性を確認する](software/sbom-and-licenses.md#osv-scanner-で既知の脆弱性を確認する)、[GPLv3 と AGPLv3 を確認する](software/sbom-and-licenses.md#sbom-内の-gplv3-と-agplv3-を確認する) |
+| §3.22 | ユーザー設定とユーザーデータを一括削除する | 317–320 | [削除対象](other/disposal.md#削除される設定とデータ)、[一括削除の手順](other/disposal.md#一括削除を実行する)、[処理の追加](other/disposal.md#削除時の処理を追加する) |
 | §4.1–§4.2 | 量産工程と BTO サービス | 321–323 | [量産工程と調達方法](other/mass-production.md#量産工程と調達方法) |
 | §4.3 | 量産時のイメージ書き込み手法 | 323–324 | [書き込み方式を選ぶ](other/mass-production.md#書き込み方式を選ぶ) |
 | §4.4 | インストールディスクを用いてイメージ書き込みする | 324–339 | [インストールディスクで書き込む](other/mass-production.md#インストールディスクで書き込む) |
 | §4.5 | SWUpdate を用いてイメージ書き込みする | 339–340 | [SWUpdate で書き込む](other/mass-production.md#swupdate-で書き込む) |
 | §4.6 | イメージ書き込み後の動作確認 | 340 | [書き込み後の確認](other/mass-production.md#書き込み後の確認) |
+| §5.2 | Armadillo を設置する | 341–345 | [現地設置](other/installation.md) |
 | §5.3 | ABOSDE で開発したアプリケーションの更新 | 346–347 | [リリースと運用中の更新](software/build-and-install.md#リリースと運用中の更新) |
 | §5.4 | Armadillo のソフトウェアをアップデートする | 347–349 | [SWU イメージを作る](os/swupdate.md#swu-イメージを作る) |
 | §5.6 | Armadillo Twin を利用してソフトウェアの脆弱性チェックを行う | 350 | [Armadillo Twin で運用中も確認する](software/sbom-and-licenses.md#armadillo-twin-で運用中も確認する) |
+| §5.7 | eMMC の寿命を確認する | 350 | [eMMC の寿命を確認する](other/installation.md#emmc-の寿命を確認する) |
+| §5.8 | 本製品の部品変更情報を知る | 350–351 | [部品変更と生産終了の通知](other/installation.md#部品変更と生産終了の通知) |
+| §5.9 | Armadillo を廃棄する | 351 | [運用終了時の回収と廃棄](other/disposal.md#運用終了時の回収と廃棄) |
 | §6.1 | 省電力・間欠動作機能を使う | 352–360 | [省電力・間欠動作と起床条件](hardware/power-management.md) |
 | §6.2 | persist_file について | 360–365 | [開発時の変更を保存する](os/persistence.md#persist_file-で開発時の変更を保存する) |
 | §6.3 | swupdate を使用してアップデートする | 365–373 | [更新対象から方式を選ぶ](os/swupdate.md#更新対象から方式を選ぶ)、[差分更新](os/swupdate.md#差分更新)、[ABOS の一括更新](os/swupdate.md#abos-の一括更新) |
@@ -105,6 +112,7 @@
 | §6.23 | Armadillo Base OS をアップデートする | 555 | [ABOS の一括更新](os/swupdate.md#abos-の一括更新)、[更新前のファイルを取り出す](os/rollback.md#更新前のファイルを取り出す) |
 | §6.24 | ロールバック状態を確認する | 555–556 | [ロールバック状態を確認する](os/rollback.md#ロールバック状態を確認する) |
 | §6.29 | ブートローダー、Linux カーネル、Alpine Linux のビルド | 572–581 | [ABOS の構成要素をビルドする](software/build-and-install.md#abos-の構成要素をビルドする) |
+| §6.30 | eMMC のデータリテンション | 581 | [長期保管時のデータ保持](other/installation.md#長期保管時のデータ保持) |
 | §6.31–§6.31.6 | 動作ログ | 581–583 | [動作ログを取り出す](software/logging.md#動作ログを取り出す)、[ABOS Web でログを確認する](software/logging.md#abos-web-でログを確認する) |
 | §6.32 | ATDE のバックアップと移行 | 583–584 | [ATDE をバックアップ・移行する](software/development-environment.md#atde-をバックアップ移行する) |
 | §6.33–§6.33.2 | ATDE・Linux の CUI や Windows でインストールディスクを作成する | 584–587 | [イメージを microSD に書き込む](other/mass-production.md#イメージを-microsd-に書き込む) |
