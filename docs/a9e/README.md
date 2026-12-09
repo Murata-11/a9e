@@ -11,6 +11,8 @@
   - [SWUpdate でソフトウェアを更新する](os/swupdate.md)
   - [ABOS の更新とロールバックを確認する](os/rollback.md)
 - [ハードウェア](hardware/) — 製品仕様、電源、インターフェース
+  - [製品ラインアップと主要仕様](hardware/specifications.md)
+  - [外部ポートとケース](hardware/ports.md)
 - [ソフトウェア](software/) — 開発環境、コンテナ、アプリケーション設計
 - [その他](other/) — 安全上の注意、設置、量産、廃棄
 

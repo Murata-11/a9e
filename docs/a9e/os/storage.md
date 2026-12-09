@@ -1,6 +1,6 @@
 # ストレージ構成と microSD の操作
 
-対象は Armadillo-IoT ゲートウェイ A9E です。本体内蔵の eMMC と、microSD スロット（CON1）に挿入したカードのデバイスを区別して扱います。ホスト OS の設定やアプリケーションデータの保存先は [設定とデータの永続化](persistence.md) を参照してください。
+対象は Armadillo-IoT ゲートウェイ A9E です。本体内蔵の eMMC と、microSD スロット（CON4）に挿入したカードのデバイスを区別して扱います。ホスト OS の設定やアプリケーションデータの保存先は [設定とデータの永続化](persistence.md) を参照してください。
 
 原典は [Armadillo-IoT ゲートウェイ A9E 製品マニュアル v1.18.0](../../../armadillo-iotg-a9e_product_manual_ja-1.18.0.pdf) です。ページ番号は原典の表記に従います。
 
