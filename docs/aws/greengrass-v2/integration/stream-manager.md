@@ -446,8 +446,8 @@ Kinesis Data Streams へ自動でエクスポートし、大量データを集�
       "Effect": "Allow",
       "Action": ["kinesis:PutRecords"],
       "Resource": [
-        "arn:aws:kinesis:us-east-1:<AWS_ACCOUNT_ID>:stream/stream_1_name",
-        "arn:aws:kinesis:us-east-1:<AWS_ACCOUNT_ID>:stream/stream_2_name"
+        "arn:aws:kinesis:us-east-1:123456789012:stream/stream_1_name",
+        "arn:aws:kinesis:us-east-1:123456789012:stream/stream_2_name"
       ]
     }
   ]
@@ -488,8 +488,8 @@ AWS IoT SiteWise へ自動でエクスポートし、産業機器のデータを
       "Condition": {
         "StringLike": {
           "iotsitewise:assetHierarchyPath": [
-            "/<ROOT_ASSET_ID>",
-            "/<ROOT_ASSET_ID>/*"
+            "/root node asset ID",
+            "/root node asset ID/*"
           ]
         }
       }
@@ -843,8 +843,8 @@ definition = MessageStreamDefinition(
 | p. 2019 ストレージディレクトリ | Linux の 3 コマンド | 順序、パス、ユーザー、アクセスモードを保持。Markdown のコードフェンスに変更。 |
 | pp. 2040–2042 メッセージストリームの作成 | Python・Java・Node.js | 紙面の折り返し、改ページ、行末空白を整形。既定値、列挙値とエクスポートの各フィールド、例の例外処理は保持。 |
 | pp. 2056–2058 メッセージストリームの更新 | Python・Java・Node.js | 折り返しと改ページを整形。Python の `kinesis` 代入を角括弧の開始まで同行に結合。Java のドットの重複と閉じ括弧、Node.js の未定義の `c` を修正。値・方式は保持し、永続性の変更を禁止する原典の制約を例の直前に明示。 |
-| p. 2064 Kinesis の IAM ポリシー | 2 件の `Statement[0].Resource` の ARN | 公開例の架空の AWS アカウント ID を `<AWS_ACCOUNT_ID>` に置換。リージョン、ストリーム名、アクションとリソース数を保持。 |
-| p. 2066 SiteWise の IAM ポリシー | 2 件の `Statement[0].Condition.StringLike["iotsitewise:assetHierarchyPath"]` | 原典の説明用ルートアセット ID を `<ROOT_ASSET_ID>` に統一。先頭の `/` と子への `/*` を保持。 |
+| p. 2064 Kinesis の IAM ポリシー | 2 件の `Statement[0].Resource` の ARN | 同梱 PDF と AWS 公開版で一致するアカウント ID `123456789012` を保持。公開例の架空識別子であり、認証情報に該当せず、実リソースへの設定には使用しません。 |
+| p. 2066 SiteWise の IAM ポリシー | 2 件の `Statement[0].Condition.StringLike["iotsitewise:assetHierarchyPath"]` | 同梱 PDF と AWS 公開版で一致する `root node asset ID` を保持。先頭の `/` と子を表す `/*` を含む説明用プレースホルダーであり、認証情報に該当せず、実リソースへの設定には使用しません。 |
 | pp. 2068–2069 S3 の IAM ポリシー、p. 2070 オブジェクトキー | `Action`、`Resource`、日時テンプレート | ページを結合し、例示用バケット名、権限 3 件、日時書式と展開例を保持。 |
 | pp. 2072–2077 エクスポートタスクの監視 | Python・Java・Node.js | 折り返しと改ページを整形。Java は内側の `while` の閉じ括弧、例外型、成功・失敗の終了フラグ表記を補正。Node.js は `require` の装飾記号、未定義の `c`、`while` の閉じ括弧を補正。状態、入力名の変数、読み取り件数、タイムアウトと待機時間を保持。 |
 
