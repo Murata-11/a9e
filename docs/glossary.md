@@ -160,3 +160,9 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | OpenRC | Linux のサービス管理の仕組み。A9E 製品マニュアルでは ABOS ホストでのサービス登録・起動の管理に使われる。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | A9E 製品マニュアル §3.7.4.6、pp. 200–201 |
 | コンポーネントのシステムリソース制限 | 対応するコンポーネントのプロセスに対する CPU 時間と RAM の上限。個別値を優先し、個別値がなければコアデバイスの既定値を使う。 | [コンポーネントのシステムリソース制限](aws/greengrass-v2/fundamentals/a9e-requirements.md#コンポーネントのシステムリソース制限を設定する) | システムリソースの制限を設定する、pp. 464–466 |
 | cgroup（control group） | Linux カーネルがプロセスをグループ化して CPU・メモリなどの資源を管理する仕組み。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | Lambda 関数の要件、p. 280 |
+| X.509 デバイス証明書 | 公開鍵を証明書に記載された ID に対応付ける証明書。コアデバイスは登録済みで有効な証明書と対応する秘密鍵で TLS 認証を行う。 | [X.509 証明書](aws/greengrass-v2/security/device-identity.md#x509-証明書) | デバイス認証と認可／X.509 証明書、pp. 2145–2147 |
+| 認証機関（CA）／ルート CA | CA はデバイス証明書の発行を担う。コアは信頼するルート CA 証明書で AWS 側を検証する。ローカル MQTT にはコア側の CA も使われる。 | [X.509 証明書](aws/greengrass-v2/security/device-identity.md#x509-証明書) | X.509 証明書／認証機関 (CA) 証明書、pp. 2146–2147 |
+| 証明書の状態（`ACTIVE`）／プリンシパル | `ACTIVE` は AWS IoT で有効な証明書の状態。モノのプリンシパル一覧で同じ証明書の ARN を照合できる。 | [A9E 1 台の確認例](aws/greengrass-v2/security/device-identity.md#a9e-1-台を登録する架空例) | コアデバイスの AWS IoT ポリシーを更新する、pp. 2153–2155 |
+| AWS IoT ポリシー | デバイスができるデータプレーン操作と対象を定義する JSON。Greengrass のデータプレーン用の許可はコアの証明書に付ける。 | [AWS IoT ポリシー](aws/greengrass-v2/security/device-identity.md#aws-iot-ポリシー) | AWS IoT ポリシー、pp. 2148–2149 |
+| MQTT トピック ARN／トピックフィルター ARN | 発行・受信は `topic/`、購読は `topicfilter/` を使う。 | [例のアクション・リソース・条件キー](aws/greengrass-v2/security/device-identity.md#例のアクションリソース条件キー) | 最低限の AWS IoT ポリシー、pp. 2159–2160 |
+| ロールエイリアス／トークン交換ロール | コアは `iot:AssumeRoleWithCertificate` を使い、ロールエイリアス経由で IAM のトークン交換ロール用の一時 AWS 認証情報を取得する。 | [コアデバイスの最小 AWS IoT ポリシー](aws/greengrass-v2/security/device-identity.md#コアデバイスの最小-aws-iot-ポリシー) | 最低限の AWS IoT ポリシー、pp. 2159–2161 |
