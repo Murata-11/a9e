@@ -144,6 +144,14 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | Greengrass クライアントデバイス／Greengrass 検出 | クライアントデバイスはコアデバイスとローカル MQTT で通信する AWS IoT のモノ。検出で接続先のコアの情報を取得できる。 | [Greengrass クライアントデバイス](aws/greengrass-v2/fundamentals/architecture.md#greengrass-クライアントデバイス) | 主要なコンセプト、pp. 3–4 |
 | Greengrass コンポーネント | コアデバイスに配布し、そこで動かすソフトウェアの単位。AWS が提供するものと独自に開発するものがある。 | [Greengrass コンポーネント](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コンポーネント) | 主要なコンセプト、p. 4 |
 | レシピ／アーティファクト／依存関係 | レシピはコンポーネントの詳細や設定を表す JSON または YAML。アーティファクトはソース、バイナリ、スクリプトなどの成果物。依存関係は他のコンポーネントとの更新・再起動の関連を定義する。 | [Greengrass コンポーネント](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コンポーネント) | 主要なコンセプト、p. 4 |
+| マニフェスト（`Manifests`） | プラットフォーム要件、ライフサイクル、アーティファクトをまとめる定義。コアデバイスには要件を満たす最初の定義が適用される。 | [マニフェスト](aws/greengrass-v2/components/recipe-lifecycle.md#マニフェスト) | レシピの形式、pp. 1508–1511、1522–1526 |
+| プラットフォーム属性（`Platform`） | OS、アーキテクチャ、ランタイムなど、デバイスとマニフェストの照合に使うキーと値。 | [プラットフォームの照合](aws/greengrass-v2/components/recipe-lifecycle.md#マニフェスト) | レシピの形式、pp. 1509–1511 |
+| コンポーネントタイプ（`ComponentType`） | Core ソフトウェアがコンポーネントを実行する方式。ジェネリック、プラグイン、Lambda、Nucleus がある。 | [コンポーネントタイプ](aws/greengrass-v2/components/recipe-lifecycle.md#コンポーネントタイプ) | コンポーネントタイプ、pp. 1452–1453、レシピの形式、pp. 1507–1508 |
+| コンポーネントライフサイクル（`Lifecycle`） | インストール、起動、停止、エラー回復などの処理を定義する。処理の進行は `STARTING`、`RUNNING` などの状態に表れる。 | [コンポーネントライフサイクル](aws/greengrass-v2/components/recipe-lifecycle.md#コンポーネントライフサイクル) | コンポーネントライフサイクル、p. 1451、レシピの形式、pp. 1511–1522 |
+| グローバルライフサイクル／選択キー（`Selections`） | 選ばれたマニフェストにライフサイクルがない場合に参照するレシピ直下の定義。選択キーで部分を指定し、省略時は `all` を使う。 | [ライフサイクルの選択](aws/greengrass-v2/components/recipe-lifecycle.md#ライフサイクルの選択) | レシピの形式、pp. 1522–1523、1526–1528 |
+| `run`／`startup` | コンポーネント起動時の排他的な処理。依存元を起動できる時期は、前者では処理の開始時、後者では正常終了または準備完了の報告後。 | [処理の順序と結果](aws/greengrass-v2/components/recipe-lifecycle.md#処理の順序と結果) | レシピの形式、pp. 1513–1516 |
+| `UpdateState` | コンポーネントが `RUNNING` や `ERRORED` を報告する IPC 操作。 | [処理の順序と結果](aws/greengrass-v2/components/recipe-lifecycle.md#処理の順序と結果) | レシピの形式、p. 1515 |
+| レシピ変数 | ライフサイクルなどで設定値、アーティファクトの場所、作業パスなどを参照する中括弧付きの式。 | [レシピ変数](aws/greengrass-v2/components/recipe-lifecycle.md#レシピ変数) | レシピ変数、pp. 1528–1531 |
 | デプロイメント | コアデバイスまたはグループに、コンポーネントとその設定を継続的に適用する仕組み。 | [デプロイメント](aws/greengrass-v2/fundamentals/architecture.md#デプロイメント) | 主要なコンセプト、pp. 4–5 |
 | Greengrass nucleus／Greengrass nucleus lite | Greengrass Core ソフトウェアの実行環境。V2.14 以降の選択肢には、Java 版の nucleus と C 版の nucleus lite がある。 | [Core ソフトウェアの実装](aws/greengrass-v2/fundamentals/architecture.md#aws-iot-greengrass-コアソフトウェア) ｜ [ランタイムの選択](aws/greengrass-v2/fundamentals/runtime-selection.md#nucleus-aws-iot-greengrass-ランタイムの選択) | 主要なコンセプト、p. 5、ランタイムの選択、pp. 15–16 |
 | MQTT／MQTT ブリッジ | MQTT はパブリッシュ／サブスクライブ方式の通信プロトコル。ブリッジは、ローカル MQTT、コンポーネントのローカル Pub/Sub、AWS IoT Core の間で、設定された経路を中継する。 | [責務と通信経路](aws/greengrass-v2/fundamentals/architecture.md#責務と通信経路) | 主要なコンセプト、pp. 3–4、機能、p. 6 |

@@ -20,4 +20,8 @@
 - [Greengrass V2 の通信先、ポート、ネットワークプロキシ](security/connectivity.md) — 標準接続・443・承認済みプロキシの条件、機能別の送信先、管理下のネットワークに設置する A9E の例。
 - [秘密鍵・証明書の保管、交換、失効](security/certificate-management.md) — ファイルと HSM の保管方式、プライベート CA の条件、運用中の A9E の証明書交換例。
 
+## コンポーネント
+
+- [レシピとライフサイクル](components/recipe-lifecycle.md) — レシピの構造、マニフェストの照合と優先順、実行・終了・回復の処理、A9E を想定した選択例。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
