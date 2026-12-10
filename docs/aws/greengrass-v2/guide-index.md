@@ -35,8 +35,11 @@
 | コンポーネント › AWSが提供したコンポーネント | トークン交換サービス | 1327–1331 | [1351–1355](../../../greengrass-v2-developer-guide.pdf#page=1351) | [トークン交換サービス](security/iam-token-exchange.md#トークン交換サービス) |
 | コンポーネント › コンポーネントを開発する | コンポーネントライフサイクル | 1451 | [1475](../../../greengrass-v2-developer-guide.pdf#page=1475) | [コンポーネントライフサイクル](components/recipe-lifecycle.md#コンポーネントライフサイクル) |
 | コンポーネント › コンポーネントを開発する | コンポーネントタイプ（p. 1453 は「コンポーネントを作成する」直前の注記まで） | 1452–1453 冒頭 | [1476–1477](../../../greengrass-v2-developer-guide.pdf#page=1476) | [コンポーネントタイプ](components/recipe-lifecycle.md#コンポーネントタイプ) |
+| コンポーネント › コアデバイスにデプロイするコンポーネントをパブリッシュ | 同名見出しから「AWS サービスとやり取り」の直前まで（GDK CLI とシェル） | 1468–1475 前半 | [1492–1499](../../../greengrass-v2-developer-guide.pdf#page=1492) | [成果物の S3 配置と取得権限](components/artifacts.md#コアデバイスにデプロイするコンポーネントをパブリッシュ) |
 | コンポーネント › レシピリファレンス | 導入、レシピの検証、レシピの形式（共通構造・マニフェスト・ライフサイクル。p. 1528 は「レシピ変数」直前まで） | 1503–1528 冒頭 | [1527–1552](../../../greengrass-v2-developer-guide.pdf#page=1527) | [レシピリファレンス](components/recipe-lifecycle.md#レシピリファレンス) |
+| コンポーネント › レシピリファレンス | レシピの形式 › マニフェスト › アーティファクト項目（`Artifacts` から `Algorithm` まで） | 1523–1526 前半 | [1547–1550](../../../greengrass-v2-developer-guide.pdf#page=1547) | [レシピのアーティファクト定義](components/artifacts.md#レシピのアーティファクト定義) |
 | コンポーネント › レシピリファレンス | レシピ変数／レシピの例（p. 1536 は「コンポーネントの環境変数リファレンス」直前まで） | 1528–1536 前半 | [1552–1560](../../../greengrass-v2-developer-guide.pdf#page=1552) | [レシピ変数と例](components/recipe-lifecycle.md#レシピ変数) |
+| コンポーネント › レシピリファレンス | レシピ変数 › 成果物・展開済み成果物のパス | 1529–1530 中盤 | [1553–1554](../../../greengrass-v2-developer-guide.pdf#page=1553) | [アーティファクトのパスを参照するレシピ変数](components/artifacts.md#アーティファクトのパスを参照するレシピ変数) |
 | セキュリティ › データ保護 › データ暗号化 | Greengrass Core Device のキー管理 | 2133（ハードウェアセキュリティ統合の直前まで） | [2157](../../../greengrass-v2-developer-guide.pdf#page=2157) | [保管方式と発行元の選択](security/certificate-management.md#保管方式と発行元の選択) |
 | セキュリティ › データ保護 | ハードウェアセキュリティ統合 | 2133–2145 冒頭（関連情報の末尾まで） | [2157–2169](../../../greengrass-v2-developer-guide.pdf#page=2157) | [ハードウェアセキュリティ統合](security/certificate-management.md#ハードウェアセキュリティ統合) |
 | セキュリティ › デバイス認証と認可 | デバイス認証と認可 | 2145–2146 | [2169–2170](../../../greengrass-v2-developer-guide.pdf#page=2169) | [デバイス認証と認可](security/device-identity.md#デバイス認証と認可) |
@@ -47,7 +50,7 @@
 | セキュリティ › デバイス認証と認可 | AWS IoT Greengrass V2 コアデバイスの最小 AWS IoT ポリシー（p. 2161 は JSON の続きのみ） | 2158–2161 | [2182–2185](../../../greengrass-v2-developer-guide.pdf#page=2182) | [コアデバイスの最小 AWS IoT ポリシー](security/device-identity.md#コアデバイスの最小-aws-iot-ポリシー) |
 | セキュリティ › ID とアクセス管理 | コアデバイスが AWS サービスとやり取りできるように認可する | 2176–2180 | [2200–2204](../../../greengrass-v2-developer-guide.pdf#page=2200) | [コアデバイスの認可](security/iam-token-exchange.md#コアデバイスの認可) |
 | セキュリティ › ID とアクセス管理 | コアデバイスに対するサービスロールのアクセス許可 | 2177–2179 | [2201–2203](../../../greengrass-v2-developer-guide.pdf#page=2201) | [バージョン別の既定ポリシー](security/iam-token-exchange.md#バージョン別の既定ポリシー) |
-| セキュリティ › ID とアクセス管理 | コンポーネントのアーティファクトの S3 バケットへのアクセスを許可する | 2179–2180、2181 冒頭（手順 3） | [2203–2204](../../../greengrass-v2-developer-guide.pdf#page=2203)、[2205 冒頭](../../../greengrass-v2-developer-guide.pdf#page=2205) | [S3 アーティファクトを取得するための権限](security/iam-token-exchange.md#s3-アーティファクトを取得するための権限) |
+| セキュリティ › ID とアクセス管理 | コンポーネントのアーティファクトの S3 バケットへのアクセスを許可する | 2179–2180、2181 冒頭（手順 3） | [2203–2204](../../../greengrass-v2-developer-guide.pdf#page=2203)、[2205 冒頭](../../../greengrass-v2-developer-guide.pdf#page=2205) | [S3 アーティファクトを取得するための権限](security/iam-token-exchange.md#s3-アーティファクトを取得するための権限) ｜ [原典のポリシー例と対象 ARN](components/artifacts.md#コアデバイスの取得権限) |
 | セキュリティ | プロキシまたはファイアウォールを介したデバイストラフィックを許可する | 2203–2210 | [2227–2234](../../../greengrass-v2-developer-guide.pdf#page=2227) | [通信先と外向きポート](security/connectivity.md#通信先と外向きポート) |
 
 機能節の末尾は [本文 p. 7（PDF 31 ページ）](../../../greengrass-v2-developer-guide.pdf#page=31) に続きます。

@@ -255,7 +255,7 @@ PKCS#11 ライブラリは通常ベンダー提供またはオープンソース
 
 1. **切り替え前**。旧証明書の登録先、証明書 ID・状態・期限、対応するモノと対象デプロイのモノ／グループを確認します。新しい証明書を同じアカウント・リージョンに登録し、同じモノへ関連付け、必要な AWS IoT ポリシーと同じクライアント ID での許可を確認します。用いている場合は、ロールエイリアスに対する `iot:AssumeRoleWithCertificate` も新証明書のポリシーで確認します。新証明書を有効にし、証明書と対応する鍵の配置先、機器への適用方法、保守枠と復旧経路を決めます。[モノ・ポリシーの関連付け][attach] ｜ [トークン交換の認可](iam-token-exchange.md#三つのポリシーを確認する)
 2. **切り替え**。保守枠で `system.certificateFilePath` と `system.privateKeyPath` が新しいペアを参照するよう適用し、Core を再接続させます。`iotDataEndpoint`、信頼する AWS サーバーの CA、`greengrassDataPlaneEndpoint: iotdata` は意図した構成になっているか確認します。更新の適用方法は採用した Nucleus と起動方式に従います。[本文 pp. 474–475](../../../../greengrass-v2-developer-guide.pdf#page=498) ｜ [本文 pp. 2142–2145](../../../../greengrass-v2-developer-guide.pdf#page=2166)
-3. **切り替え後**。端末の有効設定と `greengrass.log` を見て、新しい構成で Core が起動し MQTT に再接続したことを確かめます。AWS IoT の接続ログを取得済みなら、対象クライアント ID の新規 `Connect` 成功と `principalId` を新証明書 ID と照合します。さらに対象コアのデプロイ結果、利用している MQTT の送受信と、利用している場合は新規のトークン交換やアーティファクト取得を確認します。ログや状態の確認には証明書本体や秘密鍵の出力を要しません。[Core ログ][logging] ｜ [AWS IoT 接続ログ][connection-logs] ｜ [デプロイステータス][deployment-status]
+3. **切り替え後**。端末の有効設定と `greengrass.log` を見て、新しい構成で Core が起動し MQTT に再接続したことを確かめます。AWS IoT の接続ログを取得済みなら、対象クライアント ID の新規 `Connect` 成功と `principalId` を新証明書 ID と照合します。さらに対象コアのデプロイ結果、利用している MQTT の送受信と、利用している場合は新規のトークン交換やアーティファクト取得を確認します。アーティファクトの取得に失敗した場合は [デプロイ時の切り分け](../components/artifacts.md#失敗時の確認箇所) で証明書から一時認証情報を得る段階と S3 にアクセスする段階を確認します。ログや状態の確認には証明書本体や秘密鍵の出力を要しません。[Core ログ][logging] ｜ [AWS IoT 接続ログ][connection-logs] ｜ [デプロイステータス][deployment-status]
 4. **旧証明書の扱い**。確認が通れば旧証明書を `INACTIVE` にし、旧証明書の利用が残っていないことと新構成の稼働を確認してから、対象のモノから旧証明書の関連付けを解除します。確認が通らなければ旧証明書を無効化する前に切り替えを止め、旧構成の継続使用が許容される場合に旧設定へ戻します。[期限到来時の交換順序][expiring] ｜ [UpdateCertificate][update]
 
 ```mermaid

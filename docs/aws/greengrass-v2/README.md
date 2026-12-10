@@ -24,4 +24,6 @@
 
 - [レシピとライフサイクル](components/recipe-lifecycle.md) — レシピの構造、マニフェストの照合と優先順、実行・終了・回復の処理、A9E を想定した選択例。
 
+- [成果物の S3 配置と取得権限](components/artifacts.md) — 公開・取得の主体、レシピの URI、ダイジェスト、展開とファイル権限、A9E の確認箇所。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
