@@ -130,3 +130,22 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | データリテンション／ECC（Error Correcting Code） | 原典でのデータリテンション処理は、読み出しによって NAND フラッシュの電荷を補う処理。ECC は読み出し時のデータ誤りを訂正する符号。 | [長期保管時のデータ保持](a9e/other/installation.md#長期保管時のデータ保持) | §6.30、p.581 |
 | `abos-ctrl reset-default` | ABOS で所定のユーザー設定とユーザーデータを一括削除するコマンド。オプションなしで対象を確認し、`-f` を付けると実際に削除する。 | [一括削除を実行する](a9e/other/disposal.md#一括削除を実行する) | §3.22、pp.317–320 |
 | `blkdiscard` | ブロックデバイスのデータ領域を破棄するコマンド。A9E のインストールディスクが eMMC の初期化に使用する。 | [運用終了時の回収と廃棄](a9e/other/disposal.md#運用終了時の回収と廃棄) | §5.9、p.351 |
+
+## AWS IoT Greengrass V2
+
+出典は [AWS IoT Greengrass デベロッパーガイド、バージョン 2](../greengrass-v2-developer-guide.pdf#page=26) です。本文ページと節の対応は [原典索引](aws/greengrass-v2/guide-index.md) を参照してください。
+
+| 用語 | 定義 | 関連ページ | 原典 |
+| --- | --- | --- | --- |
+| AWS IoT モノ（Thing）／モノのグループ（Thing Group） | モノは実機や論理エンティティを表すレジストリ項目。モノのグループは複数のコアデバイスをまとめて管理・配布するときに使える。 | [AWS IoT モノ](aws/greengrass-v2/fundamentals/architecture.md#aws-iot-モノ) | 主要なコンセプト、p. 3 |
+| AWS IoT Core | AWS IoT のモノを管理するレジストリと、クラウド側の MQTT メッセージングを提供するサービス。 | [責務と通信経路](aws/greengrass-v2/fundamentals/architecture.md#責務と通信経路) | 主要なコンセプト、pp. 3–4、機能、p. 6 |
+| Greengrass クラウドサービス | API とコンソールで、コアデバイスに配布するコンポーネントと構成を管理するサービス。 | [責務と通信経路](aws/greengrass-v2/fundamentals/architecture.md#責務と通信経路) | 仕組み、pp. 2–3、機能、pp. 5–6 |
+| Greengrass コアデバイス | Greengrass Core ソフトウェアを動かし、コンポーネントを実行する AWS IoT のモノ。 | [Greengrass コアデバイス](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コアデバイス) | 主要なコンセプト、p. 3 |
+| Greengrass クライアントデバイス／Greengrass 検出 | クライアントデバイスはコアデバイスとローカル MQTT で通信する AWS IoT のモノ。検出で接続先のコアの情報を取得できる。 | [Greengrass クライアントデバイス](aws/greengrass-v2/fundamentals/architecture.md#greengrass-クライアントデバイス) | 主要なコンセプト、pp. 3–4 |
+| Greengrass コンポーネント | コアデバイスに配布し、そこで動かすソフトウェアの単位。AWS が提供するものと独自に開発するものがある。 | [Greengrass コンポーネント](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コンポーネント) | 主要なコンセプト、p. 4 |
+| レシピ／アーティファクト／依存関係 | レシピはコンポーネントの詳細や設定を表す JSON または YAML。アーティファクトはソース、バイナリ、スクリプトなどの成果物。依存関係は他のコンポーネントとの更新・再起動の関連を定義する。 | [Greengrass コンポーネント](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コンポーネント) | 主要なコンセプト、p. 4 |
+| デプロイメント | コアデバイスまたはグループに、コンポーネントとその設定を継続的に適用する仕組み。 | [デプロイメント](aws/greengrass-v2/fundamentals/architecture.md#デプロイメント) | 主要なコンセプト、pp. 4–5 |
+| Greengrass nucleus／Greengrass nucleus lite | Greengrass Core ソフトウェアの実行環境。V2.14 以降の選択肢には、Java 版の nucleus と C 版の nucleus lite がある。 | [Core ソフトウェアの実装](aws/greengrass-v2/fundamentals/architecture.md#aws-iot-greengrass-コアソフトウェア) | 主要なコンセプト、p. 5 |
+| MQTT／MQTT ブリッジ | MQTT はパブリッシュ／サブスクライブ方式の通信プロトコル。ブリッジは、ローカル MQTT、コンポーネントのローカル Pub/Sub、AWS IoT Core の間で、設定された経路を中継する。 | [責務と通信経路](aws/greengrass-v2/fundamentals/architecture.md#責務と通信経路) | 主要なコンセプト、pp. 3–4、機能、p. 6 |
+| IPC（Interprocess Communication） | コンポーネントが同じコアデバイス上の Greengrass の機能とやり取りするためのプロセス間通信。 | [Greengrass V2 の機能](aws/greengrass-v2/fundamentals/architecture.md#の機能-aws-iot-greengrass) | 機能、p. 6 |
+| OTA（Over-the-Air） | リモートで行うソフトウェア更新。Greengrass Core ソフトウェアやカスタムコンポーネントを更新できる。 | [Core ソフトウェアの機能](aws/greengrass-v2/fundamentals/architecture.md#aws-iot-greengrass-コアソフトウェアでできること) | 機能、p. 6 |

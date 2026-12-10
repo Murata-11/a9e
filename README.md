@@ -14,7 +14,7 @@ Armadillo A9E にソフトウェアを組み込み、現地に設置して AWS �
 | --- | --- |
 | A9E 本体 | 型番ごとの資料、OS・ファームウェア、初期設定、時刻同期、設定の保存方法、自動起動 |
 | ネットワーク | 接続方式、DHCP・固定 IP、DNS、プロキシ、ファイアウォール、AWS への通信要件 |
-| AWS IoT の構成 | リージョン、モノ・モノグループ、デバイス証明書、IoT ポリシーと IAM の役割、コアデバイスの登録 |
+| [AWS IoT の構成](docs/aws/greengrass-v2/README.md) | [Greengrass V2 の全体構成と通信経路](docs/aws/greengrass-v2/fundamentals/architecture.md)、[原典索引](docs/aws/greengrass-v2/guide-index.md)、リージョン、モノ・モノグループ、デバイス証明書、IoT ポリシーと IAM の役割、コアデバイスの登録 |
 | ソフトウェアの組み込み | ビルド対象のアーキテクチャ、ランタイム、依存関係、設定ファイル、データの保存先 |
 | Greengrass V2 による配布 | コンポーネントのレシピ・成果物・バージョン、配布先の指定、設定の更新、以前のバージョンに戻す方法 |
 | Secure Tunneling による遠隔保守 | トンネルとローカルプロキシの役割、接続先サービス、操作者の権限、トンネルの有効期間と終了 |
