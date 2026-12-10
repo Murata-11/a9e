@@ -11,6 +11,7 @@
 - [コアデバイスのプロビジョニング方式を選ぶ](core-device/provisioning-options.md) — 自動・手動・フリート・カスタムの権限、入力、登録主体を比較し、単台と量産の導入方法を選ぶ。
 - [Greengrass V2 コアデバイスを 1 台登録する](core-device/single-device.md) — Linux 向けの自動プロビジョニングで使う認証情報、引数、リソースと A9E での確認箇所。
 - [量産時の個体識別とフリート登録](core-device/fleet-provisioning.md) — Linux 向けのクレーム認証、登録テンプレート、端末ごとの入力と証明書の確認箇所。
+- [サービス起動と設定の永続化](core-device/service-and-persistence.md) — Linux の起動方式と運用条件、ABOS の再起動・更新をまたぐ設定・鍵・データの保存先。
 
 ## セキュリティ
 
