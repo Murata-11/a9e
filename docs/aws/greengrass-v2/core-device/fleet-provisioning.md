@@ -791,10 +791,10 @@ AWS IoT がテンプレートに従って AWS アカウントの IoT リソー�
 4. `GreengrassProvisioningClaimPolicy` をアタッチするポリシーの名前に置き換え、`--target` の ARN を手順 2 のクレーム証明書 ARN に置き換えます。成功時の出力はありません。[本文 p. 383][p383]
 
    ```bash
-   aws iot attach-policy --policy-name GreengrassProvisioningClaimPolicy --target 'arn:aws:iot:us-west-2:123456789012:cert/<CLAIM_CERTIFICATE_ID>'
+   aws iot attach-policy --policy-name GreengrassProvisioningClaimPolicy --target arn:aws:iot:us-west-2:123456789012:cert/aa0b7958770878eabe251d8a7ddd547f4889c524c9b574ab9fbf65f32248b1d4
    ```
 
-   **p. 383 の収録差分。** PDF と AWS 公開版には `--target` の `cert/` に続く具体的な証明書 ID が掲載され、手元のクレーム証明書 ARN に差し替えるよう説明されています。その ID が明示的に架空の非機密識別子であるとは確認できないため、この例では ID を掲載せずプレースホルダーのままにしています。ARN の区切り、コマンド、オプション名は保持し、プレースホルダーを含む ARN はシェル用に引用符で囲んでいます。[本文 p. 383][p383] ｜ [AWS 公開版のクレーム証明書作成手順][setup-claim]
+   **p. 383 の公開例。** `--target` は AWS 公開版のサンプル証明書 ARN です。`cert/` に続く値は証明書リソースを識別し、API の秘密鍵は別の `keyPair` フィールドで返されます。実環境では `--target` を手順 2 で作成した自分のプロビジョニングクレーム証明書の ARN に差し替えます。[本文 p. 383][p383] ｜ [AWS 公開版（日本語）][setup-claim] ｜ [AWS 公開版（英語）][setup-claim-en] ｜ [Certificate API][certificate-api] ｜ [CreateKeysAndCertificate API][create-keys-api]
 
 このクレーム証明書と対応する秘密鍵を使い、端末が Greengrass コアデバイスとして登録・プロビジョニングできるようになります。Core ソフトウェアのインストール前に、製造工程でクレームのペアを組み込むか、デバイスにコピーします。[本文 p. 383][p383] ｜ [Core ソフトウェアのインストール](#core-ソフトウェアをインストールする)
 
@@ -1003,3 +1003,6 @@ templateParameters:
 [setup-claim]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/fleet-provisioning-setup.html
 [corretto]: https://aws.amazon.com/corretto/
 [openjdk]: https://openjdk.java.net/
+[setup-claim-en]: https://docs.aws.amazon.com/greengrass/v2/developerguide/fleet-provisioning-setup.html
+[certificate-api]: https://docs.aws.amazon.com/iot/latest/apireference/API_Certificate.html
+[create-keys-api]: https://docs.aws.amazon.com/iot/latest/apireference/API_CreateKeysAndCertificate.html
