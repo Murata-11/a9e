@@ -154,3 +154,9 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | プロビジョニング | Greengrass のインストールに必要なデバイス登録や認証情報を準備すること。原典の表は自動、手動、AWS IoT フリート、カスタムの各方式を比較する。 | [インストール](aws/greengrass-v2/fundamentals/runtime-selection.md#インストール) | 機能の互換性、pp. 9–10 |
 | JVM（Java Virtual Machine） | Java プログラムを動かす実行環境。Java や必要な JVM を利用できるかはランタイム選定の判断材料になる。 | [Greengrass nucleus lite](aws/greengrass-v2/fundamentals/runtime-selection.md#greengrass-nucleus-lite) | ランタイムの選択、p. 16 |
 | systemd | Linux のシステムとサービスを管理する仕組み。原典は Nucleus Lite の選定条件として systemd 対応の Linux を挙げる。 | [Greengrass nucleus lite](aws/greengrass-v2/fundamentals/runtime-selection.md#greengrass-nucleus-lite) | ランタイムの選択、p. 16 |
+| AArch64（Armv8） | Arm の 64 ビットアーキテクチャ。Nucleus の Linux 向け対応アーキテクチャの一つ。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | Greengrass nucleus／サポートされているプラットフォーム、p. 646 |
+| JRE（Java Runtime Environment） | Java アプリケーションの実行環境。Nucleus の Linux 向け要件では、バージョン 8 以降を PATH から利用できる必要がある。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | Greengrass nucleus／デバイスの要件、p. 643 |
+| glibc（GNU C Library） | GNU の C 標準ライブラリ。Nucleus の Linux 向け要件ではバージョン 2.25 以降が必要。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | Greengrass nucleus／デバイスの要件、p. 643 |
+| OpenRC | Linux のサービス管理の仕組み。A9E 製品マニュアルでは ABOS ホストでのサービス登録・起動の管理に使われる。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | A9E 製品マニュアル §3.7.4.6、pp. 200–201 |
+| コンポーネントのシステムリソース制限 | 対応するコンポーネントのプロセスに対する CPU 時間と RAM の上限。個別値を優先し、個別値がなければコアデバイスの既定値を使う。 | [コンポーネントのシステムリソース制限](aws/greengrass-v2/fundamentals/a9e-requirements.md#コンポーネントのシステムリソース制限を設定する) | システムリソースの制限を設定する、pp. 464–466 |
+| cgroup（control group） | Linux カーネルがプロセスをグループ化して CPU・メモリなどの資源を管理する仕組み。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | Lambda 関数の要件、p. 280 |
