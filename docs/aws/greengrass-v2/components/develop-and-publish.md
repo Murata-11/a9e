@@ -28,7 +28,7 @@ AWS 文書の日本語改編は [CC BY-SA 4.0](https://creativecommons.org/licen
 
 手順 1–5 は本文 pp. 1454–1456 に対応します。[開始ページ](../../../../greengrass-v2-developer-guide.pdf#page=1478)
 
-1. 開発用 PC に [GDK CLI](https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/install-greengrass-development-kit-cli.html) をインストールします。
+1. GDK CLI が未導入の場合は、開発用 PC に [GDK CLI](https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/install-greengrass-development-kit-cli.html) をインストールします。
 2. コンポーネント用の親フォルダを作って移動します。Linux/Unix と PowerShell は `mkdir ~/greengrassv2`、`cd ~/greengrassv2`、Windows CMD は `mkdir %USERPROFILE%\greengrassv2`、`cd %USERPROFILE%\greengrassv2` です。
 3. `gdk component list --template` の各行にテンプレート名と言語が出ます。`gdk component list --repository` でコミュニティコンポーネントを一覧にします。
 4. いずれのシェルでも `mkdir HelloWorld`、`cd HelloWorld` で識別しやすい名前のフォルダを作って移動します。
@@ -124,17 +124,19 @@ AWS 文書の日本語改編は [CC BY-SA 4.0](https://creativecommons.org/licen
          Run: "python3 -u {artifacts:decompressedPath}/HelloWorld/main.py {configuration:/Message}"
    ```
 
-8. `gdk component build` で現在のソースをビルドします。コンポーネントフォルダの `greengrass-build` にレシピと成果物が出ます。開発用 PC から公開してコアにデプロイする場合は [公開手順](#コアデバイスにデプロイするコンポーネントをパブリッシュ) へ進みます。コア上でローカル試験する場合は固定版でビルドし、出力をローカル CLI のレシピ・成果物入力に対応させます。[本文 p. 1462](../../../../greengrass-v2-developer-guide.pdf#page=1486)
+8. `gdk component build` で現在のソースをビルドします。コンポーネントフォルダの `greengrass-build` にレシピと成果物が出ます。原典では、テストの準備ができたら [GDK CLI で AWS IoT Greengrass に公開](#コンポーネントをパブリッシュgdk-cli) し、その版を [Greengrass コアデバイスにデプロイ][deploy] して試験する流れを案内しています。[本文 p. 1462](../../../../greengrass-v2-developer-guide.pdf#page=1486)
+
+**A9E 向け設計補足。** コア上のローカルデプロイを先に選ぶ場合は、GDK の設定で固定のセマンティックバージョンを指定してビルドし、出力を Greengrass CLI のレシピ・成果物入力に対応させます。[固定版の条件（本文 pp. 1456–1457）](../../../../greengrass-v2-developer-guide.pdf#page=1480) ｜ [A9E の試験シナリオ](#a9e向け設計補足)
 
 ### コンポーネントを作成する（シェルコマンド）
 
 同じ親フォルダのレシピ・成果物サブフォルダに、複数のコンポーネントを置けます。[本文 pp. 1462–1466](../../../../greengrass-v2-developer-guide.pdf#page=1486)
 
-1. 共通の開発フォルダに `recipes` と `artifacts` を作ります。Linux/Unix では `mkdir -p ~/greengrassv2/{recipes,artifacts}`（Bash などのブレース展開が使えるシェル）、Windows CMD の原典表記は `mkdir %USERPROFILE%\greengrassv2\\recipes, %USERPROFILE%\greengrassv2\\artifacts`（PDF の区切り文字は下記差分を参照）、PowerShell では `mkdir ~/greengrassv2/recipes, ~/greengrassv2/artifacts` です。その後、Linux/Unix と PowerShell は `cd ~/greengrassv2`、Windows CMD は `cd %USERPROFILE%\greengrassv2` で親へ移動します。
+1. 原典の例では、Greengrass コアデバイス上で開発フォルダに `recipes` と `artifacts` を作り、親の開発フォルダに移動します。例の `~/greengrassv2` または `%USERPROFILE%\greengrassv2` は、実際にローカル開発で使うパスに置き換えます。Linux/Unix では `mkdir -p ~/greengrassv2/{recipes,artifacts}`（Bash などのブレース展開が使えるシェル）、Windows CMD の原典表記は `mkdir %USERPROFILE%\greengrassv2\\recipes, %USERPROFILE%\greengrassv2\\artifacts`（PDF の区切り文字は下記差分を参照）、PowerShell では `mkdir ~/greengrassv2/recipes, ~/greengrassv2/artifacts` です。その後、Linux/Unix と PowerShell は `cd ~/greengrassv2`、Windows CMD は `cd %USERPROFILE%\greengrassv2` で親へ移動します。
 2. `recipes/com.example.HelloWorld-1.0.0.json` または `recipes/com.example.HelloWorld-1.0.0.yaml` をテキストエディタで作ります。原典の Linux 例は `nano recipes/com.example.HelloWorld-1.0.0.json` または `nano recipes/com.example.HelloWorld-1.0.0.yaml` です。ファイル名に版を入れると対応関係が分かります。メタデータ、設定パラメータ、依存関係、ライフサイクル、実行プラットフォームをレシピで定義します。版は `major.minor.patch` で、`1.0.0` は第 1 メジャーの例です。[SemVer 仕様](https://semver.org/) ｜ [レシピの定義](recipe-lifecycle.md#レシピリファレンス) ｜ [版とプラットフォームの選択](versions-and-platforms.md#バージョンと依存関係の指定)
 3. レシピを記述します。原典の `com.example.HelloWorld` 版 `1.0.0` は `Message: world` を既定値とし、Linux で `python3 -u`、Windows で `py -3 -u` を用いて、`{artifacts:path}/hello_world.py` へ `{configuration:/Message}` を引数に渡します。
 4. `artifacts/componentName/componentVersion/` を作ります。レシピ内の名前と版の一致が必須です。版ごとに成果物を分離します。Linux/Unix は `mkdir -p artifacts/com.example.HelloWorld/1.0.0`、Windows CMD は `mkdir artifacts/com.example.HelloWorld/1.0.0`（原典表記）、PowerShell は `mkdir artifacts/com.example.HelloWorld/1.0.0` です。
-5. そのフォルダにソフトウェア、画像、その他のバイナリなど、コンポーネントが使う成果物を置きます。この例では成果物は `hello_world.py` 一つです。
+5. そのフォルダにソフトウェア、画像、その他のバイナリなど、コンポーネントが使う成果物を置きます。この例では成果物は `hello_world.py` 一つです。準備ができたら、[ローカルデプロイの試験手順](#ローカルデプロイで-aws-iot-greengrass-コンポーネントをテストする) に進みます。[本文 p. 1466](../../../../greengrass-v2-developer-guide.pdf#page=1490)
 
 ## ローカルデプロイで AWS IoT Greengrass コンポーネントをテストする
 
