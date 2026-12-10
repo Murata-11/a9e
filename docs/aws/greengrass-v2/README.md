@@ -45,4 +45,6 @@
 - [配布状態・コンポーネント状態・ヘルスとイベント](operations/status-and-events.md) — 配布受付、端末適用、実稼働の確認先と EventBridge 通知。
 - [Greengrass V2 のログと CloudWatch Logs](operations/logging-and-monitoring.md) — Nucleus・コンポーネント・サービスのログ取得先、遠隔収集の設定と A9E での確認順。
 
+- [接続・認証・成果物取得・起動の障害切り分け](operations/troubleshooting.md) — エラーごとの確認先と対処、クラウドのジョブと A9E のログを照合する例。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
