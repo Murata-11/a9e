@@ -37,6 +37,7 @@
 - [ローカル IPC と AWS IoT Core MQTT](integration/ipc-and-mqtt.md) — IPC の接続方法と SDK、ローカル Pub/Sub と MQTT プロキシの操作・認可・QoS、A9E の設計例。
 - [ローカル IoT デバイス連携](integration/local-iot-devices.md) — コアへの関連付けと認証、オフライン再接続の条件、ローカル MQTT・IPC・クラウド中継の経路と設定例。
 - [デバイスシャドウとクラウド同期](integration/device-shadows.md) — ローカル操作、名前付き／クラシックの選択、同期の対象と方向、権限・競合規則と A9E の設計例。
+- [データのバッファリングと Stream Manager](integration/stream-manager.md) — ローカル保持の上限と期間、クラウド送信先ごとの設定と権限、回線断と再試行を見込んだ A9E の容量算定例。
 
 ## 遠隔デプロイ
 

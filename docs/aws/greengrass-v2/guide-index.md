@@ -110,6 +110,13 @@
 | デバイスシャドウとやり取り | シャドウマネージャーコンポーネントを設定する（p. 2012 冒頭の JSON 末尾まで） | 2010 後半–2012 冒頭 | [2034–2036](../../../greengrass-v2-developer-guide.pdf#page=2034) | [同期設定例](integration/device-shadows.md#シャドウマネージャーコンポーネントを設定する) |
 | デバイスシャドウとやり取り | ローカルシャドウを同期する | 2012 | [2036](../../../greengrass-v2-developer-guide.pdf#page=2036) | [同期方向](integration/device-shadows.md#ローカルシャドウを同期する) |
 | デバイスシャドウとやり取り | シャドウマージの競合動作（p. 2013 の最後の規則まで） | 2012 後半–2013 | [2036–2037](../../../greengrass-v2-developer-guide.pdf#page=2036) | [競合時の優先規則](integration/device-shadows.md#シャドウマージの競合動作) |
+| Greengrass コアデバイスでのデータストリームの管理 | 章の導入・ストリーム管理ワークフロー | 2014–2015 | [2038–2039](../../../greengrass-v2-developer-guide.pdf#page=2038) | [概要とワークフロー](integration/stream-manager.md#greengrass-コアデバイスでのデータストリームの管理) |
+| Greengrass コアデバイスでのデータストリームの管理 | 要件 | 2016 | [2040](../../../greengrass-v2-developer-guide.pdf#page=2040) | [要件](integration/stream-manager.md#要件) |
+| Greengrass コアデバイスでのデータストリームの管理 | データセキュリティと関連情報（設定節の直前まで） | 2017–2018 前半 | [2041–2042](../../../greengrass-v2-developer-guide.pdf#page=2041) | [データセキュリティ](integration/stream-manager.md#データセキュリティ) |
+| Greengrass コアデバイスでのデータストリームの管理 | AWS IoT Greengrass ストリームマネージャーを設定する（p. 2022 の関連情報まで） | 2018 後半–2022 冒頭 | [2042–2046](../../../greengrass-v2-developer-guide.pdf#page=2042) | [全ストリームの実行時設定](integration/stream-manager.md#aws-iot-greengrass-ストリームマネージャーを設定する) |
+| Greengrass コアデバイスでのデータストリームの管理 | ストリームを操作するために StreamManagerClient を使用する › 導入・メッセージストリームの作成 | 2037 後半–2042 | [2061–2066](../../../greengrass-v2-developer-guide.pdf#page=2061) | [保持方式とストリーム定義](integration/stream-manager.md#ストリームを操作するために-streammanagerclient-を使用する) |
+| Greengrass コアデバイスでのデータストリームの管理 | ストリームを操作するために StreamManagerClient を使用する › メッセージストリームの更新・制約 | 2055 後半–2059 | [2079–2083](../../../greengrass-v2-developer-guide.pdf#page=2079) | [更新と制約](integration/stream-manager.md#メッセージストリームの更新) |
+| Greengrass コアデバイスでのデータストリームの管理 | サポートされている AWS クラウド送信先のエクスポート設定（p. 2062 の原典図と再試行、宛先別の要件・設定・例） | 2061 末尾–2077 | [2085–2101](../../../greengrass-v2-developer-guide.pdf#page=2085) | [エクスポート設定](integration/stream-manager.md#サポートされている-aws-クラウド送信先のエクスポート設定) |
 | セキュリティ › データ保護 › データ暗号化 | Greengrass Core Device のキー管理 | 2133（ハードウェアセキュリティ統合の直前まで） | [2157](../../../greengrass-v2-developer-guide.pdf#page=2157) | [保管方式と発行元の選択](security/certificate-management.md#保管方式と発行元の選択) |
 | セキュリティ › データ保護 | ハードウェアセキュリティ統合 | 2133–2145 冒頭（関連情報の末尾まで） | [2157–2169](../../../greengrass-v2-developer-guide.pdf#page=2157) | [ハードウェアセキュリティ統合](security/certificate-management.md#ハードウェアセキュリティ統合) |
 | セキュリティ › デバイス認証と認可 | デバイス認証と認可 | 2145–2146 | [2169–2170](../../../greengrass-v2-developer-guide.pdf#page=2169) | [デバイス認証と認可](security/device-identity.md#デバイス認証と認可) |
