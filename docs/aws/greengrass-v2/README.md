@@ -32,6 +32,10 @@
 
 - [コンポーネントの作成、ローカルデプロイ、AWS への公開](components/develop-and-publish.md) — GDK CLI と手動方式の入力・出力、Hello World のログと公開版の確認箇所。
 
+## コンポーネント間通信・クラウド連携
+
+- [ローカル IPC と AWS IoT Core MQTT](integration/ipc-and-mqtt.md) — IPC の接続方法と SDK、ローカル Pub/Sub と MQTT プロキシの操作・認可・QoS、A9E の設計例。
+
 ## 遠隔デプロイ
 
 - [配布先とモノグループの重複](deployment/targets.md) — モノ・モノグループ・サブデプロイの指定、所属変更、要求版と設定が重なるときの判断。
