@@ -38,5 +38,6 @@
 - [展開速度・中止条件・タイムアウト](deployment/rollout-policies.md) — ジョブ設定の原典例と入力対応、少数の A9E から配布を拡大する判断。
 
 - [オフライン端末への配布と再接続](deployment/offline-devices.md) — 継続配布、端末単位の実行状態、配布待ちと失敗の判断。
+- [配布失敗時のロールバック・中止・再配布](deployment/failure-and-recovery.md) — 端末単位の失敗処理と配布を止める操作の違い、同一ターゲットの改訂、ABOS の復旧との切り分け。
 
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
