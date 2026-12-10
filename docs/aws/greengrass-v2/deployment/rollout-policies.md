@@ -60,7 +60,9 @@ AWS IoT Greengrass デベロッパーガイド、バージョン 2 の「コン�
    aws greengrassv2 list-deployments --target-arn targetArn
    ```
 
-   レスポンスは対象の最新デプロイのリストです。空の場合は既存デプロイがなく、原典は手順 3 をスキップできると案内します。既存デプロイがある場合は、その `deploymentId` をコピーします。
+   レスポンスは対象の最新デプロイのリストです。**空の場合は、手順 2b の詳細取得と手順 2c の値のコピーを省略し、手順 3 の任意の名前指定に進みます。** 既存デプロイがある場合は、その `deploymentId` をコピーして手順 2b–c に進みます。
+
+   **原典の表記（手順 2a）** 保存版の印刷 [p. 1551（PDF p. 1575）][p1551] は「Step 3 はスキップできます」と記載しており、公開日本語版も同じ趣旨の表記です。公開英語版の `skip to Step 3` は手順 3 へ直接進むという意味です。手順 2b–c は既存デプロイの ID と取得結果を使い、印刷 p. 1552 の手順 3 は新しいデプロイの名前を任意で指定します。[AWS 公開日本語版][create-ja] ｜ [AWS 公開英語版][create]
 
    **注記（p. 1551）** 最新リビジョン以外を修正するには `--history-filter ALL` で全デプロイを一覧表示し、修正するデプロイの ID をコピーします。
 
@@ -371,6 +373,7 @@ A9E 合成例の判断フロー。根拠は保存版「デプロイの作成」�
 [p1546]: ../../../../greengrass-v2-developer-guide.pdf#page=1570
 [p1547]: ../../../../greengrass-v2-developer-guide.pdf#page=1571
 [p1549]: ../../../../greengrass-v2-developer-guide.pdf#page=1573
+[p1551]: ../../../../greengrass-v2-developer-guide.pdf#page=1575
 [p1555]: ../../../../greengrass-v2-developer-guide.pdf#page=1579
 [p1557]: ../../../../greengrass-v2-developer-guide.pdf#page=1581
 [p1558]: ../../../../greengrass-v2-developer-guide.pdf#page=1582
@@ -378,6 +381,7 @@ A9E 合成例の判断フロー。根拠は保存版「デプロイの作成」�
 [p1560]: ../../../../greengrass-v2-developer-guide.pdf#page=1584
 [manage]: https://docs.aws.amazon.com/greengrass/v2/developerguide/manage-deployments.html#deployment-options
 [create]: https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html
+[create-ja]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/create-deployments.html
 [create-api]: https://docs.aws.amazon.com/greengrass/v2/APIReference/API_CreateDeployment.html
 [config]: https://docs.aws.amazon.com/greengrass/v2/developerguide/update-component-configurations.html
 [develop]: https://docs.aws.amazon.com/greengrass/v2/developerguide/develop-greengrass-components.html
