@@ -198,9 +198,9 @@ A9E 向けの設計補足図です。AWS の判断根拠は本文 pp. 410–414 
 [bootstrap]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/component-recipe-reference.html#recipe-lifecycle-bootstrap
 [systemd-service]: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
 [systemd-unit]: https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
-[loader-code]: https://github.com/aws-greengrass/aws-greengrass-nucleus/blob/v2.18.4/scripts/loader#L44-L50
+[loader-code]: https://github.com/aws-greengrass/aws-greengrass-nucleus/blob/v2.18.4/scripts/loader#L41-L48
 [kernel-code]: https://github.com/aws-greengrass/aws-greengrass-nucleus/blob/v2.18.4/src/main/java/com/aws/greengrass/lifecyclemanager/Kernel.java
-[root-path-code]: https://github.com/aws-greengrass/aws-greengrass-nucleus/blob/v2.18.4/src/main/java/com/aws/greengrass/lifecyclemanager/KernelCommandLine.java#L60-L61
+[root-path-code]: https://github.com/aws-greengrass/aws-greengrass-nucleus/blob/v2.18.4/src/main/java/com/aws/greengrass/lifecyclemanager/KernelCommandLine.java#L53-L56
 [paths-code]: https://github.com/aws-greengrass/aws-greengrass-nucleus/blob/v2.18.4/src/main/java/com/aws/greengrass/util/NucleusPaths.java
 [recipe-work]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/component-recipe-reference.html#recipe-variable-work-path
 [effective-config]: https://docs.aws.amazon.com/greengrass/v2/developerguide/troubleshooting.html
