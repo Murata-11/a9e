@@ -144,8 +144,13 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | Greengrass クライアントデバイス／Greengrass 検出 | クライアントデバイスはコアデバイスとローカル MQTT で通信する AWS IoT のモノ。検出で接続先のコアの情報を取得できる。 | [Greengrass クライアントデバイス](aws/greengrass-v2/fundamentals/architecture.md#greengrass-クライアントデバイス) | 主要なコンセプト、pp. 3–4 |
 | Greengrass コンポーネント | コアデバイスに配布し、そこで動かすソフトウェアの単位。AWS が提供するものと独自に開発するものがある。 | [Greengrass コンポーネント](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コンポーネント) | 主要なコンセプト、p. 4 |
 | レシピ／アーティファクト／依存関係 | レシピはコンポーネントの詳細や設定を表す JSON または YAML。アーティファクトはソース、バイナリ、スクリプトなどの成果物。依存関係は他のコンポーネントとの更新・再起動の関連を定義する。 | [Greengrass コンポーネント](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コンポーネント) | 主要なコンセプト、p. 4 |
+| セマンティックバージョン（SemVer、`ComponentVersion`） | コンポーネント版を `major.minor.patch` で示す。Greengrass の各数値の上限は `999999`。 | [バージョンと依存関係の指定](aws/greengrass-v2/components/versions-and-platforms.md#バージョンと依存関係の指定) | レシピの形式、pp. 1505–1506 |
+| `ComponentDependencies`／`VersionRequirement` | 依存先を名前で指定する辞書と、依存先に許容する単一版または npm 形式のバージョン範囲。 | [バージョンと依存関係の指定](aws/greengrass-v2/components/versions-and-platforms.md#バージョンと依存関係の指定) | レシピの形式、p. 1507 |
+| `DependencyType`（`HARD`／`SOFT`） | 依存先の状態変化に対して親を再起動するかを指定する。既定の `HARD` は再起動し、`SOFT` は再起動しない。 | [バージョンと依存関係の指定](aws/greengrass-v2/components/versions-and-platforms.md#バージョンと依存関係の指定) | レシピの形式、p. 1507 |
+| 依存関係の解決／候補版 | デプロイ先で要求される版とレシピ上の依存範囲を突き合わせ、利用できる適合版を探す処理。版が見つからなければデプロイは失敗する。 | [コンポーネント依存の解決](aws/greengrass-v2/components/versions-and-platforms.md#コンポーネント依存の解決) | コンポーネント依存の解決、pp. 1539–1545 |
+| `ResolveComponentCandidates` | クラウドデプロイ時に Nucleus が候補版を照会する API。 | [コンポーネントの依存関係を解決する](aws/greengrass-v2/components/versions-and-platforms.md#コンポーネントの依存関係を解決する) | コンポーネント依存の解決、p. 1539 |
 | マニフェスト（`Manifests`） | プラットフォーム要件、ライフサイクル、アーティファクトをまとめる定義。コアデバイスには要件を満たす最初の定義が適用される。 | [マニフェスト](aws/greengrass-v2/components/recipe-lifecycle.md#マニフェスト) | レシピの形式、pp. 1508–1511、1522–1526 |
-| プラットフォーム属性（`Platform`） | OS、アーキテクチャ、ランタイムなど、デバイスとマニフェストの照合に使うキーと値。 | [プラットフォームの照合](aws/greengrass-v2/components/recipe-lifecycle.md#マニフェスト) | レシピの形式、pp. 1509–1511 |
+| プラットフォーム属性（`Platform`） | OS、アーキテクチャ、ランタイムなど、デバイスとマニフェストの照合に使うキーと値。 | [マニフェストとプラットフォーム照合](aws/greengrass-v2/components/versions-and-platforms.md#マニフェストとプラットフォーム照合) | レシピの形式、pp. 1509–1511 |
 | コンポーネントタイプ（`ComponentType`） | Core ソフトウェアがコンポーネントを実行する方式。ジェネリック、プラグイン、Lambda、Nucleus がある。 | [コンポーネントタイプ](aws/greengrass-v2/components/recipe-lifecycle.md#コンポーネントタイプ) | コンポーネントタイプ、pp. 1452–1453、レシピの形式、pp. 1507–1508 |
 | コンポーネントライフサイクル（`Lifecycle`） | インストール、起動、停止、エラー回復などの処理を定義する。処理の進行は `STARTING`、`RUNNING` などの状態に表れる。 | [コンポーネントライフサイクル](aws/greengrass-v2/components/recipe-lifecycle.md#コンポーネントライフサイクル) | コンポーネントライフサイクル、p. 1451、レシピの形式、pp. 1511–1522 |
 | グローバルライフサイクル／選択キー（`Selections`） | 選ばれたマニフェストにライフサイクルがない場合に参照するレシピ直下の定義。選択キーで部分を指定し、省略時は `all` を使う。 | [ライフサイクルの選択](aws/greengrass-v2/components/recipe-lifecycle.md#ライフサイクルの選択) | レシピの形式、pp. 1522–1523、1526–1528 |
