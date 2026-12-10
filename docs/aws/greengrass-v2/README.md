@@ -40,4 +40,8 @@
 - [オフライン端末への配布と再接続](deployment/offline-devices.md) — 継続配布、端末単位の実行状態、配布待ちと失敗の判断。
 - [配布失敗時のロールバック・中止・再配布](deployment/failure-and-recovery.md) — 端末単位の失敗処理と配布を止める操作の違い、同一ターゲットの改訂、ABOS の復旧との切り分け。
 
+## 運用・保守
+
+- [配布状態・コンポーネント状態・ヘルスとイベント](operations/status-and-events.md) — 配布受付、端末適用、実稼働の確認先と EventBridge 通知。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
