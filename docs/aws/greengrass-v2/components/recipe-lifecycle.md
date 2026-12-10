@@ -117,6 +117,8 @@ Core ソフトウェアは `os` と `architecture` を常に定義し、追加�
 
 #### アーティファクト項目
 
+S3 への配置、公開時のダイジェスト、デバイスの取得権限と展開後の確認は [成果物の S3 配置と取得権限](artifacts.md) を参照してください。
+
 本文 pp. 1523–1526。コードやイメージなどはデプロイ時にコアデバイス上のフォルダへ取得され、アーカイブは指定に応じて取得後に展開されます。レシピ内の通常ファイルの例は `s3://amzn-s3-demo-bucket/path/to/my_script.py` と `{artifacts:path}/my_script.py`、展開後の例は `s3://amzn-s3-demo-bucket/path/to/my_archive.zip` と `{artifacts:decompressedPath}/my_archive/my_script.py` です。
 
 **注記（p. 1523）** ローカル開発で実際の URI が未定の場合、`Unarchive` のテストにはアーカイブのファイル名と URI 末尾を一致させます。予定している URI やプレースホルダーを使えます。たとえば `my_archive.zip` に対して `s3://amzn-s3-demo-bucket/my_archive.zip` を指定します。
