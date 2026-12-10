@@ -145,9 +145,12 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | ジョブ実行の時刻（`queuedAt`／`startedAt`／`lastUpdatedAt`） | 端末のジョブ実行のキュー投入・実行開始・最終更新の時刻。 | [配布全体と端末状態の読み方](aws/greengrass-v2/deployment/offline-devices.md#配布全体と端末状態の読み方) | デプロイのステータスを確認する、p. 1580 ｜ [JobExecution](https://docs.aws.amazon.com/iot/latest/apireference/API_JobExecution.html) |
 | デプロイ結果の詳細（`detailed-deployment-status`／`deployment-failure-cause`） | 端末の適用結果と失敗理由を表す、AWS IoT ジョブ実行の詳細。 | [デバイスへのデプロイのステータスを確認する](aws/greengrass-v2/deployment/offline-devices.md#デバイスへのデプロイのステータスを確認する) | デプロイのステータスを確認する、pp. 1578–1580 |
 | デプロイポリシー（`deploymentPolicies`） | コアでの更新通知、設定検証、適用に失敗した場合の処理を指定する設定。 | [デプロイポリシー](aws/greengrass-v2/deployment/rollout-policies.md#手順-5-デプロイポリシー) | デプロイの作成、pp. 1555–1558 |
+| 障害処理ポリシー／失敗時ポリシー（`failureHandlingPolicy`） | コアが適用に失敗したときの処置。既定の `ROLLBACK` は以前の設定に戻し、`DO_NOTHING` は新設定を保持する。ブートストラップ失敗時は指定にかかわらず以前の設定に戻す。 | [デプロイの作成の手順 5](aws/greengrass-v2/deployment/failure-and-recovery.md#デプロイの作成の手順-5) | デプロイオプション p. 1548、デプロイの作成 pp. 1556–1558 |
+| 手動キャンセル（`CancelDeployment`） | アクティブな Greengrass デプロイの未受信端末への配布を止める。適用済みのコンポーネントには変更を加えない。成功時のデプロイ状態は `CANCELED`。 | [デプロイをキャンセルする](aws/greengrass-v2/deployment/failure-and-recovery.md#デプロイをキャンセルする) | デプロイをキャンセルする、pp. 1575–1576 |
+| 展開の改訂／再配布 | 改訂は既存ターゲットに新しいリビジョンを作る操作。再配布は修正した構成や検証済みの版を新規作成または改訂で再度届ける運用。 | [復旧操作の比較](aws/greengrass-v2/deployment/failure-and-recovery.md#復旧操作の比較) | 展開の改訂、pp. 1573–1575。再配布の判断は A9E 向け設計補足 |
 | IoT ジョブ設定（`iotJobConfiguration`） | 通知速度、自動中止、端末単位の実行中タイムアウトを指定する設定。 | [ジョブ設定](aws/greengrass-v2/deployment/rollout-policies.md#手順-6-ジョブ設定) | デプロイの作成、pp. 1558–1559 |
 | 固定・指数ロールアウト | 対象へのジョブ通知速度を台／分で制御する方式。固定は一定の上限、指数は指定条件に応じて上限まで増速する。 | [展開速度](aws/greengrass-v2/deployment/rollout-policies.md#展開速度) | デプロイオプション p. 1549、デプロイの作成 p. 1559 |
-| 自動中止（`abortConfig`） | 指定種別の失敗割合と最低件数を基に、新規展開と待機中の実行を停止する設定。 | [中止条件](aws/greengrass-v2/deployment/rollout-policies.md#中止条件) | デプロイオプション pp. 1548–1549、デプロイの作成 p. 1559 |
+| 自動中止（`abortConfig`） | 指定種別の失敗割合と最低件数を基に、新規展開と待機中の実行を停止する設定。 | [中止条件](aws/greengrass-v2/deployment/rollout-policies.md#中止条件) ｜ [手動キャンセルとの比較](aws/greengrass-v2/deployment/failure-and-recovery.md#復旧操作の比較) | デプロイオプション pp. 1548–1549、デプロイの作成 p. 1559 |
 | 実行中タイムアウト（`inProgressTimeoutInMinutes`） | 端末ごとのジョブ実行が `IN_PROGRESS` になってから数える分単位の期限。 | [実行中のタイムアウト](aws/greengrass-v2/deployment/rollout-policies.md#実行中のタイムアウト) | デプロイオプション p. 1549、デプロイの作成 p. 1559 |
 | 先行配布 | 少数の対象で適用と動作を確認し、条件を通過してから別の対象への配布を開始する運用。 | [少数の先行配布から拡大する](aws/greengrass-v2/deployment/rollout-policies.md#少数の先行配布から拡大する) | A9E 向け設計補足。根拠はデプロイの作成、pp. 1555–1559 |
 | サブデプロイ／親ターゲット（`parentTargetArn`） | 親デプロイの端末の一部を子モノグループで選ぶ配布。親ターゲットは親モノグループの ARN。Nucleus 2.9.0 以降で使用できる。 | [サブデプロイを作成する](aws/greengrass-v2/deployment/targets.md#サブデプロイを作成する) | サブデプロイを作成する、pp. 1569–1572 |
