@@ -144,7 +144,7 @@ flowchart TD
 
 ### 架空例 1 — 社内ネットワークに A9E を 1 台導入
 
-ファイアウォールの内側に設置する 1 台が承認済みプロキシを使う想定です。管理担当がモノ、個体用証明書と IoT ポリシー、トークン交換ロールとエイリアスを準備し、設置担当はリソース作成権限を持たず Core を設定します。自動に必要な接続条件とインストーラーへの権限委譲を満たせないため、手動方式を選びます。根拠は本文 pp. 283、301–302 です。実際のプロキシのプロトコル、接続先と CA の信頼設定、ABOS での起動方式と鍵の保持場所は個別に確認します。[手動方式][manual] ｜ [通信条件](../security/connectivity.md) ｜ [単台登録の A9E 詳細ページは未作成（Issue #40）](https://github.com/Murata-11/a9e/issues/40)
+ファイアウォールの内側に設置する 1 台が承認済みプロキシを使う想定です。管理担当がモノ、個体用証明書と IoT ポリシー、トークン交換ロールとエイリアスを準備し、設置担当はリソース作成権限を持たず Core を設定します。自動に必要な接続条件とインストーラーへの権限委譲を満たせないため、手動方式を選びます。根拠は本文 pp. 283、301–302 です。実際のプロキシのプロトコル、接続先と CA の信頼設定、ABOS での起動方式と鍵の保持場所は個別に確認します。[手動方式][manual] ｜ [通信条件](../security/connectivity.md) ｜ [自動で単台登録できる条件](single-device.md#自動方式を選べる条件)
 
 ### 架空例 2 — 同一構成の A9E を量産して設置先で初回登録
 
@@ -154,8 +154,8 @@ flowchart TD
 
 | 方式 | 現存する詳細資料 | リポジトリでの続き |
 | --- | --- | --- |
-| 自動 | [AWS 手順][automatic]・[インストーラー引数][installer-args] | A9E の単台登録ページは未作成。[Issue #40](https://github.com/Murata-11/a9e/issues/40) |
-| 手動 | [AWS 手順][manual]・[デバイス認証と認可](../security/device-identity.md)・[IAM ロールとトークン交換](../security/iam-token-exchange.md) | A9E の単台登録ページは未作成。[Issue #40](https://github.com/Murata-11/a9e/issues/40) |
+| 自動 | [AWS 手順][automatic]・[インストーラー引数][installer-args] | [Greengrass V2 コアデバイスを 1 台登録する](single-device.md) |
+| 手動 | [AWS 手順][manual]・[デバイス認証と認可](../security/device-identity.md)・[IAM ロールとトークン交換](../security/iam-token-exchange.md) | [手動方式の適用条件](#手動プロビジョニング) |
 | フリート | [AWS 手順][fleet]・[共通リソースの作成][fleet-setup]・[プラグイン設定][fleet-config] | A9E のフリート登録ページは未作成。[Issue #41](https://github.com/Murata-11/a9e/issues/41) |
 | カスタム | [AWS 手順とプラグイン開発][custom]・[証明書の保管と発行元](../security/certificate-management.md#保管方式と発行元の選択) | A9E 専用のカスタム方式の詳細ページは未作成。 |
 
