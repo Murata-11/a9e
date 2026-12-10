@@ -165,6 +165,8 @@ aws greengrassv2 list-effective-deployments --core-device-thing-name coreDeviceN
    }
    ```
 
+   **原典の表記（印刷 p. 1579、PDF p. 1603）** 同梱 PDF の紙面では `deployment-failure-cause` の該当箇所が `AWS ##### with` と表示され、抽出テキストにも `#` が 5 個あります。上の JSON は同梱 PDF の表記を保持しています。公開版の同じ応答例では、バージョン制約に合うコンポーネントが利用者の AWS アカウントに存在するかを確認する文で、日本語版は「AWS アカウント」、英語版は「AWS account」と表記しています。[公開日本語版][check] ｜ [公開英語版](https://docs.aws.amazon.com/greengrass/v2/developerguide/check-deployment-status.html)
+
 ## A9E向け設計補足
 
 ### 配布全体と端末状態の読み方
