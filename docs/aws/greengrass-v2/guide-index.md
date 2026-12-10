@@ -10,6 +10,9 @@
 | とは AWS IoT Greengrass | Greengrass 機能の互換性 | 7–15 | [31–39](../../../greengrass-v2-developer-guide.pdf#page=31) | [機能の互換性](fundamentals/runtime-selection.md#greengrass-機能の互換性) |
 | とは AWS IoT Greengrass | nucleus AWS IoT Greengrass ランタイムの選択 | 15–18 | [39–42](../../../greengrass-v2-developer-guide.pdf#page=39) | [ランタイムの選択](fundamentals/runtime-selection.md#nucleus-aws-iot-greengrass-ランタイムの選択) |
 | とは AWS IoT Greengrass | Greengrass nucleus lite の現在の制限事項 | 16–18 | [40–42](../../../greengrass-v2-developer-guide.pdf#page=40) | [Lite の IPC 可用性](fundamentals/runtime-selection.md#greengrass-nucleus-lite-の現在の制限事項) |
+| AWS IoT Greengrass コアデバイスのセットアップ | サポートされているプラットフォーム | 279 | [303](../../../greengrass-v2-developer-guide.pdf#page=303) | [サポートされているプラットフォーム](fundamentals/a9e-requirements.md#サポートされているプラットフォーム) |
+| AWS IoT Greengrass コアデバイスのセットアップ | デバイスの要件 | 279–280 | [303](../../../greengrass-v2-developer-guide.pdf#page=303)–[304](../../../greengrass-v2-developer-guide.pdf#page=304) | [デバイスの要件](fundamentals/a9e-requirements.md#デバイスの要件) |
+| AWS IoT Greengrass コアデバイスのセットアップ › AWS IoT Greengrass Core ソフトウェアを設定する | コンポーネントのシステムリソース制限を設定する（目次表記「システムリソースの制限を設定する」） | 464–466 | [488](../../../greengrass-v2-developer-guide.pdf#page=488)–[490](../../../greengrass-v2-developer-guide.pdf#page=490) | [コンポーネントのシステムリソース制限](fundamentals/a9e-requirements.md#コンポーネントのシステムリソース制限を設定する) |
 
 機能節の末尾は [本文 p. 7（PDF 31 ページ）](../../../greengrass-v2-developer-guide.pdf#page=31) に続きます。
 
