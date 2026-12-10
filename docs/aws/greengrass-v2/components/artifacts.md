@@ -14,6 +14,8 @@ Greengrass のアーティファクトは、コンポーネントとして配布
 
 AWS 文書の改編箇所は [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)、AWS のコード・設定例は [MIT-0](https://spdx.org/licenses/MIT-0.html) です。個別のライセンス指定がある素材はその指定に従います。本文は日本語の表と段落に再構成し、例の差分は [原典との差分](#原典との差分) に記載しました。改編した AWS の例は「原典例」と表示し、合成例には「架空例」と明記しています。[AWS Site Terms](https://aws.amazon.com/terms/) ｜ [公開手順][publish] ｜ [レシピリファレンス][recipe] ｜ [コアデバイスの認可][role]
 
+[ローカル確認から公開までの Hello World の通し例](develop-and-publish.md#原典例を段階ごとに追う) も参照してください。
+
 ## コアデバイスにデプロイするコンポーネントをパブリッシュ
 
 ビルドした、または完成したバージョンを AWS IoT Greengrass サービスに公開すると、Greengrass コアデバイスへデプロイできます。開発とビルドに GDK CLI を使う場合は GDK CLI で公開し、それ以外は組み込みのシェルコマンドと AWS CLI を使います。CloudFormation でテンプレートからコンポーネントや他の AWS リソースを作成する方法もあります。[本文 pp. 1468–1469](../../../../greengrass-v2-developer-guide.pdf#page=1492) ｜ [AWS CloudFormation とは](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) ｜ [AWS::GreengrassV2::ComponentVersion](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-greengrassv2-componentversion.html)
