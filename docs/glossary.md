@@ -140,6 +140,12 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | AWS IoT モノ（Thing）／モノのグループ（Thing Group） | モノは実機や論理エンティティを表すレジストリ項目。モノのグループは複数のコアデバイスをまとめて管理・配布するときに使える。 | [AWS IoT モノ](aws/greengrass-v2/fundamentals/architecture.md#aws-iot-モノ) | 主要なコンセプト、p. 3 |
 | デプロイターゲット（`targetArn`） | 配布対象の AWS IoT モノまたはモノグループを特定する ARN。サブデプロイの対象にはモノグループを指定する。 | [配布先の比較](aws/greengrass-v2/deployment/targets.md#配布先の比較) | コアデバイスのデプロイ、p. 1538、デプロイの作成、p. 1550、サブデプロイを作成する、pp. 1571–1572 |
 | 継続デプロイ／リビジョン | 有効な配布は新たに対象グループへ加わった端末にも送られる。同じターゲットの新しいリビジョンはそのターゲットの以前の配布を置き換える。 | [継続デプロイと複数ターゲットの設定](aws/greengrass-v2/deployment/targets.md#継続デプロイと複数ターゲットの設定) | コアデバイスのデプロイ、p. 1538、デプロイ、p. 1547 |
+| デプロイポリシー（`deploymentPolicies`） | コアでの更新通知、設定検証、適用に失敗した場合の処理を指定する設定。 | [デプロイポリシー](aws/greengrass-v2/deployment/rollout-policies.md#手順-5-デプロイポリシー) | デプロイの作成、pp. 1555–1558 |
+| IoT ジョブ設定（`iotJobConfiguration`） | 通知速度、自動中止、端末単位の実行中タイムアウトを指定する設定。 | [ジョブ設定](aws/greengrass-v2/deployment/rollout-policies.md#手順-6-ジョブ設定) | デプロイの作成、pp. 1558–1559 |
+| 固定・指数ロールアウト | 対象へのジョブ通知速度を台／分で制御する方式。固定は一定の上限、指数は指定条件に応じて上限まで増速する。 | [展開速度](aws/greengrass-v2/deployment/rollout-policies.md#展開速度) | デプロイオプション p. 1549、デプロイの作成 p. 1559 |
+| 自動中止（`abortConfig`） | 指定種別の失敗割合と最低件数を基に、新規展開と待機中の実行を停止する設定。 | [中止条件](aws/greengrass-v2/deployment/rollout-policies.md#中止条件) | デプロイオプション pp. 1548–1549、デプロイの作成 p. 1559 |
+| 実行中タイムアウト（`inProgressTimeoutInMinutes`） | 端末ごとのジョブ実行が `IN_PROGRESS` になってから数える分単位の期限。 | [実行中のタイムアウト](aws/greengrass-v2/deployment/rollout-policies.md#実行中のタイムアウト) | デプロイオプション p. 1549、デプロイの作成 p. 1559 |
+| 先行配布 | 少数の対象で適用と動作を確認し、条件を通過してから別の対象への配布を開始する運用。 | [少数の先行配布から拡大する](aws/greengrass-v2/deployment/rollout-policies.md#少数の先行配布から拡大する) | A9E 向け設計補足。根拠はデプロイの作成、pp. 1555–1559 |
 | サブデプロイ／親ターゲット（`parentTargetArn`） | 親デプロイの端末の一部を子モノグループで選ぶ配布。親ターゲットは親モノグループの ARN。Nucleus 2.9.0 以降で使用できる。 | [サブデプロイを作成する](aws/greengrass-v2/deployment/targets.md#サブデプロイを作成する) | サブデプロイを作成する、pp. 1569–1572 |
 | ターゲットバージョン要件の競合 | 一台に適用される複数ターゲットが同じコンポーネントに両立しない版を要求し、デプロイを解決できない状態。 | [シナリオ 1](aws/greengrass-v2/deployment/targets.md#シナリオ-1ターゲットバージョン要件の競合) | コンポーネント依存の解決、pp. 1540–1542 |
 | `greengrass:ListThingGroupsForCoreDevice` | コアデバイスが所属するモノグループの取得を許可する AWS IoT ポリシーアクション。グループ離脱後のデプロイ処理は、権限と Nucleus の版に依存する。 | [モノのグループからデバイスを削除する](aws/greengrass-v2/deployment/targets.md#モノのグループからデバイスを削除する) | モノのグループからデバイスを削除する、pp. 1546–1547、コアデバイスのアクション、p. 2150 |

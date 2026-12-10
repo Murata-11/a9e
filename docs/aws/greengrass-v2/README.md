@@ -35,5 +35,6 @@
 ## 遠隔デプロイ
 
 - [配布先とモノグループの重複](deployment/targets.md) — モノ・モノグループ・サブデプロイの指定、所属変更、要求版と設定が重なるときの判断。
+- [展開速度・中止条件・タイムアウト](deployment/rollout-policies.md) — ジョブ設定の原典例と入力対応、少数の A9E から配布を拡大する判断。
 
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
