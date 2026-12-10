@@ -13,12 +13,16 @@
 | AWS IoT Greengrass コアデバイスのセットアップ | サポートされているプラットフォーム | 279 | [303](../../../greengrass-v2-developer-guide.pdf#page=303) | [サポートされているプラットフォーム](fundamentals/a9e-requirements.md#サポートされているプラットフォーム) |
 | AWS IoT Greengrass コアデバイスのセットアップ | デバイスの要件 | 279–280 | [303](../../../greengrass-v2-developer-guide.pdf#page=303)–[304](../../../greengrass-v2-developer-guide.pdf#page=304) | [デバイスの要件](fundamentals/a9e-requirements.md#デバイスの要件) |
 | AWS IoT Greengrass コアデバイスのセットアップ › AWS IoT Greengrass Core ソフトウェアを設定する | コンポーネントのシステムリソース制限を設定する（目次表記「システムリソースの制限を設定する」） | 464–466 | [488](../../../greengrass-v2-developer-guide.pdf#page=488)–[490](../../../greengrass-v2-developer-guide.pdf#page=490) | [コンポーネントのシステムリソース制限](fundamentals/a9e-requirements.md#コンポーネントのシステムリソース制限を設定する) |
+| コンポーネント › AWSが提供したコンポーネント | トークン交換サービス | 1327–1331 | [1351–1355](../../../greengrass-v2-developer-guide.pdf#page=1351) | [トークン交換サービス](security/iam-token-exchange.md#トークン交換サービス) |
 | セキュリティ › デバイス認証と認可 | デバイス認証と認可 | 2145–2146 | [2169–2170](../../../greengrass-v2-developer-guide.pdf#page=2169) | [デバイス認証と認可](security/device-identity.md#デバイス認証と認可) |
 | セキュリティ › デバイス認証と認可 | X.509 証明書、認証機関 (CA) 証明書、ローカル MQTT ブローカー上での証明書ローテーション（コア側） | 2146–2147 | [2170–2171](../../../greengrass-v2-developer-guide.pdf#page=2170) | [X.509 証明書](security/device-identity.md#x509-証明書) |
 | セキュリティ › デバイス認証と認可 | AWS IoT データプレーンオペレーションの ポリシー | 2148–2149 | [2172–2173](../../../greengrass-v2-developer-guide.pdf#page=2172) | [AWS IoT ポリシー](security/device-identity.md#aws-iot-ポリシー) |
 | セキュリティ › デバイス認証と認可 | AWS IoT Greengrass V2 ポリシーアクション › コアデバイスのアクション | 2149–2152 | [2173–2176](../../../greengrass-v2-developer-guide.pdf#page=2173) | [コアデバイスのアクション](security/device-identity.md#コアデバイスのアクション) |
 | セキュリティ › デバイス認証と認可 | コアデバイスの AWS IoT ポリシーを更新する | 2153–2158 | [2177–2182](../../../greengrass-v2-developer-guide.pdf#page=2177) | [ポリシーの確認と更新](security/device-identity.md#コアデバイスの-aws-iot-ポリシーを更新する) |
 | セキュリティ › デバイス認証と認可 | AWS IoT Greengrass V2 コアデバイスの最小 AWS IoT ポリシー（p. 2161 は JSON の続きのみ） | 2158–2161 | [2182–2185](../../../greengrass-v2-developer-guide.pdf#page=2182) | [コアデバイスの最小 AWS IoT ポリシー](security/device-identity.md#コアデバイスの最小-aws-iot-ポリシー) |
+| セキュリティ › ID とアクセス管理 | コアデバイスが AWS サービスとやり取りできるように認可する | 2176–2180 | [2200–2204](../../../greengrass-v2-developer-guide.pdf#page=2200) | [コアデバイスの認可](security/iam-token-exchange.md#コアデバイスの認可) |
+| セキュリティ › ID とアクセス管理 | コアデバイスに対するサービスロールのアクセス許可 | 2177–2179 | [2201–2203](../../../greengrass-v2-developer-guide.pdf#page=2201) | [バージョン別の既定ポリシー](security/iam-token-exchange.md#バージョン別の既定ポリシー) |
+| セキュリティ › ID とアクセス管理 | コンポーネントのアーティファクトの S3 バケットへのアクセスを許可する | 2179–2180、2181 冒頭（手順 3） | [2203–2204](../../../greengrass-v2-developer-guide.pdf#page=2203)、[2205 冒頭](../../../greengrass-v2-developer-guide.pdf#page=2205) | [S3 アーティファクトを取得するための権限](security/iam-token-exchange.md#s3-アーティファクトを取得するための権限) |
 
 機能節の末尾は [本文 p. 7（PDF 31 ページ）](../../../greengrass-v2-developer-guide.pdf#page=31) に続きます。
 
