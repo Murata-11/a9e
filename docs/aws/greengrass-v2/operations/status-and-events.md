@@ -14,7 +14,7 @@
 
 配布状態の節は p. 1576 の同名見出しから p. 1580 の失敗レスポンス末尾までです。通知の節は p. 1616 の見出しから p. 1623 の関連情報末尾まで、ヘルスの節は親節の導入（p. 1624）から依存コンポーネントの注記（p. 1626）までです。p. 1576 冒頭は前節のキャンセル手順、p. 1627 は次章の AWS Lambda 関数です。指定範囲の外に続く対象節はありません。対象節の紙面に構成図・フロー図・状態遷移図、原典の表・脚注はありません。青い注記欄は本文の注記として収録しています。比較表と Mermaid 図は A9E 向けの補足です。
 
-原典は Amazon Web Services, Inc. and/or its affiliates（同梱版 Copyright © 2026）です。[AWS Site Terms][terms] の *License and Site Access* に基づき、AWS 公開文書に由来する改編は [CC BY-SA 4.0][cc]、原典のコード例は [MIT-0][mit] です。[配布状態の公開日本語版][deploy]、[通知の公開日本語版][notifications]、[ヘルスの公開日本語版][device-health]と照合しました。組版由来の改行・空白・語順を整え、見出しやリストを Markdown 化しました。ページをまたぐ例を結合し、通知 JSON の末尾カンマを 1 か所除きました。例の置換および公開版との表記差は該当箇所に記載します。
+原典は Amazon Web Services, Inc. and/or its affiliates（同梱版 Copyright © 2026）です。[AWS Site Terms][terms] の *License and Site Access* に基づき、AWS 公開文書に由来する改編は [CC BY-SA 4.0][cc]、原典のコード例は [MIT-0][mit] です。[配布状態の公開日本語版][deploy]、[通知の公開日本語版][notifications]、[ヘルスの公開日本語版][device-health]と照合しました。組版由来の改行・空白・語順を整え、見出しやリストを Markdown 化しました。ページをまたぐ例を結合し、通知 JSON の末尾カンマを 1 か所除きました。公開版との照合結果と表記差は該当箇所に記載します。
 
 ## デプロイのステータスを確認する
 
@@ -44,7 +44,7 @@ AWS IoT Job API の列挙値は `CANCELED` です。上記の配布ジョブ用�
 
 ### デプロイステータスの変更イベント
 
-印刷 [pp. 1616–1618][p1616]。Greengrass はデプロイが `FAILED`、`SUCCEEDED`、`COMPLETED`、`REJECTED`、`CANCELED` のいずれかに達するとイベントを発行します。すべての状態遷移または指定した状態への遷移に合わせて EventBridge のルールを実行できます。一致したルールのターゲットアクションで、通知送信、イベント情報の取得、修正処理、別のイベントの開始ができます。原典の用途例は、アセットのダウンロードや担当者への連絡などの配布後処理、配布成功・失敗時の通知、配布イベントのカスタムメトリクス発行です。
+印刷 [pp. 1616–1618][p1616]。Greengrass はデプロイが `FAILED`、`SUCCEEDED`、`COMPLETED`、`REJECTED`、`CANCELED` のいずれかに達するとイベントを発行します。EventBridge ルールは、Greengrass が発行したこの種類のイベントをすべて照合するか、列挙した状態のうち指定した状態だけに絞って反応できます。一致したルールのターゲットアクションで、通知送信、イベント情報の取得、修正処理、別のイベントの開始ができます。原典の用途例は、アセットのダウンロードや担当者への連絡などの配布後処理、配布成功・失敗時の通知、配布イベントのカスタムメトリクス発行です。
 
 **原典のイベント例（印刷 [p. 1617][p1617]）**
 
@@ -65,14 +65,14 @@ AWS IoT Job API の列挙値は `CANCELED` です。上記の配布ジョブ用�
       "errorStack": ["DEPLOYMENT_FAILURE", "ARTIFACT_DOWNLOAD_ERROR", "S3_ERROR", "S3_ACCESS_DENIED", "S3_HEAD_OBJECT_ACCESS_DENIED"],
       "errorTypes": ["DEPENDENCY_ERROR", "PERMISSION_ERROR"]
     },
-    "reason": "S3_HEAD_OBJECT_ACCESS_DENIED: FAILED_NO_STATE_CHANGE: Failed to download artifact name: 's3://<artifact-bucket>/<artifact-key>' for component aws.greengrass.Nucleus-2.8.1, reason: S3 HeadObject returns 403 Access Denied. Ensure the IAM role associated with the core device has a policy granting s3:GetObject. null (Service: S3, Status Code: 403, Request ID: <request-id>, Extended Request ID: <extended-request-id>)"
+    "reason": "S3_HEAD_OBJECT_ACCESS_DENIED: FAILED_NO_STATE_CHANGE: Failed to download artifact name: 's3://pentest27/nucleus/281/aws.greengrass.nucleus.zip' for component aws.greengrass.Nucleus-2.8.1, reason: S3 HeadObject returns 403 Access Denied. Ensure the IAM role associated with the core device has a policy granting s3:GetObject. null (Service: S3, Status Code: 403, Request ID: HR94ZNT2161DAR58, Extended Request ID: wTX4DDI+qigQt3uzwl9rlnQiYlBgwvPm/KJFWeFAn9t1mnGXTms/luLCYANgq08RIH+x2H+hEKc=)"
   }
 }
 ```
 
-同梱版と公開日本語版にある `detail.statusDetails.errorTypes` 行末のカンマのみ除去し、公開例と一致する `detail.reason` 内の成果物 URI と S3 のリクエスト識別子をプレースホルダーにしました。`id` の先頭空白と、外側の `region` と `resources` 内の ARN でリージョンが異なる例示は両版のままです。`|` 区切りは、原典が 1 つのフィールドに示した候補です。
+同梱版と公開日英版にある `detail.statusDetails.errorTypes` 行末のカンマを除去しました。`detail.reason` の S3 成果物 URI、Request ID、Extended Request ID は公開日英版と照合し、同梱版の値を収録しています。HTTP 403 と URI はエラー例の説明用です。実際の調査には運用対象のログを使います。`id` の先頭空白と、外側の `region` と `resources` 内の ARN でリージョンが異なる例示は両版のままです。`|` 区切りは、原典が 1 つのフィールドに示した候補です。
 
-イベントと[イベントパターン][eb-patterns]を使ってデプロイの状態を更新するルールを設定できます。デプロイが該当状態で完了したときにイベントが始まります。コアデバイスで配布に失敗した場合は、理由を説明する詳細なレスポンスを受け取れます。印刷 p. 1618 の状態は次のとおりです。
+Greengrass はデプロイが該当状態に達したときにイベントを発行し、EventBridge は受け取ったイベントを[イベントパターン][eb-patterns]と照合します。コアデバイスで配布に失敗した場合は、理由を説明する詳細なレスポンスを受け取れます。印刷 p. 1618 の状態は次のとおりです。
 
 - `FAILED` は配布失敗です。
 - `SUCCEEDED` はモノグループを対象にした配布の成功です。
@@ -84,7 +84,7 @@ AWS IoT Job API の列挙値は `CANCELED` です。上記の配布ジョブ用�
 
 ### コンポーネントのステータス変更イベント
 
-印刷 [pp. 1618–1620][p1618]。AWS IoT Greengrass 2.12.2 以前では、コンポーネントが `ERRORED` または `BROKEN` に入るとイベントを発行します。Greengrass nucleus 2.12.3 以降では、`ERRORED`、`BROKEN`、`RUNNING`、`FINISHED` に入ると発行します。原典はデプロイ完了時の発行も記載しています。すべての状態遷移、または指定した状態への遷移を条件にしたルールを作成できます。インストール済みコンポーネントが条件に一致した場合、EventBridge はルールのターゲットアクションを呼び出し、通知送信、イベント情報の取得、修正処理、別イベントの開始ができます。
+印刷 [pp. 1618–1620][p1618]。AWS IoT Greengrass 2.12.2 以前では、コンポーネントが `ERRORED` または `BROKEN` に入るとイベントを発行します。Greengrass nucleus 2.12.3 以降では、`ERRORED`、`BROKEN`、`RUNNING`、`FINISHED` に入ると発行します。原典はデプロイ完了時の発行も記載しています。EventBridge ルールは、Greengrass が発行したこの種類のイベントをすべて照合するか、該当バージョンで発行対象となる状態の一部に条件を絞れます。受信イベントがルールに一致すると、EventBridge はターゲットアクションを呼び出し、通知送信、イベント情報の取得、修正処理、別イベントの開始ができます。
 
 **原典のイベント例（nucleus 2.12.2 以前、`ERRORED` または `BROKEN`、印刷 [pp. 1618–1619][p1618]）**
 
@@ -166,7 +166,9 @@ AWS IoT Job API の列挙値は `CANCELED` です。上記の配布ジョブ用�
 }
 ```
 
-インストール済みコンポーネントの状態を更新するルールと[イベント][eb-patterns]を設定できます。コンポーネントの状態が端末上で変更されたときにイベントが始まり、エラー・故障の理由と失敗理由を表すコードを受け取れます。例の `STARTUP_ERROR` は起動スクリプトが終了コード 1 で終了した場合です。正常側の例では `lifecycleStateDetails` は `null` です。[詳細なコンポーネントのステータスコード][component-errors]
+端末上でコンポーネントが発行対象の状態に入ると、通知でエラー・故障の詳細とその理由を示すコードを受け取れます。例の `STARTUP_ERROR` は起動スクリプトが終了コード 1 で終了した場合です。正常側の例では `lifecycleStateDetails` は `null` です。[詳細なコンポーネントのステータスコード][component-errors]
+
+> **原典の表記（pp. 1616–1620）** 同梱日本語版の「状態を更新するルール」は、公開英語版では利用者に状態を知らせるルールという説明です。「すべての状態遷移」は、各イベント種別で Greengrass が発行する遷移を指します。Greengrass が端末の状態変化に基づいてイベントを発行し、EventBridge は受信イベントがルールに一致したときに、設定されたターゲットの処理を開始します。[公開日本語版][notifications]、[公開英語版][notifications-en]
 
 ### EventBridge ルールを作成するための前提条件
 
@@ -371,6 +373,7 @@ A9E 固有の未確認事項は、採用する ABOS・Greengrass ランタイム
 [mit]: https://spdx.org/licenses/MIT-0.html
 [deploy]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/check-deployment-status.html
 [notifications]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/deployment-health-notifications.html
+[notifications-en]: https://docs.aws.amazon.com/greengrass/v2/developerguide/deployment-health-notifications.html
 [device-health]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/device-status.html
 [deploy-errors]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/troubleshooting-deployment.html
 [component-errors]: https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/troubleshooting-component.html
