@@ -309,6 +309,8 @@ AWS IoT Greengrass コンソールでコアデバイス検出の設定ページ�
 
 印刷 [pp. 1932 後半–1939（PDF 1956–1963）](../../../../greengrass-v2-developer-guide.pdf#page=1956)
 
+> **運用補足** 原典の `greengrass:*` や `Resource: "*"` などによる広い許可は、原典の例を再現するために掲載しています。運用時は用途ごとに必要な操作と対象リソースだけを許可します。[架空例のトピックと権限](#架空例のトピックと権限)
+
 コアデバイスは X.509 デバイス証明書を使用して、AWS への接続を許可します。デバイス証明書にAWS IoT ポリシーをアタッチして、コアデバイスのアクセス許可を定義します。詳細については、「AWS IoT データプレーンオペレーションの ポリシー」および「クライアントデバイスをサポートする最小 AWS IoT ポリシー」を参照してください。
 
 クライアントデバイスをコアデバイスに接続するには、コアデバイスの AWS IoT ポリシーで次のアクセス許可を許可する必要があります。
@@ -490,7 +492,7 @@ AWS IoT Greengrass コンソールでコアデバイス検出の設定ページ�
        "defaultVersionId": "1",
        "creationDate": "2021-02-05T16:03:14.098000-08:00",
        "lastModifiedDate": "2021-02-05T16:03:14.098000-08:00",
-       "generationId": "<POLICY_GENERATION_ID>"
+       "generationId": "f19144b798534f52c619d44f771a354f1b957dfa2b850625d9f1d0fde530e75f"
    }
    ```
 
@@ -501,6 +503,8 @@ AWS IoT Greengrass コンソールでコアデバイス検出の設定ページ�
    ```bash
    aws iot get-policy --policy-name GreengrassV2IoTThingPolicy --query 'policyDocument' | jq fromjson >> iot-policy.json
    ```
+
+   > **運用補足** 実際のポリシーを外部サービスに送信せず、原典が併記する `jq fromjson` でローカル変換します。
 
 7. 必要なアクセス許可についてポリシーを確認し、不足していれば必要なアクセス許可を追加します。
 
@@ -952,7 +956,8 @@ MQTT Bridge コンポーネントがクライアントデバイスにメッセ�
 | 原典の印刷ページ | フィールドまたは例 | 編集と扱い |
 | --- | --- | --- |
 | 1930–1932 | `--assume-role-policy-document`、サービスロール CLI | 紙面で分割された引数名と ARN を結合。CMD の引用符エスケープを Windows の CLI 引数表記に整形し、`Version` の日付に混入した空白を除去。Linux/Unix、CMD、PowerShell の 3 例を保持。 |
-| 1934–1939 | `policyArn`、`policyDocument`、`generationId`、証明書 ARN | 改ページ・折り返しを結合し、応答内の `policyDocument` を JSON 文字列として再エスケープ。入れ子の `Version` の日付に混入した空白を除去。p. 1938 の応答固有の世代識別子 `generationId` は `<POLICY_GENERATION_ID>` に置換。 |
+| 1934–1939 | `policyArn`、`policyDocument`、証明書 ARN | 改ページ・折り返しを結合し、応答内の `policyDocument` を JSON 文字列として再エスケープ。入れ子の `Version` の日付に混入した空白を除去。 |
+| 1938 | GetPolicy 応答の `generationId` | ポリシー世代を表す応答メタデータです。公開サンプルの文字列が同梱 PDF と一致したため原典どおりに掲載。[印刷 p. 1938（PDF 1962）](../../../../greengrass-v2-developer-guide.pdf#page=1962) ｜ [GetPolicy API](https://docs.aws.amazon.com/iot/latest/apireference/API_GetPolicy.html) ｜ [AWS 公開例](https://docs.aws.amazon.com/greengrass/v2/developerguide/connect-client-devices.html) |
 | 1935–1939 | `123456789012`、`certificateId`、`role-arn`、モノ名・ポリシー名 | 公開例の固定サンプル ID、既存のプレースホルダー、例示名を保持。証明書 ARN と ID はリソース識別子です。認証に使用する秘密鍵、パスワード、アクセストークン、認証値のリテラルは収録範囲の例にありません。 |
 | 1977–1978 | Cloud 中継例の `configurationUpdate.merge` | `topic` の終端の引用符をエスケープし、改行されたフィルターを結合。省略マーカー `...` は、ほかのコンポーネント設定が入り得る位置を示すための原典の表示なのでコード外に移動。 |
 | 1980 | ローカル中継例の `configurationUpdate.merge` | 内側のオブジェクトの先頭に欠けていた `{` を補い、折り返されたトピック名を結合。省略マーカー `...` をコード外に移動。 |
