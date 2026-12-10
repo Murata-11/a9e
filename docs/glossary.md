@@ -138,6 +138,11 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | 用語 | 定義 | 関連ページ | 原典 |
 | --- | --- | --- | --- |
 | AWS IoT モノ（Thing）／モノのグループ（Thing Group） | モノは実機や論理エンティティを表すレジストリ項目。モノのグループは複数のコアデバイスをまとめて管理・配布するときに使える。 | [AWS IoT モノ](aws/greengrass-v2/fundamentals/architecture.md#aws-iot-モノ) | 主要なコンセプト、p. 3 |
+| デプロイターゲット（`targetArn`） | 配布対象の AWS IoT モノまたはモノグループを特定する ARN。サブデプロイの対象にはモノグループを指定する。 | [配布先の比較](aws/greengrass-v2/deployment/targets.md#配布先の比較) | コアデバイスのデプロイ、p. 1538、デプロイの作成、p. 1550、サブデプロイを作成する、pp. 1571–1572 |
+| 継続デプロイ／リビジョン | 有効な配布は新たに対象グループへ加わった端末にも送られる。同じターゲットの新しいリビジョンはそのターゲットの以前の配布を置き換える。 | [継続デプロイと複数ターゲットの設定](aws/greengrass-v2/deployment/targets.md#継続デプロイと複数ターゲットの設定) | コアデバイスのデプロイ、p. 1538、デプロイ、p. 1547 |
+| サブデプロイ／親ターゲット（`parentTargetArn`） | 親デプロイの端末の一部を子モノグループで選ぶ配布。親ターゲットは親モノグループの ARN。Nucleus 2.9.0 以降で使用できる。 | [サブデプロイを作成する](aws/greengrass-v2/deployment/targets.md#サブデプロイを作成する) | サブデプロイを作成する、pp. 1569–1572 |
+| ターゲットバージョン要件の競合 | 一台に適用される複数ターゲットが同じコンポーネントに両立しない版を要求し、デプロイを解決できない状態。 | [シナリオ 1](aws/greengrass-v2/deployment/targets.md#シナリオ-1ターゲットバージョン要件の競合) | コンポーネント依存の解決、pp. 1540–1542 |
+| `greengrass:ListThingGroupsForCoreDevice` | コアデバイスが所属するモノグループの取得を許可する AWS IoT ポリシーアクション。グループ離脱後のデプロイ処理は、権限と Nucleus の版に依存する。 | [モノのグループからデバイスを削除する](aws/greengrass-v2/deployment/targets.md#モノのグループからデバイスを削除する) | モノのグループからデバイスを削除する、pp. 1546–1547、コアデバイスのアクション、p. 2150 |
 | AWS IoT Core | AWS IoT のモノを管理するレジストリと、クラウド側の MQTT メッセージングを提供するサービス。 | [責務と通信経路](aws/greengrass-v2/fundamentals/architecture.md#責務と通信経路) | 主要なコンセプト、pp. 3–4、機能、p. 6 |
 | Greengrass クラウドサービス | API とコンソールで、コアデバイスに配布するコンポーネントと構成を管理するサービス。 | [責務と通信経路](aws/greengrass-v2/fundamentals/architecture.md#責務と通信経路) | 仕組み、pp. 2–3、機能、pp. 5–6 |
 | Greengrass コアデバイス | Greengrass Core ソフトウェアを動かし、コンポーネントを実行する AWS IoT のモノ。 | [Greengrass コアデバイス](aws/greengrass-v2/fundamentals/architecture.md#greengrass-コアデバイス) | 主要なコンセプト、p. 3 |

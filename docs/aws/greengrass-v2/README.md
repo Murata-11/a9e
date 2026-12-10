@@ -32,4 +32,8 @@
 
 - [コンポーネントの作成、ローカルデプロイ、AWS への公開](components/develop-and-publish.md) — GDK CLI と手動方式の入力・出力、Hello World のログと公開版の確認箇所。
 
+## 遠隔デプロイ
+
+- [配布先とモノグループの重複](deployment/targets.md) — モノ・モノグループ・サブデプロイの指定、所属変更、要求版と設定が重なるときの判断。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
