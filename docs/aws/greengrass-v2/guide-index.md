@@ -13,6 +13,7 @@
 | AWS IoT Greengrass コアデバイスのセットアップ | サポートされているプラットフォーム | 279 | [303](../../../greengrass-v2-developer-guide.pdf#page=303) | [サポートされているプラットフォーム](fundamentals/a9e-requirements.md#サポートされているプラットフォーム) |
 | AWS IoT Greengrass コアデバイスのセットアップ | デバイスの要件 | 279–280 | [303](../../../greengrass-v2-developer-guide.pdf#page=303)–[304](../../../greengrass-v2-developer-guide.pdf#page=304) | [デバイスの要件](fundamentals/a9e-requirements.md#デバイスの要件) |
 | AWS IoT Greengrass コアデバイスのセットアップ › AWS IoT Greengrass Core ソフトウェアを設定する | コンポーネントのシステムリソース制限を設定する（目次表記「システムリソースの制限を設定する」） | 464–466 | [488](../../../greengrass-v2-developer-guide.pdf#page=488)–[490](../../../greengrass-v2-developer-guide.pdf#page=490) | [コンポーネントのシステムリソース制限](fundamentals/a9e-requirements.md#コンポーネントのシステムリソース制限を設定する) |
+| AWS IoT Greengrass コアデバイスのセットアップ › AWS IoT Greengrass Core ソフトウェアを設定する | ポート 443 での接続またはネットワークプロキシを通じた接続（p. 474 は `networkProxy` 項目定義の続き） | 466–473、474 冒頭 | [490–497](../../../greengrass-v2-developer-guide.pdf#page=490)、[498 冒頭](../../../greengrass-v2-developer-guide.pdf#page=498) | [接続方式の比較](security/connectivity.md#接続方式の比較) ｜ [ポートとプロキシの設定](security/connectivity.md#ポートとプロキシの設定) |
 | コンポーネント › AWSが提供したコンポーネント | トークン交換サービス | 1327–1331 | [1351–1355](../../../greengrass-v2-developer-guide.pdf#page=1351) | [トークン交換サービス](security/iam-token-exchange.md#トークン交換サービス) |
 | セキュリティ › デバイス認証と認可 | デバイス認証と認可 | 2145–2146 | [2169–2170](../../../greengrass-v2-developer-guide.pdf#page=2169) | [デバイス認証と認可](security/device-identity.md#デバイス認証と認可) |
 | セキュリティ › デバイス認証と認可 | X.509 証明書、認証機関 (CA) 証明書、ローカル MQTT ブローカー上での証明書ローテーション（コア側） | 2146–2147 | [2170–2171](../../../greengrass-v2-developer-guide.pdf#page=2170) | [X.509 証明書](security/device-identity.md#x509-証明書) |
@@ -23,6 +24,7 @@
 | セキュリティ › ID とアクセス管理 | コアデバイスが AWS サービスとやり取りできるように認可する | 2176–2180 | [2200–2204](../../../greengrass-v2-developer-guide.pdf#page=2200) | [コアデバイスの認可](security/iam-token-exchange.md#コアデバイスの認可) |
 | セキュリティ › ID とアクセス管理 | コアデバイスに対するサービスロールのアクセス許可 | 2177–2179 | [2201–2203](../../../greengrass-v2-developer-guide.pdf#page=2201) | [バージョン別の既定ポリシー](security/iam-token-exchange.md#バージョン別の既定ポリシー) |
 | セキュリティ › ID とアクセス管理 | コンポーネントのアーティファクトの S3 バケットへのアクセスを許可する | 2179–2180、2181 冒頭（手順 3） | [2203–2204](../../../greengrass-v2-developer-guide.pdf#page=2203)、[2205 冒頭](../../../greengrass-v2-developer-guide.pdf#page=2205) | [S3 アーティファクトを取得するための権限](security/iam-token-exchange.md#s3-アーティファクトを取得するための権限) |
+| セキュリティ | プロキシまたはファイアウォールを介したデバイストラフィックを許可する | 2203–2210 | [2227–2234](../../../greengrass-v2-developer-guide.pdf#page=2227) | [通信先と外向きポート](security/connectivity.md#通信先と外向きポート) |
 
 機能節の末尾は [本文 p. 7（PDF 31 ページ）](../../../greengrass-v2-developer-guide.pdf#page=31) に続きます。
 
