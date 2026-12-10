@@ -94,6 +94,15 @@
 | Greengrass nucleus、他のコンポーネント、および AWS IoT Core と通信する | AWS IoT Core MQTT メッセージを発行/サブスクライブする › SubscribeToIoTCore の定義 | 1778–1780 中段 | [1802–1804](../../../greengrass-v2-developer-guide.pdf#page=1802) | [SubscribeToIoTCore](integration/ipc-and-mqtt.md#subscribetoiotcore) |
 | Greengrass nucleus、他のコンポーネント、および AWS IoT Core と通信する | AWS IoT Core MQTT メッセージを発行/サブスクライブする › SubscribeToIoTCoreConnectionStatus の定義とイベント例 | 1795 中段–1796 中段 | [1819–1820](../../../greengrass-v2-developer-guide.pdf#page=1819) | [SubscribeToIoTCoreConnectionStatus](integration/ipc-and-mqtt.md#subscribetoiotcoreconnectionstatus) |
 | Greengrass nucleus、他のコンポーネント、および AWS IoT Core と通信する | コンポーネントライフサイクルの操作 › SubscribeToComponentUpdates／DeferComponentUpdate（更新後イベントの版条件、延期と準備完了） | 1821–1824 | [1845–1848](../../../greengrass-v2-developer-guide.pdf#page=1845) | [更新通知・待機・延期](operations/updates.md#更新通知待機延期) |
+| デバイスシャドウとやり取り | 導入とトピック一覧 | 2006 | [2030](../../../greengrass-v2-developer-guide.pdf#page=2030) | [シャドウと操作経路](integration/device-shadows.md#デバイスシャドウとやり取り) |
+| デバイスシャドウとやり取り | コンポーネントのシャドウとやり取りする（導入・既定動作とトピック一覧） | 2007 | [2031](../../../greengrass-v2-developer-guide.pdf#page=2031) | [ローカル操作の前提](integration/device-shadows.md#コンポーネントのシャドウとやり取りする) |
+| デバイスシャドウとやり取り | シャドウの状態の取得と変更（手順の続きと注記を含む） | 2007 末尾–2008 前半 | [2031–2032](../../../greengrass-v2-developer-guide.pdf#page=2031) | [取得と変更](integration/device-shadows.md#シャドウの状態の取得と変更) |
+| デバイスシャドウとやり取り | シャドウの状態の変化に対応する（p. 2009 冒頭の手順 3 と注記まで） | 2008 後半–2009 冒頭 | [2032–2033](../../../greengrass-v2-developer-guide.pdf#page=2032) | [状態変化の購読](integration/device-shadows.md#シャドウの状態の変化に対応する) |
+| デバイスシャドウとやり取り | ローカルデバイスシャドウを と同期する AWS IoT Core（導入・トピック一覧） | 2009 | [2033](../../../greengrass-v2-developer-guide.pdf#page=2033) | [同期方式](integration/device-shadows.md#ローカルデバイスシャドウを-aws-iot-core-と同期する) |
+| デバイスシャドウとやり取り | 前提条件 | 2010 前半 | [2034](../../../greengrass-v2-developer-guide.pdf#page=2034) | [AWS IoT ポリシー](integration/device-shadows.md#前提条件) |
+| デバイスシャドウとやり取り | シャドウマネージャーコンポーネントを設定する（p. 2012 冒頭の JSON 末尾まで） | 2010 後半–2012 冒頭 | [2034–2036](../../../greengrass-v2-developer-guide.pdf#page=2034) | [同期設定例](integration/device-shadows.md#シャドウマネージャーコンポーネントを設定する) |
+| デバイスシャドウとやり取り | ローカルシャドウを同期する | 2012 | [2036](../../../greengrass-v2-developer-guide.pdf#page=2036) | [同期方向](integration/device-shadows.md#ローカルシャドウを同期する) |
+| デバイスシャドウとやり取り | シャドウマージの競合動作（p. 2013 の最後の規則まで） | 2012 後半–2013 | [2036–2037](../../../greengrass-v2-developer-guide.pdf#page=2036) | [競合時の優先規則](integration/device-shadows.md#シャドウマージの競合動作) |
 | セキュリティ › データ保護 › データ暗号化 | Greengrass Core Device のキー管理 | 2133（ハードウェアセキュリティ統合の直前まで） | [2157](../../../greengrass-v2-developer-guide.pdf#page=2157) | [保管方式と発行元の選択](security/certificate-management.md#保管方式と発行元の選択) |
 | セキュリティ › データ保護 | ハードウェアセキュリティ統合 | 2133–2145 冒頭（関連情報の末尾まで） | [2157–2169](../../../greengrass-v2-developer-guide.pdf#page=2157) | [ハードウェアセキュリティ統合](security/certificate-management.md#ハードウェアセキュリティ統合) |
 | セキュリティ › デバイス認証と認可 | デバイス認証と認可 | 2145–2146 | [2169–2170](../../../greengrass-v2-developer-guide.pdf#page=2169) | [デバイス認証と認可](security/device-identity.md#デバイス認証と認可) |
