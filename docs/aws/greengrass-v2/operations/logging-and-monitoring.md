@@ -40,13 +40,15 @@ Core ソフトウェアは既定でローカルファイルシステムにだけ
 
 ```text
 /greengrass/v2
-### logs
-    ### greengrass.log
-    ### greengrass_2021_09_14_15_0.log
-    ### ComponentName.log
-    ### ComponentName_2021_09_14_15_0.log
-    ### main.log
+└── logs
+    ├── greengrass.log
+    ├── greengrass_2021_09_14_15_0.log
+    ├── ComponentName.log
+    ├── ComponentName_2021_09_14_15_0.log
+    └── main.log
 ```
+
+> **原典の表記（p. 1583）** 同梱 PDF は紙面表示・テキスト抽出ともに枝を `###` と表記しています。ここでは[公開日本語版][monitor-ja]・[公開英語版][monitor-en]のツリー罫線を使い、同梱版の階層とファイル名を保っています。
 
 - `greengrass.log` は Core ソフトウェアのログです。コンポーネントやデプロイの情報をリアルタイムで確認できます。Core ソフトウェアの中核である Nucleus と、Log Manager や Secret Manager などのプラグインコンポーネントのログがここに含まれます。
 - `ComponentName.log` はコアデバイス上で実行する個々のコンポーネントのログです。ジェネリックコンポーネントと Lambda コンポーネントの標準出力（stdout）と標準エラー（stderr）をリアルタイムで確認できます。
@@ -268,7 +270,7 @@ Core ソフトウェア（Nucleus とプラグイン）のログを送るには�
 
 **関連する公開リファレンスの補足。** Log Manager は Nucleus と同一 JVM で動く Linux／Windows 対応のプラグインで、Log Manager 自身のログも Nucleus と同じファイルに出ます。CloudWatch Logs への接続先は `logs.region.amazonaws.com` の TCP 443 です。[Log Manager のタイプ・要件][log-manager]、[通信先とポート](../security/connectivity.md#基本操作のためのエンドポイント)
 
-[p. 1590][p1590] のマップ形式は Log Manager 2.2.x 以降のリファレンスに対応します。2.0.x／2.1.x の例では配列の `componentLogsConfiguration` を使います。公開リファレンスでは `uploadToCloudWatch` と `deleteLogFileAfterCloudUpload` は既定で `false` です。`minimumLogLevel` の既定は `INFO` で、Nucleus のログを JSON 形式で出力する場合に適用されます。Log Manager の `diskSpaceLimit` は `diskSpaceLimitUnit`（`KB`、`MB`、`GB`、既定は `KB`）で単位を指定します。Nucleus と Log Manager の両方で同じログの容量上限を設定した場合は小さい値を使います。独自ログファイルの Log Manager 側の容量上限はアップロード後に適用されるため、オフラインや送信失敗が続く間は容量を超える場合があります。送信側のチェック間隔と CloudWatch に表示されるまでの時間は、疎通・時刻・対象ファイルの条件も合わせて判断します。[Log Manager の設定][log-manager-config]
+[p. 1590][p1590] のマップ形式は Log Manager 2.2.x 以降のリファレンスに対応します。2.0.x／2.1.x の例では配列の `componentLogsConfiguration` を使います。公開リファレンスでは `uploadToCloudWatch` と `deleteLogFileAfterCloudUpload` は既定で `false` です。`minimumLogLevel` の既定は `INFO` です。Core のシステムログでは Nucleus の `logging.format` を `JSON` にした場合に有効です。アプリケーションが独自に書くログファイルでは、そのログ自体が Log Manager のリファレンスで指定された JSON 形式に従う場合に有効です。Log Manager の `diskSpaceLimit` は `diskSpaceLimitUnit`（`KB`、`MB`、`GB`、既定は `KB`）で単位を指定します。Nucleus と Log Manager の両方で同じログの容量上限を設定した場合は小さい値を使います。独自ログファイルの Log Manager 側の容量上限はアップロード後に適用されるため、オフラインや送信失敗が続く間は容量を超える場合があります。送信側のチェック間隔と CloudWatch に表示されるまでの時間は、疎通・時刻・対象ファイルの条件も合わせて判断します。[Log Manager の設定][log-manager-config]
 
 ### 起動に失敗した A9E の初動（架空例）
 
