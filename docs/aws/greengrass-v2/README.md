@@ -28,4 +28,6 @@
 
 - [成果物の S3 配置と取得権限](components/artifacts.md) — 公開・取得の主体、レシピの URI、ダイジェスト、展開とファイル権限、A9E の確認箇所。
 
+- [コンポーネントの作成、ローカルデプロイ、AWS への公開](components/develop-and-publish.md) — GDK CLI と手動方式の入力・出力、Hello World のログと公開版の確認箇所。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)

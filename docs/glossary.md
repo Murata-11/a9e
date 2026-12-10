@@ -203,6 +203,11 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | AWS IoT 認証情報プロバイダー | デバイスの X.509 証明書を使って認証し、指定されたロールエイリアスに対応する IAM ロールの一時認証情報を発行する AWS IoT Core の機能。 | [証明書から AWS API 呼び出しまで](aws/greengrass-v2/security/iam-token-exchange.md#証明書から-aws-api-呼び出しまで) | トークン交換サービス、p. 1327、コアデバイスの認可、pp. 2176–2177 |
 | トークン交換サービス（TES） | コア上でローカルサーバーとして動く `aws.greengrass.TokenExchangeService`。AWS IoT 認証情報プロバイダーから得た認証情報をコンポーネントの SDK に渡す。 | [トークン交換サービス](aws/greengrass-v2/security/iam-token-exchange.md#トークン交換サービス) | トークン交換サービス、pp. 1327–1328 |
 | 一時 AWS 認証情報 | IAM ロールの一時セッションを表す有効期限付きのアクセスキー ID、シークレットアクセスキー、セッショントークン。AWS API リクエストの署名に使用する。 | [証明書から AWS API 呼び出しまで](aws/greengrass-v2/security/iam-token-exchange.md#証明書から-aws-api-呼び出しまで) | コアデバイスの認可、pp. 2176–2177 |
+| GDK CLI（Greengrass Development Kit CLI） | テンプレートなどからコンポーネントを初期化し、レシピと成果物のビルド・公開を行う開発ツール。 | [GDK CLI で作成](aws/greengrass-v2/components/develop-and-publish.md#コンポーネントを作成するgdk-cli) | 作成、pp. 1453–1462 |
+| NEXT_PATCH | 公開時に AWS 上の最新公開版の次のパッチ版を選ぶ GDK CLI の設定。初回は 1.0.0。ローカルデプロイには固定版を指定する。 | [GDK CLI のバージョン設定](aws/greengrass-v2/components/develop-and-publish.md#コンポーネントを作成するgdk-cli) | 作成、pp. 1456–1457 |
+| Greengrass CLI／ローカルデプロイ | コア上でレシピ、成果物、コンポーネントの名前と版を指定してインストールし、デプロイ ID で進捗を確認する経路。 | [ローカルテスト](aws/greengrass-v2/components/develop-and-publish.md#ローカルデプロイで-aws-iot-greengrass-コンポーネントをテストする) | ローカルテスト、pp. 1466–1468 |
+| プライベートコンポーネント | レシピから作成して自分の AWS アカウントに公開するコンポーネント。 | [AWS への公開](aws/greengrass-v2/components/develop-and-publish.md#コアデバイスにデプロイするコンポーネントをパブリッシュ) | 作成 p. 1453、公開 p. 1474 |
+| コンポーネントバージョン ARN／DEPLOYABLE | AWS 上の版を特定する ARN と、その版をデバイスへデプロイできる状態。 | [AWS 側の状態確認](aws/greengrass-v2/components/develop-and-publish.md#コンポーネントをパブリッシュシェルコマンド) | 公開、pp. 1474–1475 |
 | アーティファクト（`Artifacts`） | マニフェストに記載するコンポーネントの配布ファイル。Core はデプロイ時に必要な成果物を取得する。 | [レシピのアーティファクト定義](aws/greengrass-v2/components/artifacts.md#レシピのアーティファクト定義) | レシピリファレンス、pp. 1523–1526 |
 | S3 URI／オブジェクトキー | URI は `s3://バケット名/オブジェクトキー`。キーはバケット内で個々の成果物を識別する。 | [S3 配置から公開まで](aws/greengrass-v2/components/artifacts.md#コンポーネントをパブリッシュシェルコマンド) | デプロイするコンポーネントをパブリッシュ、pp. 1471–1474 |
 | `s3:GetObject` | S3 オブジェクト取得の IAM 許可。デプロイではコアデバイスのトークン交換ロールに対象オブジェクトの許可を設定する。 | [コアデバイスの取得権限](aws/greengrass-v2/components/artifacts.md#コアデバイスの取得権限) | コンポーネントのアーティファクトの S3 バケットへのアクセスを許可する、pp. 2179–2181 |

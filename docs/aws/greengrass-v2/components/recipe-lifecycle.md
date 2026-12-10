@@ -14,6 +14,8 @@ AWS『AWS IoT Greengrass デベロッパーガイド、バージョン 2』（Co
 
 AWS 公開文書に基づく日本語の改編部分は CC BY-SA 4.0 で提供します。AWS のレシピとコマンド例には MIT-0 が適用されます。AWS Site Terms に従い、AWS による別のライセンス指定がある素材にはその条件が適用されます。本文は独自の日本語で組み直し、項目を Markdown の表と見出しへ移しました。例のページ境界、外側の字下げ、折り返しは表示上の調整です。技術上の読み分けは [原典との差分と補足](#原典との差分と補足) に記録しています。[AWS Site Terms](https://aws.amazon.com/terms/) ｜ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ｜ [MIT-0](https://spdx.org/licenses/MIT-0.html) ｜ [AWS 公開版のコンポーネント開発][develop] ｜ [AWS 公開版のレシピリファレンス][recipe]
 
+[レシピと成果物を準備する基本手順](develop-and-publish.md#aws-iot-greengrass-コンポーネントを作成する) も参照してください。
+
 ## コンポーネントライフサイクル
 
 原典「コンポーネントライフサイクル」、本文 p. 1451。Core ソフトウェアはライフサイクルの各段階に定義されたスクリプトや動作指定を使って、コンポーネントをインストールし実行します。たとえばインストール時には `install` を実行します。
