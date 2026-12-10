@@ -153,7 +153,12 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | HSM（Hardware Security Module） | 対応するデバイスの秘密鍵と証明書を安全に保管・利用するハードウェア。 | [ハードウェアセキュリティ統合](aws/greengrass-v2/security/certificate-management.md#ハードウェアセキュリティ統合) | 機能の互換性、p. 8、ハードウェアセキュリティ統合、pp. 2133–2134 |
 | PKCS#11／PKCS#11 URI | PKCS#11 は暗号トークンを利用するためのインターフェイス。URI は鍵・証明書などのオブジェクトを指定する識別子。 | [要件](aws/greengrass-v2/security/certificate-management.md#要件) | ハードウェアセキュリティ統合、pp. 2133–2136、2143–2144 |
 | CSR（証明書署名要求） | 対応する秘密鍵を使って作成し、CA に証明書の発行を依頼するためのデータ。 | [ハードウェアセキュリティのベストプラクティス](aws/greengrass-v2/security/certificate-management.md#ハードウェアセキュリティのベストプラクティス) | ハードウェアセキュリティ統合、pp. 2136–2137 |
-| プロビジョニング | Greengrass のインストールに必要なデバイス登録や認証情報を準備すること。原典の表は自動、手動、AWS IoT フリート、カスタムの各方式を比較する。 | [インストール](aws/greengrass-v2/fundamentals/runtime-selection.md#インストール) | 機能の互換性、pp. 9–10 |
+| プロビジョニング | コアデバイスの稼働に必要なデバイス登録、認証情報、IoT・IAM リソースを準備すること。自動、手動、フリート、カスタムの 4 方式がある。 | [4 方式の比較](aws/greengrass-v2/core-device/provisioning-options.md#4-方式の比較) ｜ [インストールの互換性表](aws/greengrass-v2/fundamentals/runtime-selection.md#インストール) | Core ソフトウェアをインストール、pp. 282–284、機能の互換性、pp. 9–10 |
+| 自動リソースプロビジョニング | AWS 認証情報を渡したインストーラーがコアに必要な AWS リソースを準備する方式。 | [自動プロビジョニング](aws/greengrass-v2/core-device/provisioning-options.md#自動プロビジョニング) | 自動リソースプロビジョニング、p. 285 |
+| 手動リソースプロビジョニング | 利用者が AWS IoT・IAM リソースを先に準備してから、デバイスを設定する方式。 | [手動プロビジョニング](aws/greengrass-v2/core-device/provisioning-options.md#手動プロビジョニング) | 手動リソースプロビジョニング、pp. 301–302 |
+| AWS IoT フリートプロビジョニング／プロビジョニングテンプレート | AWS IoT がデバイスの登録要求に応じてリソースを準備する方式。テンプレートで各デバイスのモノ、ポリシー、証明書を定義する。 | [フリートプロビジョニング](aws/greengrass-v2/core-device/provisioning-options.md#フリートプロビジョニング) | フリートプロビジョニング、pp. 340–342 |
+| プロビジョニングクレーム証明書 | 初回登録時の認証に使う証明書。対応する秘密鍵とともに利用し、通常運用で使う個体別の証明書と秘密鍵を取得する。 | [フリートプロビジョニング](aws/greengrass-v2/core-device/provisioning-options.md#フリートプロビジョニング) | フリートプロビジョニング、p. 340 |
+| カスタムリソースプロビジョニング／`DeviceIdentityInterface` | 独自処理で登録する方式。Nucleus では、この Java インターフェイスを実装したプラグインがインストーラーにプロビジョニング設定を返す。 | [カスタムプロビジョニング](aws/greengrass-v2/core-device/provisioning-options.md#カスタムプロビジョニング) | カスタムリソースプロビジョニング、pp. 388–389 |
 | JVM（Java Virtual Machine） | Java プログラムを動かす実行環境。Java や必要な JVM を利用できるかはランタイム選定の判断材料になる。 | [Greengrass nucleus lite](aws/greengrass-v2/fundamentals/runtime-selection.md#greengrass-nucleus-lite) | ランタイムの選択、p. 16 |
 | systemd | Linux のシステムとサービスを管理する仕組み。原典は Nucleus Lite の選定条件として systemd 対応の Linux を挙げる。 | [Greengrass nucleus lite](aws/greengrass-v2/fundamentals/runtime-selection.md#greengrass-nucleus-lite) | ランタイムの選択、p. 16 |
 | AArch64（Armv8） | Arm の 64 ビットアーキテクチャ。Nucleus の Linux 向け対応アーキテクチャの一つ。 | [Nucleus の種類別の対照表](aws/greengrass-v2/fundamentals/a9e-requirements.md#nucleus-の種類別の対照表) | Greengrass nucleus／サポートされているプラットフォーム、p. 646 |

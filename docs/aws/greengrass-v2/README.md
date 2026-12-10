@@ -6,6 +6,10 @@
 - [Nucleus と Nucleus Lite の選定](fundamentals/runtime-selection.md) — 機能・OS・IPC の互換性と A9E でのランタイム選定。
 - [A9E・ABOS での実行要件](fundamentals/a9e-requirements.md) — OS・CPU・ランタイム・容量・コンポーネントのリソース制限を照合し、導入前の確認項目を整理。
 
+## 導入・登録
+
+- [コアデバイスのプロビジョニング方式を選ぶ](core-device/provisioning-options.md) — 自動・手動・フリート・カスタムの権限、入力、登録主体を比較し、単台と量産の導入方法を選ぶ。
+
 ## セキュリティ
 
 - [コアデバイスの X.509 証明書と AWS IoT ポリシー](security/device-identity.md) — モノと証明書の関連付け、証明書の状態、操作ごとの許可、A9E 1 台の確認例。
