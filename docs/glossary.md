@@ -121,3 +121,12 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | Dockerfile | コンテナイメージの作成時に実行するパッケージ導入やリソースのコピーなどを記述するファイル。 | [コンテナと SWU の設定](a9e/software/build-and-install.md#コンテナと-swu-の設定) | §3.16.3.3、pp.269–271、§3.17.3.3、pp.285–287 |
 | `development.swu` / `release.swu` | ABOSDE が生成する開発確認用と製品配布・運用更新用の SWU イメージ。 | [開発から書き込みまで](a9e/software/build-and-install.md#開発から書き込みまで) ｜ [リリースと運用中の更新](a9e/software/build-and-install.md#リリースと運用中の更新) | §3.15–§3.17、pp.244–299、§5.3、pp.346–347 |
 | build-rootfs | ATDE 上で A9E 向け Alpine Linux ルートファイルシステムを構成し、アーカイブにするツール。 | [Alpine Linux のビルド](a9e/software/build-and-install.md#alpine-linux-ルートファイルシステムをビルドする) | §6.29.3、pp.577–581 |
+| 活線挿抜 | 機器の通電中にコネクタなどを着脱すること。A9E で対応するのは LAN、USB、microSD のうち個別に禁止されていないもの。 | [設計と取扱い](a9e/other/safety-and-warranty.md#設計と取扱い) | §1.2.2、p.32 |
+| ESD（Electrostatic Discharge）／雷サージ | ESD は帯電した物体などからの静電気放電。雷サージは雷に伴って配線に侵入しうる過渡的な異常電圧・電流。 | [設置環境と配線](a9e/other/installation.md#設置環境と配線) | §3.4.3、p.118、§5.2.6、p.343 |
+| STA（Station） | 無線 LAN の子機モード。A9E では使用場所・周波数帯に応じて STA と AP の利用条件が異なる。 | [無線と通信回線の制約](a9e/other/safety-and-warranty.md#無線と通信回線の制約) | §1.2.2、p.34 |
+| MAC アドレス | ネットワークインターフェースを識別するアドレス。A9E では稼働中の値と、出荷時に書き込まれた Ethernet の値を確認できる。 | [表示と個体識別](a9e/other/installation.md#表示と個体識別) | §5.2.8、pp.343–345 |
+| `EXT_CSD_PRE_EOL_INFO` | eMMC の予備領域の使用状況を示す指標。A9E では `mmc extcsd read` の結果で確認する。 | [eMMC の寿命を確認する](a9e/other/installation.md#emmc-の寿命を確認する) | §5.7.2、p.350 |
+| PCN（Product Change Notification）／EOL（End of Life） | PCN は製品の部品などの変更通知。EOL は製品の生産終了を指す。 | [部品変更と生産終了の通知](a9e/other/installation.md#部品変更と生産終了の通知) | §5.8、pp.350–351 |
+| データリテンション／ECC（Error Correcting Code） | 原典でのデータリテンション処理は、読み出しによって NAND フラッシュの電荷を補う処理。ECC は読み出し時のデータ誤りを訂正する符号。 | [長期保管時のデータ保持](a9e/other/installation.md#長期保管時のデータ保持) | §6.30、p.581 |
+| `abos-ctrl reset-default` | ABOS で所定のユーザー設定とユーザーデータを一括削除するコマンド。オプションなしで対象を確認し、`-f` を付けると実際に削除する。 | [一括削除を実行する](a9e/other/disposal.md#一括削除を実行する) | §3.22、pp.317–320 |
+| `blkdiscard` | ブロックデバイスのデータ領域を破棄するコマンド。A9E のインストールディスクが eMMC の初期化に使用する。 | [運用終了時の回収と廃棄](a9e/other/disposal.md#運用終了時の回収と廃棄) | §5.9、p.351 |
