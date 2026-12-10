@@ -214,3 +214,9 @@ Armadillo A9E と AWS の運用に関する用語・略称をまとめます。�
 | `noProxyAddresses` ／ `NO_PROXY` | `noProxyAddresses` はプロキシの対象外にする IP アドレスまたはホスト名を列挙する設定。`NO_PROXY` はコンポーネントに渡す環境変数の一つ。 | [ネットワークプロキシを設定する](aws/greengrass-v2/security/connectivity.md#ネットワークプロキシを設定する) | ポート 443 での接続またはネットワークプロキシを通じた接続、pp. 468、473 |
 | AWS IoT データエンドポイント（`iot:Data-ATS`） | MQTT やシャドウ同期などに使用するアカウントとリージョン固有の AWS IoT 宛先。 | [基本操作のためのエンドポイント](aws/greengrass-v2/security/connectivity.md#基本操作のためのエンドポイント) | 基本操作のためのエンドポイント、pp. 2204–2205 |
 | Greengrass データプレーンエンドポイント | デプロイのインストールやクライアントデバイス関連の処理を担う HTTPS の宛先。 | [基本操作のためのエンドポイント](aws/greengrass-v2/security/connectivity.md#基本操作のためのエンドポイント) | 基本操作のためのエンドポイント、pp. 2204–2205 |
+| `ComponentConfiguration`／`DefaultConfiguration` | レシピでコンポーネントの設定と既定値の構造を定義するオブジェクト。 | [レシピの既定設定](aws/greengrass-v2/components/configuration.md#レシピの既定設定) | レシピリファレンス、p. 1506 |
+| `configurationUpdate` | コアの既存設定またはレシピの既定設定に適用するパッチ。リセットを先に、マージを後に適用する。 | [コンポーネント設定の更新](aws/greengrass-v2/components/configuration.md#コンポーネント設定の更新) | デプロイの作成、pp. 1552、1560 |
+| 設定のリセット（`reset`） | JSON Pointer で指定した値を既定値に戻す処理。既定値がなければ削除する。空文字列 1 件で設定全体をリセットする。 | [更新のリセット](aws/greengrass-v2/components/configuration.md#更新のリセット) | デプロイの作成、pp. 1560–1561 |
+| 設定のマージ（`merge`） | 設定に指定したキーと値を加える処理。配列は全体を置き換える。AWS CLI や AWS SDK には JSON を文字列として渡す。 | [マージの更新](aws/greengrass-v2/components/configuration.md#マージの更新) | デプロイの作成、p. 1561 |
+| JSON Pointer | JSON 文書のルートから値を指す文字列。設定のリセットでは `/network/useHttps` のように階層を `/` で区切る。 | [更新のリセット](aws/greengrass-v2/components/configuration.md#更新のリセット) | デプロイの作成、pp. 1560–1561 |
+| `interpolateComponentConfiguration` | Nucleus v2.6.0 以降でマージ更新内の対応するレシピ変数を展開する設定。 | [マージ更新で recipe 変数を使用する](aws/greengrass-v2/components/configuration.md#マージ更新で-recipe-変数を使用する) | デプロイの作成、pp. 1561–1562 |

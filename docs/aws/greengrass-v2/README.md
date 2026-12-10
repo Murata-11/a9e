@@ -28,4 +28,6 @@
 
 - [成果物の S3 配置と取得権限](components/artifacts.md) — 公開・取得の主体、レシピの URI、ダイジェスト、展開とファイル権限、A9E の確認箇所。
 
+- [コンポーネント設定の既定値・更新・リセット](components/configuration.md) — レシピ既定値と既存設定を起点とするリセット・マージの順序、配列と JSON Pointer の制約、A9E の部分更新例。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
