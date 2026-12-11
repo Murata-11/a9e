@@ -5,7 +5,6 @@ from dataclasses import dataclass
 import json
 from pathlib import Path, PurePosixPath
 import re
-import subprocess
 import sys
 import unicodedata
 
@@ -123,19 +122,15 @@ def match_pattern(value):
 
 
 def find_documents(scope):
-    try:
-        result = subprocess.run(
-            ["rg", "--no-config", "--files", "--glob", "*.md", "--", *SCOPES[scope]],
-            cwd=ROOT,
-            capture_output=True,
-            encoding="utf-8",
-            check=True,
-        )
-    except FileNotFoundError:
-        raise ValueError("rg (ripgrep) is required for search") from None
-    except subprocess.CalledProcessError as error:
-        raise ValueError(f"rg could not list Markdown files (exit {error.returncode})") from None
-    return sorted({*result.stdout.splitlines(), GLOSSARY})
+    documents = {GLOSSARY}
+    for directory in SCOPES[scope]:
+        for path in (ROOT / directory).rglob("*.md"):
+            relative = path.relative_to(ROOT)
+            if path.is_file() and not path.is_symlink() and not any(
+                part.startswith(".") for part in relative.parts
+            ):
+                documents.add(relative.as_posix())
+    return sorted(documents)
 
 
 def snippet_for(line, exact, terms):

@@ -166,8 +166,16 @@ class LookupTests(unittest.TestCase):
         for args in cases:
             with self.subTest(args=args):
                 self.assertIn("error", self.cli(*args, status=2)[0])
-        unavailable, _ = self.cli("search", "ABOS", status=2, env={"PATH": ""})
-        self.assertIn("rg (ripgrep)", unavailable["error"])
+
+    def test_search_without_external_commands(self):
+        args = ("search", "ABOS更新後のGreengrass設定の永続化", "--scope", "all", "--limit", 5)
+        normal, _ = self.cli(*args)
+        without_path, _ = self.cli(*args, env={"PATH": ""})
+        self.assertEqual(without_path, normal)
+        self.assertEqual(
+            {row["path"] for row in without_path["results"][:2]},
+            {PERSISTENCE, SERVICE},
+        )
 
     def test_skill_metadata_and_local_links(self):
         body = (SKILL / "SKILL.md").read_text(encoding="utf-8")
