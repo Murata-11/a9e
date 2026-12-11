@@ -9,7 +9,10 @@ import sys
 import unicodedata
 
 
-ROOT = Path(__file__).resolve().parents[4]
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+ROOT = SKILL_ROOT.parents[2]
+BUNDLED_KNOWLEDGE = SKILL_ROOT / "knowledge"
+KNOWLEDGE_ROOT = BUNDLED_KNOWLEDGE if BUNDLED_KNOWLEDGE.is_dir() else ROOT
 A9E = "docs/a9e"
 GREENGRASS = "docs/aws/greengrass-v2"
 GLOSSARY = "docs/glossary.md"
@@ -45,7 +48,7 @@ class Match:
 
     def as_result(self):
         return {
-            "path": self.path,
+            "path": (KNOWLEDGE_ROOT / self.path).relative_to(ROOT).as_posix(),
             "heading": compact(self.section.heading, 160),
             "start_line": self.section.start,
             "end_line": self.section.end,
@@ -77,7 +80,7 @@ def document_path(name):
         relative.is_relative_to(directory) for directory in SCOPES["all"]
     ):
         raise ValueError("path is outside the searchable documentation")
-    path = ROOT / relative
+    path = KNOWLEDGE_ROOT / relative
     if path.resolve() != path or not path.is_file():
         raise ValueError("document does not exist or is a symlink")
     return path
@@ -124,8 +127,8 @@ def match_pattern(value):
 def find_documents(scope):
     documents = {GLOSSARY}
     for directory in SCOPES[scope]:
-        for path in (ROOT / directory).rglob("*.md"):
-            relative = path.relative_to(ROOT)
+        for path in (KNOWLEDGE_ROOT / directory).rglob("*.md"):
+            relative = path.relative_to(KNOWLEDGE_ROOT)
             if path.is_file() and not path.is_symlink() and not any(
                 part.startswith(".") for part in relative.parts
             ):
@@ -249,7 +252,11 @@ def position(text, offset, start_line, start_column):
 
 
 def read_doc(name, start_line, end_line, start_column):
-    path = document_path(name)
+    try:
+        relative_to_knowledge = PurePosixPath(name).relative_to(KNOWLEDGE_ROOT.relative_to(ROOT))
+    except ValueError:
+        raise ValueError("expected a repository-relative path in the searchable documentation") from None
+    path = document_path(relative_to_knowledge.as_posix())
     with path.open(encoding="utf-8") as document:
         lines = document.readlines()
     if not 1 <= start_line <= end_line <= len(lines):
