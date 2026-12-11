@@ -28,6 +28,8 @@
 
 - [成果物の S3 配置と取得権限](components/artifacts.md) — 公開・取得の主体、レシピの URI、ダイジェスト、展開とファイル権限、A9E の確認箇所。
 
+- [コンポーネント設定の既定値・更新・リセット](components/configuration.md) — レシピ既定値と既存設定を起点とするリセット・マージの順序、配列と JSON Pointer の制約、A9E の部分更新例。
+
 - [コンポーネントの実行ユーザーと Docker](components/runtime-permissions.md) — 実行ユーザーとグループ、成果物のファイル権限、Docker の取得・認証・実行要件と A9E の比較例。
 
 - [コンポーネントの作成、ローカルデプロイ、AWS への公開](components/develop-and-publish.md) — GDK CLI と手動方式の入力・出力、Hello World のログと公開版の確認箇所。
