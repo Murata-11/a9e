@@ -177,6 +177,30 @@ class LookupTests(unittest.TestCase):
             {PERSISTENCE, SERVICE},
         )
 
+    def test_bundled_docs_take_precedence_over_target_docs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bundle = root / SKILL.relative_to(ROOT)
+            script = bundle / "scripts/search_docs.py"
+            script.parent.mkdir(parents=True)
+            shutil.copyfile(CLI, script)
+            target_doc = root / PERSISTENCE
+            target_doc.parent.mkdir(parents=True)
+            target_doc.write_text("# Host-only content\n", encoding="utf-8")
+            bundled_doc = bundle / "knowledge" / PERSISTENCE
+            bundled_doc.parent.mkdir(parents=True)
+            bundled_doc.write_text("# Bundled result\n\nThis is the bundled manual.\n", encoding="utf-8")
+            (bundle / "knowledge" / GLOSSARY).write_text("# Glossary\n", encoding="utf-8")
+
+            host_hits, _ = self.cli("search", "Host-only content", "--scope", "a9e", script=script)
+            self.assertEqual(host_hits["results"], [])
+            hits, _ = self.cli("search", "Bundled result", "--scope", "a9e", script=script)
+            expected_path = bundled_doc.relative_to(root).as_posix()
+            self.assertEqual([hit["path"] for hit in hits["results"]], [expected_path])
+            page, _ = self.cli("read", expected_path, "--start-line", 1, "--end-line", 3, script=script)
+            self.assertEqual(page["text"], bundled_doc.read_text(encoding="utf-8"))
+            self.cli("read", PERSISTENCE, "--start-line", 1, "--end-line", 1, script=script, status=2)
+
     def test_skill_metadata_and_local_links(self):
         body = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertTrue(body.startswith("---\nname: a9e-greengrass-lookup\ndescription: "))

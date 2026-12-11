@@ -28,6 +28,34 @@ Armadillo A9E にソフトウェアを組み込み、現地に設置して AWS �
 - 複数の構成が選べる場合は、選択肢ごとの制約と、採用した構成があればその理由を残す。
 - 元にした製品マニュアルや AWS ドキュメントへのリンクを記載する。設定例の秘密鍵、認証情報、トンネルのアクセストークンにはプレースホルダーを使う。
 
+## 検索スキルを別のリポジトリに配置する
+
+このリポジトリのルートで、現在のコミットから配布用ZIPを作成します。ビルドにはGitとPython 3を使います。
+
+```sh
+python3 .agents/skills/a9e-greengrass-lookup/scripts/build_bundle.py --output a9e-greengrass-lookup.zip
+```
+
+配置先のリポジトリルートにZIPを持っていき、次のコマンドで展開します。
+
+```sh
+python3 -m zipfile -e a9e-greengrass-lookup.zip .agents/skills
+```
+
+```text
+.agents/skills/a9e-greengrass-lookup/
+├── SKILL.md
+├── scripts/search_docs.py
+└── knowledge/
+    ├── SOURCE_COMMIT
+    ├── README.md
+    ├── docs/
+    ├── armadillo-iotg-a9e_product_manual_ja-1.18.0.pdf
+    └── greengrass-v2-developer-guide.pdf
+```
+
+配布版の検索は `knowledge/docs/` を参照します。検索結果のパスは配置先のリポジトリルートからの相対パスで、そのまま `read` に渡せます。配置先の `docs/` とは独立しており、配布元のコミットは `knowledge/SOURCE_COMMIT` で確認できます。更新時は、展開した新版のスキルフォルダで旧版をフォルダごと差し替えます。
+
 ## 公式資料
 
 - [Armadillo サイト（製品マニュアル・技術情報）](https://armadillo.atmark-techno.com/)
