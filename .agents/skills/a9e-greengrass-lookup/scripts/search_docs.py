@@ -198,7 +198,8 @@ def document_matches(path, scope, exact, terms):
             if is_bookmark:
                 heading_exact = heading_exact or line_exact
                 heading_terms.update(line_terms)
-            line_score = (line_exact, len(line_terms), 1 if is_bookmark else 0)
+            source_label = is_source and line_exact and exact.fullmatch(text) is not None
+            line_score = (line_exact, len(line_terms), 2 if source_label else int(is_bookmark))
             if line_score > best_score:
                 best_line, best_score = number, line_score
 
@@ -207,7 +208,7 @@ def document_matches(path, scope, exact, terms):
             continue
 
         # Heading and filename matches outrank incidental mentions in the body.
-        exact_rank = 3 if heading_exact or direct_path else 2 if best_score[0] else 0
+        exact_rank = 3 if heading_exact or direct_path or best_score[2] == 2 else 2 if best_score[0] else 0
         score = (
             exact_rank - (1 if navigation else 0),
             len(heading_terms | title_terms),

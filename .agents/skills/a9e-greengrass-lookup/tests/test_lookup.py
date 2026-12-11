@@ -73,6 +73,7 @@ class LookupTests(unittest.TestCase):
             ("FIPS エンドポイント", "greengrass", SOURCE + "pdf-2198-2242.md", "FIPS エンドポイント", 5),
             ("SubscribeToCertificateUpdates", "greengrass", SOURCE + "pdf-1930-1945.md", "SubscribeToCertificateUpdates", 3),
             ("AWS IoT Device Tester", "greengrass", SOURCE + "pdf-2345-2389.md", "AWS IoT Device Tester", 5),
+            ("RecipeFormatVersion", "greengrass", SOURCE + "pdf-1489-1533.md", "RecipeFormatVersion", 3),
         ]
         for query, scope, path, evidence, top in cases:
             with self.subTest(query=query):
