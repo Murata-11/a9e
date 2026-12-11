@@ -138,7 +138,11 @@
 | トラブルシューティング AWS IoT Greengrass V2 › コアデバイスデプロイの問題 | 導入、PackageDownloadException と S3 403 の 2 種類、チェックサム不一致 | 2517–2520 | [2541–2544](../../../greengrass-v2-developer-guide.pdf#page=2541) | [S3 からの取得](operations/troubleshooting.md#s3-から成果物をダウンロードできない) |
 | トラブルシューティング AWS IoT Greengrass V2 › コアデバイスデプロイの問題 | 版解決、プラットフォーム互換性、Nucleus 更新、起動ディレクトリ | 2520–2523 | [2544–2547](../../../greengrass-v2-developer-guide.pdf#page=2544) | [版解決と起動ディレクトリ](operations/troubleshooting.md#コンポーネントバージョンを解決できない) |
 | トラブルシューティング AWS IoT Greengrass V2 › コアデバイスデプロイの問題 | 大規模ドキュメント、グループ階層、予期しない削除（重要事項と注記）、INFO 再出力、データプレーン 403 | 2524–2528 | [2548–2552](../../../greengrass-v2-developer-guide.pdf#page=2548) | [デプロイ状態とポリシー](operations/troubleshooting.md#大きなデプロイドキュメントの取得が続く) |
+| トラブルシューティング AWS IoT Greengrass V2 › コアデバイスコンポーネントの問題 | 実行ユーザーの PATH、コンポーネントの BROKEN、Python のログ出力 | 2529–2530 | [2553–2554](../../../greengrass-v2-developer-guide.pdf#page=2553) | [実行ユーザーの PATH](operations/troubleshooting.md#実行ユーザーの-path-でコマンドが見つからない)、[Python ログ](operations/troubleshooting.md#python-の出力がコンポーネントログに現れない) |
 | トラブルシューティング AWS IoT Greengrass V2 › コアデバイスコンポーネントの問題 | TES の HTTP 400／403、CredentialsProviderError、ECS metadata | 2533–2536 | [2557–2560](../../../greengrass-v2-developer-guide.pdf#page=2557) | [TES の認証情報取得](operations/troubleshooting.md#tes-から-aws-認証情報を取得できない) |
+| トラブルシューティング AWS IoT Greengrass V2 › コアデバイスコンポーネントの問題 | Windows 実行ユーザーの認証期限 | 2537–2538 | [2561–2562](../../../greengrass-v2-developer-guide.pdf#page=2561) | [Windows の認証期限](operations/troubleshooting.md#windows-実行ユーザーのパスワードが期限切れ) |
+| トラブルシューティング AWS IoT Greengrass V2 › 詳細なデプロイエラーコード | アクセス許可エラー（IoT ポリシー、S3、接続切替の該当コード） | 2544–2545 | [2568–2569](../../../greengrass-v2-developer-guide.pdf#page=2568) | [デプロイの権限エラーコード](operations/troubleshooting.md#デプロイの権限エラーコード) |
+| トラブルシューティング AWS IoT Greengrass V2 › 詳細なコンポーネントのステータスコード | 実行ユーザーの解決、ライフサイクルの I/O・起動・実行ログの該当コード | 2560–2561 | [2584–2585](../../../greengrass-v2-developer-guide.pdf#page=2584) | [実行ユーザーとログに関係するステータスコード](operations/troubleshooting.md#実行ユーザーとログに関係するステータスコード) |
 
 機能節の末尾は [本文 p. 7（PDF 31 ページ）](../../../greengrass-v2-developer-guide.pdf#page=31) に続きます。
 

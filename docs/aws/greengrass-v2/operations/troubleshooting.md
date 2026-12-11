@@ -10,11 +10,15 @@
 | AWS IoT Greengrass ソフトウェアの主な問題 | [2503–2515][p2503] | [起動・接続・実行ユーザー・認証](#aws-iot-greengrass-ソフトウェアの主な問題) |
 | AWS IoT Greengrass クラウドの問題 | [2515–2517][p2515] | [公開・デプロイ API](#aws-iot-greengrass-クラウドの問題) |
 | コアデバイスデプロイの問題 | [2517–2528][p2517] | [全 11 項目と S3 の内訳](#コアデバイスデプロイの問題) |
+| コアデバイスコンポーネントの問題 › 実行ユーザーの PATH と Python ログ | [2529][p2529]、[2530][p2530] | [実行ユーザーの PATH](#実行ユーザーの-path-でコマンドが見つからない)、[Python のログ出力](#python-の出力がコンポーネントログに現れない) |
 | コアデバイスコンポーネントの問題 › TES の認証情報取得・接続（4 項目） | [2533–2536][p2533] | [TES の認証情報取得](#tes-から-aws-認証情報を取得できない) |
+| コアデバイスコンポーネントの問題 › Windows 実行ユーザーの認証期限 | [2537–2538][p2537] | [Windows 実行ユーザーの認証期限](#windows-実行ユーザーのパスワードが期限切れ) |
+| 詳細なデプロイエラーコード › アクセス許可エラー（該当項目） | [2544][p2544]、[2545][p2545] | [デプロイの権限エラーコード](#デプロイの権限エラーコード) |
+| 詳細なコンポーネントのステータスコード（該当項目） | [2560][p2560]、[2561][p2561] | [実行ユーザーとログに関係するステータスコード](#実行ユーザーとログに関係するステータスコード) |
 
-ソフトウェア節の IPC 操作の提供元（pp. 2509–2510）と Stream Manager の保存先（p. 2510）、コンポーネント節のアプリ固有のコマンド・ログ出力・設定リセット・IPC 設定（pp. 2528–2533）は範囲外です。Lambda 専用、廃止バージョン、CLI 専用の問題、詳細エラー／ステータスコードの全件表は [公開版の章][ja] を参照してください。章と各節のトピック一覧は、収録範囲表と以下の見出しに置き換えています。収録した原典節に構成図・フロー図・状態遷移図、表、脚注はありません。pp. 2526–2527 の重要事項と注記は該当項目に掲載します。
+IPC 操作の提供元・認可やアプリ固有の設定リセット（pp. 2509–2510、2530–2533）、Stream Manager の保存先・固有の更新障害（pp. 2510、2538–2539）、Docker の ECR ログインやホストの Docker 操作権限（pp. 2536–2537、2544）は範囲外です。今回の S3 成果物取得、実行ユーザーの選択、Core の起動とは確認先が異なります。詳細コードは AWS IoT／S3 の権限、実行ユーザーの解決とログでの切り分けにつながる項目を収録します。レシピ自体の形式不備・独自のタイムアウト設定・停止処理（pp. 2560–2561）は範囲外です。Lambda 専用、廃止バージョン、CLI 専用の問題、上記以外の詳細コードは [公開版の章][ja] を参照してください。章と各節のトピック一覧は、収録範囲表と以下の見出しに置き換えています。収録した原典節に構成図・フロー図・状態遷移図、表、脚注はありません。pp. 2526–2527 の重要事項と注記は該当項目に掲載します。
 
-出典は Amazon Web Services, Inc. and/or its affiliates（同梱版 Copyright © 2026）です。[AWS Site Terms][terms] に基づき、[公開日本語版][ja]・[公開英語版][en] に対応する AWS 文書の改編は [CC BY-SA 4.0][cc]、原典のコード例は [MIT-0][mit] です。PDF の折り返し・翻訳語順を整え、長い見出しは短縮して本文にエラー文字列を置きました。A9E 向けの表・図・架空例を追加しました。p. 2508 の例示認証値をプレースホルダーに差し替え、p. 2506 のマウント制約を変更するコマンドは原典参照としました。
+出典は Amazon Web Services, Inc. and/or its affiliates（同梱版 Copyright © 2026）です。[AWS Site Terms][terms] に基づき、[公開日本語版][ja]・[公開英語版][en] に対応する AWS 文書の改編は [CC BY-SA 4.0][cc]、原典のコード例は [MIT-0][mit] です。PDF の折り返し・翻訳語順を整え、長い見出しは短縮して本文にエラー文字列を置きました。A9E 向けの表・図・架空例を追加しました。p. 2508 の例示認証値をプレースホルダーに差し替え、p. 2506 のマウント制約を変更するコマンドは原典参照としました。pp. 2537–2538 の管理者コマンドと期限設定の選択肢、p. 2545 のプリフライト用ポリシーのワイルドカード例は原典参照とし、診断条件を掲載しました。
 
 ## ログを表示する
 
@@ -158,7 +162,7 @@ software.amazon.awssdk.services.iotdataplane.model.IotDataPlaneException:
 null (Service: IotDataPlane, Status Code: 403, Request ID: f6e713ba-1b01-414c-7b78-5beb3f3ad8f6, Extended Request ID: null)
 ~~~
 
-同期には `iot:GetThingShadow`、`iot:UpdateThingShadow`、`iot:DeleteThingShadow` が必要です。[AWS IoT Core ポリシーアクション][iot-actions]を参照し、[コアデバイスの AWS IoT ポリシー](../security/device-identity.md#コアデバイスの-aws-iot-ポリシーを更新する)を確認して不足する許可を追加します。
+同期には `iot:GetThingShadow`、`iot:UpdateThingShadow`、`iot:DeleteThingShadow` が必要です。[AWS IoT Core ポリシーアクション][iot-actions]を参照し、[コアデバイスの AWS IoT ポリシー](../security/device-identity.md#コアデバイスの-aws-iot-ポリシーを更新する)を確認して不足する許可を追加します。[シャドウ同期の前提条件](../integration/device-shadows.md#前提条件)
 
 ### PKCS11 とハードウェアセキュリティ
 
@@ -202,6 +206,8 @@ null (Service: IotDataPlane, Status Code: 403, Request ID: f6e713ba-1b01-414c-7b
 
 手順 4 の CMD は原典と公開版の表記です。`robocopy` はコピー元ディレクトリとコピー先ディレクトリを取り、ファイル名は別引数です。原典ではコピー元ディレクトリの位置に JAR ファイルが書かれているため、そのまま実行できる例として扱いません。[Microsoft の robocopy 構文][robocopy]
 
+[通常の Nucleus 更新動作](updates.md#greengrass-nucleus-の更新動作)
+
 ### Nucleus v2.14.0 の systemd テンプレート
 
 原典「Greengrass nucleus v2.14.0 systemd template issue」（[p. 2515][p2515]）。既定の systemd サービステンプレートで Linux に Nucleus v2.14.0 を入れた場合に起こり得ます。原典の順序は次のとおりです。
@@ -218,6 +224,8 @@ null (Service: IotDataPlane, Status Code: 403, Request ID: f6e713ba-1b01-414c-7b
    sudo systemctl daemon-reload
    sudo systemctl restart greengrass
    ~~~
+
+[通常の OTA 更新とサービスの前提条件](updates.md#要件)
 
 ## AWS IoT Greengrass クラウドの問題
 
@@ -374,7 +382,43 @@ Relinking Nucleus artifacts to /greengrass/v2/alts/directory_fix/distro
 
 **Caused by: software.amazon.awssdk.services.greengrassv2data.model.GreengrassV2DataException: null (Service: GreengrassV2Data, Status Code: 403, Request ID: \<some_request_id>, Extended Request ID: null)**（[p. 2528][p2528]）。データプレーン API に対し `iot:Connect` の許可がない場合に出ます。原典は正しい [AWS IoT ポリシーの作成手順][create-iot-policy]を案内しています。[コアデバイスの AWS IoT ポリシー](../security/device-identity.md#コアデバイスの-aws-iot-ポリシーを更新する)
 
-## TES から AWS 認証情報を取得できない
+## コアデバイスコンポーネントの問題
+
+### 実行ユーザーの PATH でコマンドが見つからない
+
+原典「`Warn: '<command>' is not recognized as an internal or external command`」（[p. 2529][p2529]）。Core がライフサイクルスクリプトのコマンドを実行できないと、対象コンポーネントのログにこの警告が出て、状態が `BROKEN` になります。`ggc_user` など、実際にコンポーネントを実行するユーザーの `PATH` 内に実行可能ファイルがあるか確認します。
+
+Windows で実行可能ファイルのフォルダーが `PATH` にない場合、原典は次の選択肢を示しています。
+
+- システム全体で必要な場合は、承認されたフォルダーを全ユーザー向けのシステム `PATH` に登録し、コンポーネントを再起動します。Nucleus 2.5.0 では、変更後に Core ソフトウェアを再起動して更新後の `PATH` を反映します。それでも反映されなければデバイスを再起動して再確認します。
+- 当該コンポーネントの実行ユーザーだけに必要な場合は、そのユーザーの `PATH` に承認されたフォルダーを設定します。
+
+[コンポーネントのファイルログ](logging-and-monitoring.md#コンポーネントのログファイルを確認する) ｜ [実行ユーザーの設定](../components/runtime-permissions.md#コンポーネントを実行するユーザーを設定する) ｜ [Core の実行方法](../core-device/service-and-persistence.md#aws-iot-greengrass-core-ソフトウェアを実行する)
+
+### Python の出力がコンポーネントログに現れない
+
+原典「Python スクリプトはメッセージをログに記録しません」（[p. 2530][p2530]）。対象コンポーネントのファイルログに Python の標準出力（`stdout`）や標準エラー（`stderr`）が現れない場合は、Python の出力バッファを確認します。原典の選択肢は次のとおりです。
+
+- 起動時に `-u` を指定し、両方のストリームのバッファリングを無効にします。原典例は Linux／Unix の `python3 -u hello_world.py` と Windows の `py -3 -u hello_world.py` です。
+- コンポーネントのレシピの `Setenv` で `PYTHONUNBUFFERED` を空でない文字列に設定し、両方のストリームのバッファリングを無効にします。
+- ストリームをフラッシュします。原典は、出力のたびにフラッシュする例と、出力後にまとめてフラッシュできる例を示しています。
+
+~~~python
+import sys
+
+print('Hello, error!', file=sys.stderr, flush=True)
+~~~
+
+~~~python
+import sys
+
+print('Hello, error!', file=sys.stderr)
+sys.stderr.flush()
+~~~
+
+[コンポーネントのファイルログ](logging-and-monitoring.md#コンポーネントのログファイルを確認する)
+
+### TES から AWS 認証情報を取得できない
 
 原典「com.aws.greengrass.tes.CredentialRequestHandler: Error in retrieving AwsCredentials from TES (HTTP 400)」（[pp. 2533–2534][p2533]）。HTTP 400 はトークン交換 IAM ロールが存在しないか、AWS IoT 認証情報プロバイダーにそのロールを引き受ける信頼関係がないことを示します。
 
@@ -435,6 +479,47 @@ Relinking Nucleus artifacts to /greengrass/v2/alts/directory_fix/distro
 1. `aws.greengrass.TokenExchangeService` への依存関係を確認し、なければ追加して再デプロイします。
 2. `install` ライフサイクルで認証情報を使用しているか確認します。`install` 中の TES の可用性は保証されません。使用箇所を `startup` または `run` に移して、再デプロイします。
 
+### Windows 実行ユーザーのパスワードが期限切れ
+
+原典「java.io.IOException: Cannot run program "cmd" ...: [LogonUser] The password for this account has expired.」（[pp. 2537–2538][p2537]）。Windows のコンポーネント実行ユーザー（原典例は `ggc_user`）のパスワードが期限切れになると、Core はそのユーザーでコンポーネントプロセスを起動できません。コアと対象コンポーネントのログを同時刻で照合し、`LogonUser` が期限切れを報告しているか確認します。設定された実行ユーザーと、管理者が確認するアカウントの有効期限を照合します。
+
+- **正規の復旧手順の参照**。管理者による対象ユーザーのパスワード更新と、LocalSystem の資格情報マネージャー側の登録の同期は、[原典 pp. 2537–2538][p2537] の「Greengrass システムユーザーのパスワードを更新するには」を参照します。[コンポーネント実行ユーザーの Windows 前提](../components/runtime-permissions.md#windows-デバイスでコンポーネントユーザーをセットアップする)
+- **原典のヒント（[p. 2538][p2538]）**。Windows の構成によっては期限が設定されます。運用では期限を追跡し、既存の期限ポリシーに沿って失効前に更新します。期限設定の別の選択肢は原典のヒントにあります。
+
+## デプロイの権限エラーコード
+
+原典「詳細なデプロイエラーコード › アクセス許可エラー」（[pp. 2544–2545][p2544]）。クラウドの失敗詳細で下位コードを確認し、同じモノ・時刻の `greengrass.log` と照合します。一般的な 403 では、操作と権限の主体を詳細コードで特定します。
+
+| エラーコード | 印刷ページ | 条件と確認先 |
+| --- | --- | --- |
+| `ACCESS_DENIED` | [2544][p2544] | AWS サービスの操作が権限不足で 403。具体的な下位コードを確認。 |
+| `GET_DEPLOYMENT_CONFIGURATION_ACCESS_DENIED` | [2544][p2544] | 大きなデプロイ設定を取得するコアの IoT ポリシーで `greengrass:GetDeploymentConfiguration` を確認。[取得が続く場合](#大きなデプロイドキュメントの取得が続く) |
+| `GET_COMPONENT_VERSION_ARTIFACT_ACCESS_DENIED` | [2544][p2544] | コアの IoT ポリシーで `greengrass:GetComponentVersionArtifact` が許可されているか確認。 |
+| `RESOLVE_COMPONENT_CANDIDATES_ACCESS_DENIED` | [2544][p2544] | コアの IoT ポリシーで `greengrass:ResolveComponentCandidates` が許可されているか確認。[版の解決](#コンポーネントバージョンを解決できない) |
+| `S3_ACCESS_DENIED` | [2544][p2544] | S3 の操作が 403。下位コードとコアのログを確認。[S3 のエラー](#s3-から成果物をダウンロードできない) |
+| `S3_HEAD_OBJECT_ACCESS_DENIED`／`S3_GET_OBJECT_ACCESS_DENIED` | [2545][p2545] | オブジェクトの有無とレシピの URI を照合し、トークン交換ロールで該当オブジェクトの `s3:GetObject` が許可されているか確認。 |
+| `S3_GET_BUCKET_LOCATION_ACCESS_DENIED` | [2545][p2545] | トークン交換ロールで対象バケットの `s3:GetBucketLocation` が許可されているか確認してから再試行。 |
+| `MISSING_MQTT_CONNECT_POLICY` | [2545][p2545] | IoT 接続先切替デプロイのプリフライト。コアの IoT ポリシーで通常のクライアント ID とプリフライト用 `thing-name#endpoint-switch` の `iot:Connect` 許可を確認。ワイルドカードの原典例は同ページ参照。 |
+| `CREDENTIALS_ENDPOINT_AUTH_FAILURE` | [2545][p2545] | 同じプリフライトで認証情報プロバイダーが 401／403／404 を返す。宛先リージョンのロールエイリアス、デバイス証明書と IoT ポリシーの `iot:AssumeRoleWithCertificate` を照合。 |
+
+p. 2544 では `GetDeploymentConfiguration` の許可名にコロンが重複しています。上表は同じガイドの [p. 2524][p2524] の表記に従います。
+
+## 実行ユーザーとログに関係するステータスコード
+
+原典「詳細なコンポーネントのステータスコード」（[pp. 2560–2561][p2560]）。コアのコンポーネント状態の詳細でライフサイクル段階を特定し、実行ユーザー設定または対象コンポーネントのエラーログを確認します。[コンポーネントの状態](status-and-events.md#コアデバイスのコンポーネントステータスを確認する)
+
+| 印刷ページ | ステータスコード | 原典の条件と確認先 |
+| --- | --- | --- |
+| [2560][p2560] | `INSTALL_MISSING_DEFAULT_RUNWITH` | インストールで使用するユーザー／グループを決められない。有効な `runWith` または Nucleus の既定を確認。 |
+| [2560][p2560] | `STARTUP_MISSING_DEFAULT_RUNWITH` | 起動で使用するユーザー／グループを決められない。同じ実行ユーザー設定を確認。 |
+| [2561][p2561] | `RUN_MISSING_DEFAULT_RUNWITH` | 実行で使用するユーザー／グループを決められない。同じ実行ユーザー設定を確認。 |
+| [2560][p2560] | `INSTALL_IO_ERROR`／`STARTUP_IO_ERROR` | インストール中／起動中の I/O エラー。対象コンポーネントのエラーログで詳細を確認。 |
+| [2561][p2561] | `RUN_IO_ERROR` | 実行中の I/O エラー。対象コンポーネントのエラーログで詳細を確認。 |
+| [2560][p2560] | `STARTUP_ERROR` | 起動スクリプトで失敗。コンポーネントログのコードと発生段階を確認。原典の対処文はインストールスクリプトも確認して再デプロイするよう案内。 |
+| [2561][p2561] | `RUN_ERROR` | 実行スクリプトで失敗。コンポーネントログのコードと実行スクリプトの問題を確認して再デプロイ。 |
+
+実行ユーザーの指定箇所は[実行ユーザー設定](../components/runtime-permissions.md#コンポーネントを実行するユーザーを設定する)を参照してください。個別指定はデプロイの `runWith`、コア単位の既定は Nucleus にあります。
+
 ## A9E向け設計補足
 
 ### 症状から最初の確認先を選ぶ
@@ -454,6 +539,8 @@ A9E 側の最初の確認先は、起動時なら[サービス／起動環境の
 | 成果物取得・`ArtifactChecksumMismatchException` | `greengrass.log` と公開時の成果物・ダイジェスト | 公開後の変更と転送時破損を判別。期待版の復元、新版の作成、接続確認後の配布を選ぶ。[チェックサム](#取得した成果物のチェックサムが一致しない) |
 | 起動・デプロイ・Core のセットアップ不可／サービス起動不可、CRT の共有オブジェクト、メモリ不足、Windows サービスのセットアップ不可 | インストーラ出力、起動ログ、サービスの実行環境 | Java の `PATH`、サービス登録、`/tmp` のマウントと CRT 設定、JVM のメモリ、対応 OS を照合。[サービス起動](#コアデバイスのセットアップとサービス起動)、[CRT](#crt-の一時ディレクトリ)、[メモリ](#メモリ不足エラー)、[Windows](#windows-サービスのセットアップに失敗しました) |
 | 起動・デプロイ・`User root is not allowed to execute`／`Could not determine user/group to run with` | `greengrass.log` と対象コンポーネントログ、実行ユーザー設定 | ユーザー・グループへの切替許可不足と既定ユーザー未設定を判別。[実行ユーザー](#実行ユーザーとグループ) |
+| 起動・デプロイ・`BROKEN` とコマンド未検出／Windows `LogonUser` の期限切れ | 対象コンポーネントログ、Windows 実行ユーザーの `PATH` またはコアログ | コマンドの探索先とアカウントの期限切れを区別。[PATH](#実行ユーザーの-path-でコマンドが見つからない)、[Windows の認証期限](#windows-実行ユーザーのパスワードが期限切れ) |
+| ログ確認・Python の標準出力／標準エラーが見えない | 対象コンポーネントのファイルログとライフサイクルの起動設定 | バッファの無効化と明示的なフラッシュを比較。[Python ログ](#python-の出力がコンポーネントログに現れない) |
 | 起動・デプロイ・CLI が入らない、v2.12.3 で配布が変わらない、v2.14.0 のテンプレート | インストーラ出力、グループの既存デプロイ、Nucleus の版・サービス設定 | CLI の手動配布と版固有の復旧手順は、それぞれの前提が一致するときに参照。[CLI](#greengrass-cli-をインストールできない)、[v2.12.3](#nucleus-v2123-でデプロイが変わらない)、[v2.14.0](#nucleus-v2140-の-systemd-テンプレート) |
 | 起動・デプロイ・`ThrottlingException`、不正確な `INACTIVE`、作成後 404 | クラウドの API 応答、同じターゲットへの発行記録、端末ジョブ状態 | 多数のデプロイでのスロットリング、依存権限不足、同じモノへの同時呼び出しを区別。[スロットリング](#listdeployments-のスロットリング)、[クラウド状態](#クラウド上の-inactive-と-getdeployment-の-404) |
 | 起動・デプロイ・`NoAvailableComponentVersionException`、互換性の `ResourceNotFoundException`、`PackagingException` | `greengrass.log` のターゲット／版要求、クラウド版・ローカル版、マニフェストと Nucleus の版 | 競合・版の欠落・互換性・候補解決の 403・Nucleus のマイナー版を確認。[版の解決](#コンポーネントバージョンを解決できない)、[プラットフォーム](#プラットフォーム互換性がない)、[Nucleus 更新](#nucleus-のマイナーバージョン更新が解決できない) |
@@ -529,6 +616,14 @@ A9E で採用する Nucleus／Nucleus Lite とその版、ABOS の版、ホス�
 [p2524]: ../../../../greengrass-v2-developer-guide.pdf#page=2548
 [p2525]: ../../../../greengrass-v2-developer-guide.pdf#page=2549
 [p2528]: ../../../../greengrass-v2-developer-guide.pdf#page=2552
+[p2529]: ../../../../greengrass-v2-developer-guide.pdf#page=2553
+[p2530]: ../../../../greengrass-v2-developer-guide.pdf#page=2554
 [p2533]: ../../../../greengrass-v2-developer-guide.pdf#page=2557
 [p2535]: ../../../../greengrass-v2-developer-guide.pdf#page=2559
 [p2536]: ../../../../greengrass-v2-developer-guide.pdf#page=2560
+[p2537]: ../../../../greengrass-v2-developer-guide.pdf#page=2561
+[p2538]: ../../../../greengrass-v2-developer-guide.pdf#page=2562
+[p2544]: ../../../../greengrass-v2-developer-guide.pdf#page=2568
+[p2545]: ../../../../greengrass-v2-developer-guide.pdf#page=2569
+[p2560]: ../../../../greengrass-v2-developer-guide.pdf#page=2584
+[p2561]: ../../../../greengrass-v2-developer-guide.pdf#page=2585

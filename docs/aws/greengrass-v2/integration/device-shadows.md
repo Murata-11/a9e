@@ -107,6 +107,7 @@ Greengrass コンポーネントはコアデバイスでの通信にローカル
 - [AWS IoT Core ポリシーアクション](https://docs.aws.amazon.com/iot/latest/developerguide/iot-policy-actions.html)
 - [AWS IoT Greengrass V2 コアデバイスの最小 AWS IoT ポリシー](../security/device-identity.md#コアデバイスの最小-aws-iot-ポリシー)
 - [コアデバイスの AWS IoT ポリシーを更新する](../security/device-identity.md#コアデバイスの-aws-iot-ポリシーを更新する)
+- [シャドウ同期で 403 が出る場合のログと確認先](../operations/troubleshooting.md#シャドウ同期と証明書の権限)（原典の印刷 p. 2509）
 
 ### シャドウマネージャーコンポーネントを設定する
 
