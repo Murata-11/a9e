@@ -30,4 +30,29 @@
 
 - [コンポーネント設定の既定値・更新・リセット](components/configuration.md) — レシピ既定値と既存設定を起点とするリセット・マージの順序、配列と JSON Pointer の制約、A9E の部分更新例。
 
+- [コンポーネントの実行ユーザーと Docker](components/runtime-permissions.md) — 実行ユーザーとグループ、成果物のファイル権限、Docker の取得・認証・実行要件と A9E の比較例。
+
+- [コンポーネントの作成、ローカルデプロイ、AWS への公開](components/develop-and-publish.md) — GDK CLI と手動方式の入力・出力、Hello World のログと公開版の確認箇所。
+
+## コンポーネント間通信・クラウド連携
+
+- [ローカル IPC と AWS IoT Core MQTT](integration/ipc-and-mqtt.md) — IPC の接続方法と SDK、ローカル Pub/Sub と MQTT プロキシの操作・認可・QoS、A9E の設計例。
+- [ローカル IoT デバイス連携](integration/local-iot-devices.md) — コアへの関連付けと認証、オフライン再接続の条件、ローカル MQTT・IPC・クラウド中継の経路と設定例。
+- [デバイスシャドウとクラウド同期](integration/device-shadows.md) — ローカル操作、名前付き／クラシックの選択、同期の対象と方向、権限・競合規則と A9E の設計例。
+- [データのバッファリングと Stream Manager](integration/stream-manager.md) — ローカル保持の上限と期間、クラウド送信先ごとの設定と権限、回線断と再試行を見込んだ A9E の容量算定例。
+
+## 遠隔デプロイ
+
+- [配布先とモノグループの重複](deployment/targets.md) — モノ・モノグループ・サブデプロイの指定、所属変更、要求版と設定が重なるときの判断。
+- [展開速度・中止条件・タイムアウト](deployment/rollout-policies.md) — ジョブ設定の原典例と入力対応、少数の A9E から配布を拡大する判断。
+
+- [オフライン端末への配布と再接続](deployment/offline-devices.md) — 継続配布、端末単位の実行状態、配布待ちと失敗の判断。
+- [配布失敗時のロールバック・中止・再配布](deployment/failure-and-recovery.md) — 端末単位の失敗処理と配布を止める操作の違い、同一ターゲットの改訂、ABOS の復旧との切り分け。
+
+## 運用・保守
+
+- [配布状態・コンポーネント状態・ヘルスとイベント](operations/status-and-events.md) — 配布受付、端末適用、実稼働の確認先と EventBridge 通知。
+- [Greengrass V2 のログと CloudWatch Logs](operations/logging-and-monitoring.md) — Nucleus・コンポーネント・サービスのログ取得先、遠隔収集の設定と A9E での確認順。
+- [Nucleus とコンポーネントの更新・保守](operations/updates.md) — Core OTA の前提と停止の影響、版の指定、更新通知と延期、A9E の更新前後の確認。
+
 [デベロッパーガイドの原典索引](guide-index.md) ｜ [共通用語辞書](../../glossary.md#aws-iot-greengrass-v2) ｜ [リポジトリの目次](../../../README.md)
