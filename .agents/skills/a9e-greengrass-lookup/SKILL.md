@@ -5,6 +5,8 @@ description: このリポジトリのMarkdownから、Armadillo A9E・Armadillo 
 
 # A9E・Greengrass V2の文書検索
 
+検索にはPython 3の標準ライブラリを使う。
+
 1. A9E本体は `--scope a9e`、AWS側は `--scope greengrass`、本体とAWSの両方を調べる場合は `--scope all` を選ぶ。質問を短い検索語にし、設定名や識別子はそのまま使う。略称は [共通用語辞書](../../../docs/glossary.md) の該当行を確認する。
 2. リポジトリのルートから次のコマンドで候補を得る。パス、見出し、行範囲、抜粋を見て1〜2節を選ぶ。根拠が足りなければ、用語を言い換えるか検索範囲を変えて追加で探す。
 
