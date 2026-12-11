@@ -32,6 +32,13 @@
 
 - [コンポーネントの作成、ローカルデプロイ、AWS への公開](components/develop-and-publish.md) — GDK CLI と手動方式の入力・出力、Hello World のログと公開版の確認箇所。
 
+## コンポーネント間通信・クラウド連携
+
+- [ローカル IPC と AWS IoT Core MQTT](integration/ipc-and-mqtt.md) — IPC の接続方法と SDK、ローカル Pub/Sub と MQTT プロキシの操作・認可・QoS、A9E の設計例。
+- [ローカル IoT デバイス連携](integration/local-iot-devices.md) — コアへの関連付けと認証、オフライン再接続の条件、ローカル MQTT・IPC・クラウド中継の経路と設定例。
+- [デバイスシャドウとクラウド同期](integration/device-shadows.md) — ローカル操作、名前付き／クラシックの選択、同期の対象と方向、権限・競合規則と A9E の設計例。
+- [データのバッファリングと Stream Manager](integration/stream-manager.md) — ローカル保持の上限と期間、クラウド送信先ごとの設定と権限、回線断と再試行を見込んだ A9E の容量算定例。
+
 ## 遠隔デプロイ
 
 - [配布先とモノグループの重複](deployment/targets.md) — モノ・モノグループ・サブデプロイの指定、所属変更、要求版と設定が重なるときの判断。
@@ -44,6 +51,7 @@
 
 - [配布状態・コンポーネント状態・ヘルスとイベント](operations/status-and-events.md) — 配布受付、端末適用、実稼働の確認先と EventBridge 通知。
 - [Greengrass V2 のログと CloudWatch Logs](operations/logging-and-monitoring.md) — Nucleus・コンポーネント・サービスのログ取得先、遠隔収集の設定と A9E での確認順。
+- [Nucleus とコンポーネントの更新・保守](operations/updates.md) — Core OTA の前提と停止の影響、版の指定、更新通知と延期、A9E の更新前後の確認。
 
 - [接続・認証・成果物取得・起動の障害切り分け](operations/troubleshooting.md) — エラーごとの確認先と対処、クラウドのジョブと A9E のログを照合する例。
 
