@@ -19,7 +19,7 @@ Armadillo A9E にソフトウェアを組み込み、現地に設置して AWS �
 | Greengrass V2 による配布 | [コンポーネントのレシピとライフサイクル](docs/aws/greengrass-v2/components/recipe-lifecycle.md)、[成果物の S3 配置と取得権限](docs/aws/greengrass-v2/components/artifacts.md)、[バージョン・依存関係・対象プラットフォーム](docs/aws/greengrass-v2/components/versions-and-platforms.md)、[コンポーネントの作成、ローカルデプロイ、AWS への公開](docs/aws/greengrass-v2/components/develop-and-publish.md)、[コンポーネントの実行ユーザーと Docker](docs/aws/greengrass-v2/components/runtime-permissions.md)、[配布先とモノグループの重複](docs/aws/greengrass-v2/deployment/targets.md)、[展開速度・中止条件・タイムアウト](docs/aws/greengrass-v2/deployment/rollout-policies.md)、[オフライン端末への配布と再接続](docs/aws/greengrass-v2/deployment/offline-devices.md)、[コンポーネント設定の既定値・更新・リセット](docs/aws/greengrass-v2/components/configuration.md)、[配布失敗時のロールバック・中止・再配布](docs/aws/greengrass-v2/deployment/failure-and-recovery.md) |
 | Greengrass V2 の運用・保守 | [配布状態・コンポーネント状態・ヘルスとイベント](docs/aws/greengrass-v2/operations/status-and-events.md)、[Greengrass V2 のログと CloudWatch Logs](docs/aws/greengrass-v2/operations/logging-and-monitoring.md)、[Nucleus とコンポーネントの更新・保守](docs/aws/greengrass-v2/operations/updates.md) |
 | Secure Tunneling による遠隔保守 | トンネルとローカルプロキシの役割、接続先サービス、操作者の権限、トンネルの有効期間と終了 |
-| トラブルシューティング | 本体や Greengrass のログの参照先、ネットワーク・認証・アプリケーションの切り分け、現地での復旧方法 |
+| トラブルシューティング | [Greengrass V2 の接続・認証・成果物取得・起動の障害切り分け](docs/aws/greengrass-v2/operations/troubleshooting.md)、本体のログの参照先と現地での復旧方法 |
 
 ## ナレッジの書き方
 
