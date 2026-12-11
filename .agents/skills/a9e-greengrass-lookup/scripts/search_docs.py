@@ -15,6 +15,7 @@ BUNDLED_KNOWLEDGE = SKILL_ROOT / "knowledge"
 KNOWLEDGE_ROOT = BUNDLED_KNOWLEDGE if BUNDLED_KNOWLEDGE.is_dir() else ROOT
 A9E = "docs/a9e"
 GREENGRASS = "docs/aws/greengrass-v2"
+GREENGRASS_SOURCE = GREENGRASS + "/source"
 GLOSSARY = "docs/glossary.md"
 SCOPES = {"a9e": (A9E,), "greengrass": (GREENGRASS,), "all": (A9E, GREENGRASS)}
 MAX_RESULTS = 5
@@ -125,13 +126,17 @@ def match_pattern(value):
 
 
 def find_documents(scope):
-    documents = {GLOSSARY}
-    for directory in SCOPES[scope]:
+    source_available = (KNOWLEDGE_ROOT / GREENGRASS_SOURCE).is_dir()
+    documents = {GLOSSARY} if scope != "greengrass" or not source_available else set()
+    for area in SCOPES[scope]:
+        directory = GREENGRASS_SOURCE if area == GREENGRASS and source_available else area
         for path in (KNOWLEDGE_ROOT / directory).rglob("*.md"):
             relative = path.relative_to(KNOWLEDGE_ROOT)
             if path.is_file() and not path.is_symlink() and not any(
                 part.startswith(".") for part in relative.parts
             ):
+                if directory == GREENGRASS_SOURCE and not re.fullmatch(r"pdf-\d{4}-\d{4}\.md", path.name):
+                    continue
                 documents.add(relative.as_posix())
     return sorted(documents)
 
@@ -158,7 +163,10 @@ def document_matches(path, scope, exact, terms):
     sections = markdown_sections(lines)
     filename = normalize(PurePosixPath(path).stem.replace("-", " "))
     title = normalize(sections[0].heading)
-    navigation = PurePosixPath(path).name in {"README.md", "guide-index.md", "manual-index.md"}
+    is_source = path.startswith(GREENGRASS_SOURCE + "/")
+    navigation = PurePosixPath(path).name in {
+        "README.md", "guide-index.md", "manual-index.md", "pdf-0001-0024.md",
+    }
     stem_exact = exact.search(filename) is not None
     title_terms = {i for i, term in enumerate(terms) if term.search(title)}
     for section in sections:
@@ -172,13 +180,26 @@ def document_matches(path, scope, exact, terms):
         heading_terms = {i for i, term in enumerate(terms) if term.search(heading)}
         all_terms = heading_terms.copy()
         best_line = section.start
-        best_score = (heading_exact, len(heading_terms))
+        best_score = (heading_exact, len(heading_terms), 0)
+        source_bookmarks = is_source
         for number in range(section.start + 1, section.end + 1):
-            text = normalize(lines[number - 1])
+            line = lines[number - 1]
+            if is_source and line.startswith("<details>"):
+                break
+            if line.startswith("<!-- pdf-text-sha256:"):
+                source_bookmarks = False
+            text = normalize(line)
+            if is_source and text.endswith("デベロッパーガイド、バージョン 2"):
+                continue
             line_exact = exact.search(text) is not None
             line_terms = {i for i, term in enumerate(terms) if term.search(text)}
             all_terms.update(line_terms)
-            line_score = (line_exact, len(line_terms))
+            is_bookmark = source_bookmarks and line.startswith("- ")
+            if is_bookmark:
+                heading_exact = heading_exact or line_exact
+                heading_terms.update(line_terms)
+            source_label = is_source and line_exact and exact.fullmatch(text) is not None
+            line_score = (line_exact, len(line_terms), 2 if source_label else int(is_bookmark))
             if line_score > best_score:
                 best_line, best_score = number, line_score
 
@@ -187,7 +208,7 @@ def document_matches(path, scope, exact, terms):
             continue
 
         # Heading and filename matches outrank incidental mentions in the body.
-        exact_rank = 3 if heading_exact or direct_path else 2 if best_score[0] else 0
+        exact_rank = 3 if heading_exact or direct_path or best_score[2] == 2 else 2 if best_score[0] else 0
         score = (
             exact_rank - (1 if navigation else 0),
             len(heading_terms | title_terms),

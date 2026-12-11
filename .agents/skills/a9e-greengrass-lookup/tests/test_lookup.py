@@ -4,6 +4,7 @@ Run from the repository root:
     python3 .agents/skills/a9e-greengrass-lookup/tests/test_lookup.py
 """
 
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -20,8 +21,11 @@ CLI = SKILL / "scripts/search_docs.py"
 GLOSSARY = "docs/glossary.md"
 A9E = "docs/a9e/"
 AWS = "docs/aws/greengrass-v2/"
+SOURCE = AWS + "source/"
 PERSISTENCE = A9E + "os/persistence.md"
-SERVICE = AWS + "core-device/service-and-persistence.md"
+NETWORK = A9E + "os/network.md"
+CONNECTIVITY = SOURCE + "pdf-0454-0498.md"
+CROSS_QUERY = "A9E Greengrass ポート ネットワーク"
 
 
 class LookupTests(unittest.TestCase):
@@ -64,10 +68,12 @@ class LookupTests(unittest.TestCase):
             ("swupdate_preserve_files", "a9e", PERSISTENCE, "swupdate_preserve_files", 3),
             ("GPP", "a9e", GLOSSARY, "汎用パーティション", 5),
             ("Wi-SUN", "a9e", A9E + "hardware/interfaces/communication.md", "Wi-SUN", 3),
-            ("Nucleus Lite", "greengrass", AWS + "fundamentals/runtime-selection.md", "Nucleus Lite", 5),
-            ("トークン交換ロール", "greengrass", AWS + "security/iam-token-exchange.md", "トークン交換", 5),
-            ("展開速度とタイムアウト", "greengrass", AWS + "deployment/rollout-policies.md", "展開速度", 5),
-            ("TES", "greengrass", GLOSSARY, "トークン交換", 5),
+            ("Nucleus Lite", "greengrass", SOURCE + "pdf-0025-0069.md", "Greengrass nucleus lite", 5),
+            ("CloudTrail API コール", "greengrass", SOURCE + "pdf-1607-1650.md", "CloudTrail", 5),
+            ("FIPS エンドポイント", "greengrass", SOURCE + "pdf-2198-2242.md", "FIPS エンドポイント", 5),
+            ("SubscribeToCertificateUpdates", "greengrass", SOURCE + "pdf-1930-1945.md", "SubscribeToCertificateUpdates", 3),
+            ("AWS IoT Device Tester", "greengrass", SOURCE + "pdf-2345-2389.md", "AWS IoT Device Tester", 5),
+            ("RecipeFormatVersion", "greengrass", SOURCE + "pdf-1489-1533.md", "RecipeFormatVersion", 3),
         ]
         for query, scope, path, evidence, top in cases:
             with self.subTest(query=query):
@@ -80,17 +86,19 @@ class LookupTests(unittest.TestCase):
                 print(f"{query}: {len(rows)} candidates, 1 excerpt, {search_size + read_size} chars")
 
     def test_cross_domain_question(self):
-        rows, search_size = self.search("ABOS更新後のGreengrass設定の永続化", "all")
-        self.assertEqual({row["path"] for row in rows[:2]}, {PERSISTENCE, SERVICE})
+        rows, search_size = self.search(CROSS_QUERY, "all")
+        self.assertEqual({row["path"] for row in rows[:2]}, {NETWORK, CONNECTIVITY})
         total = search_size
-        for row in rows[:2]:
+        for result in rows[:2]:
+            row = dict(result, end_line=min(result["end_line"], result["hit_line"] + 12))
             page, size = self.read(row)
             total += size
             source = (ROOT / row["path"]).read_text(encoding="utf-8").splitlines(keepends=True)
             expected = "".join(source[row["start_line"] - 1 : row["end_line"]])
             self.assertFalse(page["truncated"])
             self.assertEqual(page["text"], expected)
-            self.assertIn("swupdate_preserve_files", page["text"])
+            evidence = "ポートフォワーディング" if row["path"] == NETWORK else "ポート 443"
+            self.assertIn(evidence, page["text"])
             print(f"  evidence: {row['path']}:{row['start_line']}-{row['end_line']}")
         self.assertLessEqual(total, 12000)
         print(f"ABOS and Greengrass: {len(rows)} candidates, 2 excerpts, {total} chars")
@@ -106,7 +114,7 @@ class LookupTests(unittest.TestCase):
         print(f"No match: {len(rows)} candidates, 0 excerpts, {no_result_size} chars")
 
     def test_paginate_real_section(self):
-        path = AWS + "core-device/fleet-provisioning.md"
+        path = SOURCE + "pdf-0364-0408.md"
         result = {"path": path, "start_line": 1, "end_line": 150}
         first, first_size = self.read(result)
         self.assertTrue(first["truncated"])
@@ -168,14 +176,36 @@ class LookupTests(unittest.TestCase):
                 self.assertIn("error", self.cli(*args, status=2)[0])
 
     def test_search_without_external_commands(self):
-        args = ("search", "ABOS更新後のGreengrass設定の永続化", "--scope", "all", "--limit", 5)
+        args = ("search", CROSS_QUERY, "--scope", "all", "--limit", 5)
         normal, _ = self.cli(*args)
         without_path, _ = self.cli(*args, env={"PATH": ""})
         self.assertEqual(without_path, normal)
         self.assertEqual(
             {row["path"] for row in without_path["results"][:2]},
-            {PERSISTENCE, SERVICE},
+            {NETWORK, CONNECTIVITY},
         )
+
+    def test_greengrass_scope_uses_source_pages(self):
+        for term in ("A9E-Pilot", "OpenRC", "swupdate_preserve_files"):
+            with self.subTest(term=term):
+                rows, _ = self.search(term, "greengrass")
+                self.assertEqual(rows, [])
+
+    def test_archive_preserves_numbered_pages_and_transcript(self):
+        pages = []
+        transcript = re.compile(
+            r"<!-- pdf-text-sha256: ([a-f0-9]{64}) -->\n(`{3,})text\n(.*?)\n\2\n",
+            re.S,
+        )
+        for path in sorted((ROOT / SOURCE).glob("pdf-*.md")):
+            text = path.read_text(encoding="utf-8")
+            page_numbers = [int(number) for number in re.findall(r"^## PDF (\d+)$", text, re.M)]
+            recorded = transcript.findall(text)
+            self.assertEqual(len(page_numbers), len(recorded), path)
+            pages.extend(page_numbers)
+            for digest, _, body in recorded:
+                self.assertEqual(sha256(body.encode("utf-8")).hexdigest(), digest, path)
+        self.assertEqual(pages, list(range(1, 2670)))
 
     def test_bundled_docs_take_precedence_over_target_docs(self):
         with tempfile.TemporaryDirectory() as folder:

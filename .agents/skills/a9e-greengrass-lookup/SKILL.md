@@ -1,6 +1,6 @@
 ---
 name: a9e-greengrass-lookup
-description: ナレッジ文書から、Armadillo A9E・Armadillo Base OS（ABOS）・AWS IoT Greengrass V2の仕様、設定、設計判断、運用方法を検索し、出典付きで回答する。
+description: ナレッジ文書から、Armadillo A9E・Armadillo Base OS（ABOS）・AWS IoT Greengrass V2の仕様、設定、運用方法の根拠を検索し、Markdownの出典とともに返す。
 ---
 
 # A9E・Greengrass V2の文書検索
@@ -16,6 +16,6 @@ description: ナレッジ文書から、Armadillo A9E・Armadillo Base OS（ABOS
    ```
 
 3. 節が長い場合は `hit_line` の周辺に行範囲を絞る。表、注記、設定例の続きが判断に必要なら、`truncated` を確認し、`next_line` と `next_column` を `--start-line`、`--start-column` に指定して読む。元の `--end-line` を引き継ぐ。
-4. 回答には根拠となるMarkdownパスと見出しまたは行範囲を添える。原典の文言や例外の確認が必要な場合は、[A9E原典索引](../../../docs/a9e/manual-index.md) または [Greengrass V2原典索引](../../../docs/aws/greengrass-v2/guide-index.md) で該当ページを特定して読む。記載のない事項や適用可否が確定できない条件は、その旨を回答に明記する。
+4. [A9E原典索引](../../../docs/a9e/manual-index.md) または [Greengrass V2原典索引](../../../docs/aws/greengrass-v2/guide-index.md) から対応するMarkdownを引き、根拠となるパス・見出し・行範囲を添える。検索と回答の根拠は収録Markdownに限る。文書で確認できない事項は、その旨を伝える。
 
-たとえば「ABOS更新後もGreengrassの設定は残るか」なら、`ABOS更新後のGreengrass設定の永続化` を `--scope all` で検索する。A9E側の [設定とデータの永続化](../../../docs/a9e/os/persistence.md) とGreengrass側の [サービス起動と設定の永続化](../../../docs/aws/greengrass-v2/core-device/service-and-persistence.md) から該当箇所を読み、保存方法と保持条件それぞれの根拠を示す。
+たとえばA9Eのネットワーク設定とGreengrassの接続要件を確認するときは、A9E側を `--scope a9e` で、Greengrass側のエンドポイントとポートを `--scope greengrass` で検索し、各資料に記載されている条件を出典とともに返す。
